@@ -13,7 +13,7 @@ Interfaz para ver en el navegador de un TV antiguo los canales gratuitos del rep
 Abre `tv/index.html` desde cualquier servidor web (por ejemplo GitHub Pages:
 `https://<usuario>.github.io/<repo>/tv/`).
 
-Con el botón **Lista** se cambia entre: español, Colombia, México, Argentina, España, EE. UU., inglés o todos.
+Con el botón **Lista** se cambia entre: todos los canales (predeterminada, `index.m3u`), español, Colombia, México, Argentina, España, EE. UU. o inglés.
 Para usar otra lista M3U: `tv/index.html?m3u=https://ejemplo.com/mi-lista.m3u`
 
 ## Notas
