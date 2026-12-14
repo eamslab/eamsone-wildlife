@@ -206,13 +206,19 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#000;color:#
 
 /* Acceso privado */
 #locked{text-align:center;z-index:65;background:#000}
-#lockBox{position:absolute;left:50%;top:24%;width:560px;margin-left:-280px}
-#lockBrand{font-size:46px;font-weight:700;letter-spacing:-1.2px;color:#fff}
+#lockBox{position:absolute;left:50%;top:12%;width:520px;margin-left:-260px}
+#lockBrand{font-size:40px;font-weight:700;letter-spacing:-1px;color:#fff}
 #lockBrand span{font-weight:300;color:#a1a1a6}
-#lockTitle{margin-top:34px;font-size:24px;font-weight:700;color:#fff}
-#lockText{margin:10px 0 26px;font-size:17px;line-height:1.5;color:#8e8e93}
-#code{width:100%;font-size:24px;padding:14px 18px;border:0;border-radius:14px;background:#f5f5f7;color:#000;text-align:center;outline:none}
-#lockErr{margin-top:14px;font-size:16px;color:#ff6961;min-height:22px}
+#lockTitle{margin-top:22px;font-size:22px;font-weight:600;color:#fff}
+#pinDots{margin:22px 0 8px;font-size:0;white-space:nowrap}
+#pinDots i{display:inline-block;width:22px;height:22px;margin:0 9px;border-radius:50%;border:2px solid #8e8e93}
+#pinDots i.on{background:#f5f5f7;border-color:#f5f5f7}
+#lockErr{font-size:16px;color:#ff6961;height:24px;line-height:24px}
+#pad{margin:10px auto 0;width:336px;font-size:0}
+.pk{display:inline-block;vertical-align:top;width:96px;height:64px;line-height:64px;margin:0 8px 12px;border-radius:32px;font-size:26px;font-weight:600;color:#fff;
+  background:#2c2c31;background:rgba(255,255,255,.12);cursor:pointer;text-align:center}
+.pk.sm{font-size:16px}
+.pk.f{background:#f5f5f7;color:#000;-webkit-box-shadow:0 8px 24px rgba(0,0,0,.5);box-shadow:0 8px 24px rgba(0,0,0,.5)}
 
 #toast{position:absolute;left:50%;top:28px;width:380px;margin-left:-190px;text-align:center;background:#2c2c31;background:rgba(44,44,49,.95);color:#fff;
   font-size:17px;font-weight:600;padding:12px 18px;border-radius:24px;display:none;z-index:70;-webkit-box-shadow:0 12px 36px rgba(0,0,0,.6);box-shadow:0 12px 36px rgba(0,0,0,.6)}
@@ -288,10 +294,10 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#000;color:#
 <div id="locked" class="screen">
   <div id="lockBox">
     <div id="lockBrand">Bebezuki<span>TV</span></div>
-    <div id="lockTitle">Acceso privado</div>
-    <div id="lockText">Abre BebezukiTV con tu enlace de invitación,<br>o escribe el código de acceso y pulsa OK.</div>
-    <input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Código de acceso">
+    <div id="lockTitle">Introduce la contraseña</div>
+    <div id="pinDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div id="lockErr"></div>
+    <div id="pad"><span class="pk" id="pk0" data-k="1">1</span><span class="pk" id="pk1" data-k="2">2</span><span class="pk" id="pk2" data-k="3">3</span><span class="pk" id="pk3" data-k="4">4</span><span class="pk" id="pk4" data-k="5">5</span><span class="pk" id="pk5" data-k="6">6</span><span class="pk" id="pk6" data-k="7">7</span><span class="pk" id="pk7" data-k="8">8</span><span class="pk" id="pk8" data-k="9">9</span><span class="pk sm" id="pk9" data-k="del">Borrar</span><span class="pk" id="pk10" data-k="0">0</span><span class="pk sm" id="pk11" data-k="ok">Entrar</span></div>
   </div>
 </div>
 
@@ -962,7 +968,7 @@ var K = {L:37,U:38,R:39,D:40,OK:13, RED:403, PGUP:33, PGDN:34, CHUP:427, CHDN:42
 function isBack(k){ return k===8||k===27||k===461||k===10009||k===166||k===196||k===65385; }
 document.addEventListener("keydown", function(e){
   var k = e.keyCode, handled = true;
-  if(zone==="locked"){ if(k===K.OK){ tryCode(); if(e.preventDefault) e.preventDefault(); } return; }
+  if(zone==="locked"){ lockedKey(k); if(e.preventDefault) e.preventDefault(); return; }
   if(zone==="search"){
     if(k===K.OK) doSearch(); else if(k===27||k===461||k===10009) closeSearch(); else handled=false;
     if(handled && e.preventDefault) e.preventDefault(); return;
@@ -1038,11 +1044,12 @@ $("pgPrev").onclick = function(){ pagerI=0; setZone("pager"); pageJump(-1); };
 $("pgNext").onclick = function(){ pagerI=1; setZone("pager"); pageJump(1); };
 $("srcModal").onclick = function(e){ if((e.target||e.srcElement)===this){ show(this,false); backToModalFrom(); } };
 
-/* ---------- acceso solo con enlace ----------
-   El enlace de invitación es .../tv/#k=CÓDIGO. Aquí solo se guarda la huella SHA-256 del código,
-   nunca el código. El TV recuerda el acceso después de la primera vez. */
-var ACCESS_HASH = "969894a9dfaeb4504c7805ddd0558ebd273fc23773181a7e27368f103c7da250";
-/* SHA-256 en ES5 puro (para TV antiguos sin crypto.subtle). */
+/* ---------- acceso con contraseña numérica ----------
+   La dirección no cambia. Se pide una contraseña de 6 dígitos (botones numéricos del control,
+   teclado en pantalla o puntero). Solo se guarda su huella SHA-256, nunca la contraseña,
+   y el TV recuerda el acceso después de la primera vez. */
+var ACCESS_HASH = "fde88fad8f9fcb213a17c4bb1270a1940af740de4e320c2b838dfbc41051b430";
+var PIN_LEN = 6, pin = "", padI = 0, fails = 0, lockUntil = 0, lockTimer = null;
 function sha256(str){
   var s=unescape(encodeURIComponent(str)), K=[], H=[], i, j, w=[], bytes=[], l, hex="";
   function rr(x,n){ return (x>>>n)|(x<<(32-n)); }
@@ -1071,26 +1078,58 @@ function sha256(str){
   return hex;
 }
 
-function codeFromUrl(){ var m=/[#&?]k=([^&#]+)/.exec(location.hash+"&"+location.search); try{ return m ? decodeURIComponent(m[1]) : ""; }catch(e){ return ""; } }
-function validCode(k){ return !!k && sha256(trim(k))===ACCESS_HASH; }
-function unlock(k){
-  lsSet("tv_key", trim(k));
-  show($("locked"),false); try{ $("code").blur(); }catch(e){}
-  loadSource(source);
+function pinOk(p){ return sha256("bebezukitv:"+p)===ACCESS_HASH; }
+function drawPin(){
+  var d=$("pinDots").getElementsByTagName("i");
+  for(var i=0;i<d.length;i++) d[i].className = i<pin.length ? "on" : "";
 }
-function tryCode(){
-  var k=$("code").value;
-  if(validCode(k)) unlock(k);
-  else { $("lockErr").innerHTML="Código incorrecto. Revisa tu enlace de invitación."; $("code").value=""; }
+function padFocus(){ focusEl($("pk"+padI)); }
+function waitLeft(){ return Math.ceil((lockUntil-now())/1000); }
+function pinKey(k){
+  if(lockUntil>now()){ $("lockErr").innerHTML="Demasiados intentos. Espera "+waitLeft()+" s."; return; }
+  if(k==="del"){ pin=pin.substring(0,pin.length-1); drawPin(); return; }
+  if(k==="ok"){ checkPin(); return; }
+  if(pin.length>=PIN_LEN) return;
+  pin+=k; $("lockErr").innerHTML=""; drawPin();
+  if(pin.length===PIN_LEN) setTimeout(checkPin, 150);
+}
+function checkPin(){
+  if(pin.length<PIN_LEN){ $("lockErr").innerHTML="Escribe los "+PIN_LEN+" dígitos."; return; }
+  if(pinOk(pin)){
+    lsSet("tv_access", ACCESS_HASH); pin=""; drawPin();
+    focusEl(null); show($("locked"),false); loadSource(source); return;
+  }
+  pin=""; drawPin(); fails++;
+  if(fails>=5){
+    fails=0; lockUntil=now()+30000;
+    clearInterval(lockTimer);
+    lockTimer=setInterval(function(){
+      if(lockUntil<=now()){ clearInterval(lockTimer); $("lockErr").innerHTML=""; }
+      else $("lockErr").innerHTML="Demasiados intentos. Espera "+waitLeft()+" s.";
+    }, 1000);
+    $("lockErr").innerHTML="Demasiados intentos. Espera 30 s.";
+  } else $("lockErr").innerHTML="Contraseña incorrecta.";
+}
+function lockedKey(k){
+  var col=padI%3, row=Math.floor(padI/3);
+  if(k>=48 && k<=57){ pinKey(String(k-48)); return; }
+  if(k>=96 && k<=105){ pinKey(String(k-96)); return; }
+  if(k===8 || k===46){ pinKey("del"); return; }
+  if(k===K.L && col>0) padI--; else if(k===K.R && col<2) padI++;
+  else if(k===K.U && row>0) padI-=3; else if(k===K.D && row<3) padI+=3;
+  else if(k===K.OK){ pinKey($("pk"+padI).getAttribute("data-k")); return; }
+  else if(isBack(k)){ pinKey("del"); return; }
+  padFocus();
 }
 function gate(){
-  var k=codeFromUrl();
-  if(validCode(k)){ unlock(k); return; }
-  k=lsGet("tv_key");
-  if(validCode(k)){ unlock(k); return; }
-  show($("loading"),false); show($("locked"),true); zone="locked";
-  try{ $("code").focus(); }catch(e){}
+  if(lsGet("tv_access")===ACCESS_HASH){ loadSource(source); return; }
+  show($("loading"),false); show($("locked"),true); zone="locked"; padI=0; padFocus(); drawPin();
 }
+$("pad").onclick = function(e){
+  var t=e.target||e.srcElement;
+  while(t && t!==this && !(t.getAttribute && t.getAttribute("data-k"))) t=t.parentNode;
+  if(t && t!==this){ for(var i=0;i<12;i++) if($("pk"+i)===t) padI=i; padFocus(); pinKey(t.getAttribute("data-k")); }
+};
 
 $("pf0").onclick = function(){ pickProfile(0); };
 $("pf1").onclick = function(){ pickProfile(1); };
