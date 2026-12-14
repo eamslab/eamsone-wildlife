@@ -626,6 +626,11 @@ function closeSearch(){ show($("searchModal"),false); try{ $("q").blur(); }catch
 
 /* ---------- reproductor ---------- */
 var video=$("video"), hls=null, playList=[], playI=0, zapTimer, osdTimer, failTimer, modes=[], modeI=0, pushed=false;
+var lastT=-1, lastAdvance=0, errShown=false, recoveries=0, watchTimer=null, lastKick=0, tuneId=0, lastRetry=0, dismissed=false;
+function now(){ return new Date().getTime(); }
+// "Reproduciendo de verdad" = el tiempo del video avanzó en los últimos 3 s.
+// No depende del evento "playing", que algunos TV antiguos no envían.
+function advancing(){ return lastAdvance>0 && now()-lastAdvance < 3000; }
 var nativeHls = false;
 try{ nativeHls = !!(video.canPlayType("application/vnd.apple.mpegurl") || video.canPlayType("application/x-mpegURL")); }catch(e){}
 var hasMSE = !!(window.MediaSource || window.WebKitMediaSource);
@@ -643,12 +648,13 @@ function openPlayer(list, i){
   tune(true);
 }
 function closePlayer(){
-  stopStream(); show($("player"),false);
+  stopStream(); clearInterval(watchTimer); watchTimer=null; show($("player"),false);
   if(playerFrom==="kids"){ zone="kids"; renderKids(); return; }
   zone="grid"; renderGrid(); setZone("grid");
 }
 function stopStream(){
-  clearTimeout(failTimer); clearTimeout(zapTimer);
+  clearTimeout(failTimer); clearTimeout(zapTimer); tuneId++;
+  lastT=-1; lastAdvance=0; errShown=false; recoveries=0; dismissed=false;
   if(hls){ try{ hls.destroy(); }catch(e){} hls=null; }
   try{ video.pause(); video.removeAttribute("src"); video.load(); }catch(e){}
 }
@@ -662,8 +668,21 @@ function showOsd(){
   clearTimeout(osdTimer); osdTimer=setTimeout(function(){ show($("osd"),false); },5000);
 }
 function msg(html){ var m=$("pmsg"); if(html){ m.innerHTML=html; show(m,true); } else show(m,false); }
+function hideError(){ errShown=false; msg(""); }
+function retryNow(){
+  lastRetry=now(); tuneId++;
+  if(hls){ try{ hls.destroy(); }catch(e){} hls=null; }
+  recoveries=0; modeI=0; attempt();
+}
+// OK o clic sobre el aviso: lo quita. Si el canal sigue caído, se sigue reintentando en silencio
+// sin volver a mostrar el aviso; si vuelve, simplemente se ve.
+function dismissError(){
+  if(advancing()){ hideError(); return; }
+  dismissed=true; msg(""); retryNow();
+}
 function tune(now){
   stopStream(); showOsd(); msg("Sintonizando…");
+  if(!watchTimer) watchTimer=setInterval(watchdog, 2000);
   // Espera un momento antes de cargar para que cambiar rápido de canal no sature el TV.
   zapTimer = setTimeout(function(){
     var c=playList[playI]; addRecent(c);
@@ -675,35 +694,112 @@ function tune(now){
     modeI=0; attempt();
   }, now ? 50 : 700);
 }
+var HLS_CFG = {
+  // Configuración para TV con poca memoria y CPU: búfer corto, calidad según el tamaño
+  // de pantalla, arranque en calidad baja y reintentos de red antes de rendirse.
+  enableWorker:true, lowLatencyMode:false,
+  maxBufferLength:12, maxMaxBufferLength:24, maxBufferSize:20*1000*1000, backBufferLength:0,
+  capLevelToPlayerSize:true, capLevelOnFPSDrop:true, startLevel:-1, abrEwmaDefaultEstimate:900000,
+  liveSyncDurationCount:4, liveMaxLatencyDurationCount:12, maxLiveSyncPlaybackRate:1,
+  manifestLoadingMaxRetry:3, levelLoadingMaxRetry:4, fragLoadingMaxRetry:6,
+  fragLoadingRetryDelay:800, nudgeMaxRetry:6
+};
+var MAX_H = 720, MAX_BW = 3000000;
+// Para el reproductor nativo del TV: lee la lista maestra y elige la mejor calidad <= 720p,
+// así el TV no intenta descargar 1080p y se reduce el búfer. Si no se puede leer, usa el enlace original.
+function pickVariant(url, cb){
+  var done=false, t=setTimeout(function(){ if(!done){ done=true; cb(url); } }, 4000);
+  function finish(u){ if(!done){ done=true; clearTimeout(t); cb(u); } }
+  try{
+    xhr(url, function(text){
+      if(text.indexOf("#EXT-X-STREAM-INF")<0){ finish(url); return; }
+      var L=text.split(/\r?\n/), best=null, low=null, i, bw, hgt, m, u;
+      for(i=0;i<L.length;i++){
+        if(L[i].indexOf("#EXT-X-STREAM-INF")!==0) continue;
+        m=/BANDWIDTH=(\d+)/.exec(L[i]); bw=m?+m[1]:0;
+        m=/RESOLUTION=\d+x(\d+)/.exec(L[i]); hgt=m?+m[1]:0;
+        u=""; for(var j=i+1;j<L.length;j++){ var s=trim(L[j]); if(s && s.charAt(0)!=="#"){ u=s; break; } }
+        if(!u) continue;
+        var v={u:u,bw:bw,h:hgt};
+        if(!low || bw<low.bw) low=v;
+        if((hgt ? hgt<=MAX_H : bw<=MAX_BW) && (!best || bw>best.bw)) best=v;
+      }
+      var pick=best||low; if(!pick){ finish(url); return; }
+      u=pick.u;
+      if(!/^https?:/i.test(u)){
+        if(u.charAt(0)==="/"){ m=/^(https?:\/\/[^\/]+)/i.exec(url); u=(m?m[1]:"")+u; }
+        else u=url.replace(/[?#].*$/,"").replace(/[^\/]*$/,"")+u;
+      }
+      finish(u);
+    }, function(){ finish(url); });
+  }catch(e){ finish(url); }
+}
 function attempt(){
-  var c=playList[playI], mode=modes[modeI];
-  clearTimeout(failTimer); failTimer=setTimeout(fail, 25000);
+  var c=playList[playI], mode=modes[modeI], id=tuneId;
+  clearTimeout(failTimer); failTimer=setTimeout(fail, 30000);
   if(mode==="hlsjs"){
     loadHlsJs(function(){
+      if(id!==tuneId) return;
       if(!window.Hls || !Hls.isSupported()){ fail(); return; }
-      hls = new Hls({maxBufferLength:20, maxMaxBufferLength:30, backBufferLength:10, enableWorker:true});
-      hls.on(Hls.Events.ERROR, function(e,d){ if(d && d.fatal) fail(); });
+      hls = new Hls(HLS_CFG);
+      hls.on(Hls.Events.ERROR, function(e,d){
+        if(!d || !d.fatal) return;
+        // Antes de mostrar un error, intenta recuperarse solo (cortes de red o del decodificador).
+        if(recoveries<3 && d.type===Hls.ErrorTypes.NETWORK_ERROR){ recoveries++; try{ hls.startLoad(); }catch(x){} return; }
+        if(recoveries<3 && d.type===Hls.ErrorTypes.MEDIA_ERROR){ recoveries++; try{ hls.recoverMediaError(); }catch(x){} return; }
+        fail();
+      });
       hls.on(Hls.Events.MANIFEST_PARSED, function(){ tryPlay(); });
       hls.loadSource(c.url); hls.attachMedia(video);
     });
   } else {
-    video.src = c.url; try{ video.load(); }catch(e){} tryPlay();
+    var go=function(u){ if(id!==tuneId) return; video.src = u; try{ video.load(); }catch(e){} tryPlay(); };
+    if(/m3u8/i.test(c.url)) pickVariant(c.url, go); else go(c.url);
   }
 }
 function tryPlay(){ try{ var p=video.play(); if(p && p["catch"]) p["catch"](function(){}); }catch(e){} }
 function fail(){
   if(zone!=="player") return;
   clearTimeout(failTimer);
+  if(advancing()) return;   // el video se está viendo: era una falsa alarma
   if(hls){ try{ hls.destroy(); }catch(e){} hls=null; }
   if(modeI < modes.length-1){ modeI++; attempt(); return; }
-  var c=playList[playI], extra="";
-  if(location.protocol==="https:" && c.url.indexOf("http:")===0) extra="<small>Este canal usa un enlace http y el navegador puede bloquearlo en una página https.</small>";
-  msg("Este canal no está disponible ahora.<small>&#9650; &#9660; para cambiar de canal · OK para reintentar</small>"+extra);
+  errShown=true; lastRetry=now();
+  if(!dismissed) msg("Este canal no está disponible ahora.<small>OK quita este aviso y reintenta · &#9650; &#9660; cambia de canal<br>Si el canal vuelve, el aviso se quitará solo.</small>");
   show($("osd"),true); clearTimeout(osdTimer);
 }
-video.addEventListener("playing", function(){ clearTimeout(failTimer); msg(""); }, false);
-video.addEventListener("waiting", function(){ if(zone==="player") msg("Cargando…"); }, false);
-video.addEventListener("error", function(){ if(zone==="player" && !hls && video.getAttribute("src")) fail(); }, false);
+function onAdvance(){
+  var t=video.currentTime;
+  // Solo cuenta como "avanzando" si el tiempo sube entre dos lecturas (ignora el 0 al reiniciar).
+  if(!(t>0)) return;
+  if(lastT<0 || t<=lastT){ lastT=t; return; }
+  lastT=t; lastAdvance=now();
+  clearTimeout(failTimer);
+  if($("pmsg").style.display==="block") hideError();   // el canal volvió: quitar aviso automáticamente
+  recoveries=0;
+}
+video.addEventListener("timeupdate", onAdvance, false);
+video.addEventListener("playing", function(){ clearTimeout(failTimer); }, false);
+video.addEventListener("waiting", function(){ if(zone==="player" && !errShown) msg("Cargando…"); }, false);
+video.addEventListener("error", function(){ if(zone==="player" && !hls && video.getAttribute("src") && !advancing()) fail(); }, false);
+// Vigilancia cada 2 s: detecta video congelado, intenta reanudarlo y solo muestra error si no se recupera.
+function watchdog(){
+  if(zone!=="player"){ clearInterval(watchTimer); watchTimer=null; return; }
+  // Con el aviso en pantalla, reintenta en silencio cada 15 s: si el canal vuelve, el aviso se quita solo.
+  if(errShown){
+    if(now()-lastRetry>15000) retryNow();
+    return;
+  }
+  if(!lastAdvance) return;
+  var stalled = now()-lastAdvance;
+  if(stalled>6000 && $("pmsg").style.display!=="block") msg("Cargando…");
+  if(stalled>8000 && now()-lastKick>10000){
+    lastKick=now();
+    if(hls){ try{ hls.startLoad(); }catch(e){} }
+    tryPlay();
+  }
+  if(stalled>40000) fail();
+}
 function zap(d){
   if(!playList.length) return;
   playI = (playI + d + playList.length) % playList.length;
@@ -853,7 +949,7 @@ document.addEventListener("keydown", function(e){
   if(zone==="player"){
     if(k===K.U||k===K.R||k===K.CHUP||k===K.PGUP) zap(1);
     else if(k===K.D||k===K.L||k===K.CHDN||k===K.PGDN) zap(-1);
-    else if(k===K.OK){ if($("pmsg").style.display==="block" && !/Sintonizando|Cargando/.test($("pmsg").innerHTML)) tune(true); else showOsd(); }
+    else if(k===K.OK){ if(errShown){ dismissError(); } else showOsd(); }
     else if(k===K.RED||k===70){ toggleFav(playList[playI]); showOsd(); }
     else if(isBack(k)) backFromPlayer();
     else handled=false;
@@ -899,7 +995,7 @@ $("cats").onclick = function(e){ var i=dataI(e.target||e.srcElement, this); if(i
 $("srcList").onclick = function(e){ var i=dataI(e.target||e.srcElement, this); if(i>-1) pickSource(i); };
 $("btnSrc").onclick = function(){ topI=1; setZone("top"); openSources(); };
 $("btnSearch").onclick = function(){ topI=0; setZone("top"); openSearch(); };
-$("player").onclick = function(){ showOsd(); };
+$("player").onclick = function(){ if(errShown){ dismissError(); } else showOsd(); };
 $("pgPrev").onclick = function(){ pagerI=0; setZone("pager"); pageJump(-1); };
 $("pgNext").onclick = function(){ pagerI=1; setZone("pager"); pageJump(1); };
 $("srcModal").onclick = function(e){ if((e.target||e.srcElement)===this){ show(this,false); backToModalFrom(); } };
