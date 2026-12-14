@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
 <title>BebezukiTV</title>
 <style>
 /* BebezukiTV — estilo minimalista inspirado en interfaces de TV modernas.
@@ -200,6 +202,16 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#000;color:#
 #kDots span{font-size:20px;font-weight:800;color:#fff}
 #kEmpty{font-size:26px;font-weight:800;color:#fff;text-align:center;padding-top:120px;line-height:1.5}
 
+/* Acceso privado */
+#locked{text-align:center;z-index:65;background:#000}
+#lockBox{position:absolute;left:50%;top:24%;width:560px;margin-left:-280px}
+#lockBrand{font-size:46px;font-weight:700;letter-spacing:-1.2px;color:#fff}
+#lockBrand span{font-weight:300;color:#a1a1a6}
+#lockTitle{margin-top:34px;font-size:24px;font-weight:700;color:#fff}
+#lockText{margin:10px 0 26px;font-size:17px;line-height:1.5;color:#8e8e93}
+#code{width:100%;font-size:24px;padding:14px 18px;border:0;border-radius:14px;background:#f5f5f7;color:#000;text-align:center;outline:none}
+#lockErr{margin-top:14px;font-size:16px;color:#ff6961;min-height:22px}
+
 #toast{position:absolute;left:50%;top:28px;width:380px;margin-left:-190px;text-align:center;background:#2c2c31;background:rgba(44,44,49,.95);color:#fff;
   font-size:17px;font-weight:600;padding:12px 18px;border-radius:24px;display:none;z-index:70;-webkit-box-shadow:0 12px 36px rgba(0,0,0,.6);box-shadow:0 12px 36px rgba(0,0,0,.6)}
 </style>
@@ -270,6 +282,15 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#000;color:#
 
 <div id="loading"><div id="loadBox"><div id="loadBrand">Bebezuki<span>TV</span></div><div class="spin"></div><div id="loadingText">Cargando canales…</div></div></div>
 <div id="toast"></div>
+<div id="locked" class="screen">
+  <div id="lockBox">
+    <div id="lockBrand">Bebezuki<span>TV</span></div>
+    <div id="lockTitle">Acceso privado</div>
+    <div id="lockText">Abre BebezukiTV con tu enlace de invitación,<br>o escribe el código de acceso y pulsa OK.</div>
+    <input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Código de acceso">
+    <div id="lockErr"></div>
+  </div>
+</div>
 
 <script>
 /* BebezukiTV — interfaz para canales de iptv-org/iptv. Solo ES5 (var, function, XMLHttpRequest). */
@@ -926,6 +947,7 @@ var K = {L:37,U:38,R:39,D:40,OK:13, RED:403, PGUP:33, PGDN:34, CHUP:427, CHDN:42
 function isBack(k){ return k===8||k===27||k===461||k===10009||k===166||k===196||k===65385; }
 document.addEventListener("keydown", function(e){
   var k = e.keyCode, handled = true;
+  if(zone==="locked"){ if(k===K.OK){ tryCode(); if(e.preventDefault) e.preventDefault(); } return; }
   if(zone==="search"){
     if(k===K.OK) doSearch(); else if(k===27||k===461||k===10009) closeSearch(); else handled=false;
     if(handled && e.preventDefault) e.preventDefault(); return;
@@ -1000,6 +1022,60 @@ $("pgPrev").onclick = function(){ pagerI=0; setZone("pager"); pageJump(-1); };
 $("pgNext").onclick = function(){ pagerI=1; setZone("pager"); pageJump(1); };
 $("srcModal").onclick = function(e){ if((e.target||e.srcElement)===this){ show(this,false); backToModalFrom(); } };
 
+/* ---------- acceso solo con enlace ----------
+   El enlace de invitación es .../tv/#k=CÓDIGO. Aquí solo se guarda la huella SHA-256 del código,
+   nunca el código. El TV recuerda el acceso después de la primera vez. */
+var ACCESS_HASH = "969894a9dfaeb4504c7805ddd0558ebd273fc23773181a7e27368f103c7da250";
+/* SHA-256 en ES5 puro (para TV antiguos sin crypto.subtle). */
+function sha256(str){
+  var s=unescape(encodeURIComponent(str)), K=[], H=[], i, j, w=[], bytes=[], l, hex="";
+  function rr(x,n){ return (x>>>n)|(x<<(32-n)); }
+  var primes=[], n=2;
+  while(primes.length<64){ var p=true; for(j=0;j<primes.length&&primes[j]*primes[j]<=n;j++) if(n%primes[j]===0){p=false;break;} if(p) primes.push(n); n++; }
+  for(i=0;i<64;i++){ K[i]=(Math.pow(primes[i],1/3)%1)*4294967296|0; if(i<8) H[i]=(Math.pow(primes[i],1/2)%1)*4294967296|0; }
+  for(i=0;i<s.length;i++) bytes.push(s.charCodeAt(i));
+  l=bytes.length*8; bytes.push(0x80);
+  while(bytes.length%64!==56) bytes.push(0);
+  for(i=7;i>=0;i--) bytes.push(i>3?0:(l>>>(i*8))&255);
+  for(i=0;i<bytes.length;i+=64){
+    for(j=0;j<16;j++) w[j]=(bytes[i+j*4]<<24)|(bytes[i+j*4+1]<<16)|(bytes[i+j*4+2]<<8)|bytes[i+j*4+3];
+    for(j=16;j<64;j++){
+      var s0=rr(w[j-15],7)^rr(w[j-15],18)^(w[j-15]>>>3), s1=rr(w[j-2],17)^rr(w[j-2],19)^(w[j-2]>>>10);
+      w[j]=(w[j-16]+s0+w[j-7]+s1)|0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(j=0;j<64;j++){
+      var t1=(h+(rr(e,6)^rr(e,11)^rr(e,25))+((e&f)^(~e&g))+K[j]+w[j])|0;
+      var t2=((rr(a,2)^rr(a,13)^rr(a,22))+((a&b)^(a&c)^(b&c)))|0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  for(i=0;i<8;i++) hex+=("00000000"+(H[i]>>>0).toString(16)).slice(-8);
+  return hex;
+}
+
+function codeFromUrl(){ var m=/[#&?]k=([^&#]+)/.exec(location.hash+"&"+location.search); try{ return m ? decodeURIComponent(m[1]) : ""; }catch(e){ return ""; } }
+function validCode(k){ return !!k && sha256(trim(k))===ACCESS_HASH; }
+function unlock(k){
+  lsSet("tv_key", trim(k));
+  show($("locked"),false); try{ $("code").blur(); }catch(e){}
+  loadSource(source);
+}
+function tryCode(){
+  var k=$("code").value;
+  if(validCode(k)) unlock(k);
+  else { $("lockErr").innerHTML="Código incorrecto. Revisa tu enlace de invitación."; $("code").value=""; }
+}
+function gate(){
+  var k=codeFromUrl();
+  if(validCode(k)){ unlock(k); return; }
+  k=lsGet("tv_key");
+  if(validCode(k)){ unlock(k); return; }
+  show($("loading"),false); show($("locked"),true); zone="locked";
+  try{ $("code").focus(); }catch(e){}
+}
+
 $("pf0").onclick = function(){ pickProfile(0); };
 $("pf1").onclick = function(){ pickProfile(1); };
 $("hubTiles").onclick = function(e){ var i=dataI(e.target||e.srcElement, this); if(i>-1){ hubF={a:"tile",i:i}; openHubCat(i); } };
@@ -1014,7 +1090,7 @@ $("kExit").onclick = function(){ showProfiles(); };
 $("kPrev").onclick = function(){ kidsPage(-1); };
 $("kNext").onclick = function(){ kidsPage(1); };
 
-loadSource(source);
+gate();
 })();
 </script>
 </body>
