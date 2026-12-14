@@ -62,10 +62,14 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#000;color:#
 .card.f .meta{color:#a1a1a6}
 #empty{font-size:20px;color:#8e8e93;padding:50px 0;line-height:1.6}
 
-#hint{position:absolute;left:22px;right:34px;bottom:18px;font-size:14px;color:#6e6e73;white-space:nowrap;overflow:hidden}
+#hint{position:absolute;left:22px;bottom:18px;font-size:14px;color:#6e6e73;white-space:nowrap;overflow:hidden}
 .key{display:inline-block;min-width:26px;padding:2px 7px;margin:0 5px 0 0;border-radius:7px;background:#2c2c31;background:rgba(255,255,255,.12);
   color:#d1d1d6;font-size:12px;font-weight:600;text-align:center}
 .gap{display:inline-block;width:22px}
+#pager{position:absolute;z-index:5;right:34px;bottom:10px;white-space:nowrap;display:none}
+#pager .btn{margin-left:0;padding:8px 18px;font-size:15px}
+#pager .btn.off{opacity:.3}
+#pgLabel{display:inline-block;vertical-align:middle;min-width:130px;text-align:center;font-size:15px;font-weight:600;color:#a1a1a6}
 .dot{display:inline-block;width:10px;height:10px;border-radius:5px;background:#ff453a;margin-right:5px}
 
 /* Ventanas */
@@ -123,7 +127,8 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#000;color:#
     <div id="topRight"><span class="btn" id="btnSearch">Buscar</span><span class="btn" id="btnSrc">Lista</span><span id="clock"></span></div>
   </div>
   <div id="grid"></div>
-  <div id="hint"><span class="key">OK</span>Ver<span class="gap"></span><span class="key">&#9668; &#9658; &#9650; &#9660;</span>Navegar<span class="gap"></span><span class="dot"></span>Favorito<span class="gap"></span><span class="key">CH+ CH&#8211;</span>Página<span class="gap"></span><span class="key">ATRÁS</span>Volver</div>
+  <div id="pager"><span class="btn" id="pgPrev">&#8249;&nbsp; Anterior</span><span id="pgLabel"></span><span class="btn" id="pgNext">Siguiente &nbsp;&#8250;</span></div>
+  <div id="hint"><span class="key">OK</span>Ver<span class="gap"></span><span class="key">&#9668; &#9658; &#9650; &#9660;</span>Navegar<span class="gap"></span><span class="dot"></span>Favorito<span class="gap"></span><span class="key">ATRÁS</span>Volver</div>
 </div>
 
 <div class="modal" id="srcModal"><div class="box"><h2>Listas de canales</h2><div id="srcList"></div></div></div>
@@ -190,7 +195,7 @@ function toast(msg){ var t=$("toast"); t.innerHTML=esc(msg); show(t,true); clear
 
 /* ---------- estado ---------- */
 var channels = [], cats = [], catIndex = 2, items = [];
-var zone = "side", sideI = 2, gridI = 0, page = 0, topI = 0, srcI = 0;
+var zone = "side", sideI = 2, gridI = 0, page = 0, topI = 0, srcI = 0, pagerI = 1;
 var favs = lsJSON("tv_favs", {}), recents = lsJSON("tv_recent", []);
 var source = null, customUrl = null;
 
@@ -371,6 +376,19 @@ function renderGrid(){
   }
   $("grid").innerHTML = h;
   $("pageInfo").innerHTML = items.length ? items.length+" canales  ·  Página "+(page+1)+" de "+pages : "";
+  updatePager();
+}
+function updatePager(){
+  var pages=Math.max(1,Math.ceil(items.length/(COLS*ROWS)));
+  show($("pager"), pages>1);
+  $("pgLabel").innerHTML = "Página "+(page+1)+" de "+pages;
+  if(page>0) rmClass($("pgPrev"),"off"); else addClass($("pgPrev"),"off");
+  if(page<pages-1) rmClass($("pgNext"),"off"); else addClass($("pgNext"),"off");
+  rmClass($("pgPrev"),"f"); rmClass($("pgNext"),"f");
+  if(zone==="pager"){
+    if(hasClass(pagerI===0?$("pgPrev"):$("pgNext"),"off")) pagerI = pagerI ? 0 : 1;
+    addClass(pagerI===0?$("pgPrev"):$("pgNext"),"f");
+  }
 }
 function measure(){
   // Calcula cuántas filas caben según el alto real de la pantalla del TV.
@@ -385,23 +403,29 @@ function setGrid(i){
   var per=COLS*ROWS, np=Math.floor(i/per);
   rmClass($("c"+gridI),"f"); gridI=i;
   if(np!==page){ page=np; renderGrid(); }
-  addClass($("c"+gridI),"f");
+  if(zone==="grid") addClass($("c"+gridI),"f");
 }
 function pageJump(d){
   var per=COLS*ROWS, pages=Math.ceil(items.length/per), np=page+d;
   if(np<0 || np>=pages) return;
-  setGrid(Math.min(items.length-1, gridI + d*per));
+  setGrid(zone==="pager" ? np*per : Math.min(items.length-1, gridI + d*per));
+  updatePager();
 }
 
 /* ---------- zonas de foco (navegación con control remoto) ---------- */
 function setZone(z){
   rmClass($("s"+sideI),"f"); rmClass($("c"+gridI),"f");
-  rmClass($("btnSrc"),"f"); rmClass($("btnSearch"),"f");
+  rmClass($("btnSrc"),"f"); rmClass($("btnSearch"),"f"); rmClass($("pgPrev"),"f"); rmClass($("pgNext"),"f");
   zone = z;
   if(z==="side") rmClass($("side"),"dim"); else addClass($("side"),"dim");
   if(z==="side"){ addClass($("s"+sideI),"f"); scrollSide(); }
   if(z==="grid"){ if(!items.length){ zone="side"; addClass($("s"+sideI),"f"); return; } addClass($("c"+gridI),"f"); }
   if(z==="top") addClass(topI===0?$("btnSearch"):$("btnSrc"),"f");
+  if(z==="pager"){
+    if($("pager").style.display!=="block"){ setZone("grid"); return; }
+    if(hasClass(pagerI===0?$("pgPrev"):$("pgNext"),"off")) pagerI = pagerI ? 0 : 1;
+    addClass(pagerI===0?$("pgPrev"):$("pgNext"),"f");
+  }
 }
 function sideMove(d){
   var n=sideI+d; if(n<0){ setZone("top"); return; } if(n>=cats.length) return;
@@ -416,6 +440,10 @@ function gridMove(dx,dy){
   }
   n = gridI + dy*COLS;
   if(n<0){ setZone("top"); return; }
+  if(dy>0 && Math.floor(n/(COLS*ROWS))!==page){
+    if(n>=items.length && Math.floor((items.length-1)/COLS) > Math.floor(gridI/COLS)){ setGrid(items.length-1); return; }
+    pagerI = 1; setZone("pager"); return;
+  }
   if(n>=items.length){ if(Math.floor((items.length-1)/COLS) > Math.floor(gridI/COLS)) n=items.length-1; else return; }
   setGrid(n);
 }
@@ -563,6 +591,13 @@ document.addEventListener("keydown", function(e){
     else if(k===K.R||k===K.OK){ clearTimeout(catTimer); if(catIndex!==sideI) selectCat(sideI); setZone("grid"); }
     else if(k===K.PGUP||k===K.CHUP) sideMove(-5); else if(k===K.PGDN||k===K.CHDN) sideMove(5);
     else if(k===K.L||isBack(k)){} else handled=false;
+  } else if(zone==="pager"){
+    if(k===K.L && pagerI===1 && !hasClass($("pgPrev"),"off")){ pagerI=0; setZone("pager"); }
+    else if(k===K.R && pagerI===0 && !hasClass($("pgNext"),"off")){ pagerI=1; setZone("pager"); }
+    else if(k===K.U||isBack(k)) setZone("grid");
+    else if(k===K.OK) pageJump(pagerI===0?-1:1);
+    else if(k===K.PGDN||k===K.CHDN) pageJump(1); else if(k===K.PGUP||k===K.CHUP) pageJump(-1);
+    else if(k!==K.L && k!==K.R && k!==K.D) handled=false;
   } else if(zone==="grid"){
     if(k===K.L) gridMove(-1,0); else if(k===K.R) gridMove(1,0);
     else if(k===K.U) gridMove(0,-1); else if(k===K.D) gridMove(0,1);
@@ -583,6 +618,8 @@ $("srcList").onclick = function(e){ var i=dataI(e.target||e.srcElement, this); i
 $("btnSrc").onclick = function(){ topI=1; setZone("top"); openSources(); };
 $("btnSearch").onclick = function(){ topI=0; setZone("top"); openSearch(); };
 $("player").onclick = function(){ showOsd(); };
+$("pgPrev").onclick = function(){ pagerI=0; setZone("pager"); pageJump(-1); };
+$("pgNext").onclick = function(){ pagerI=1; setZone("pager"); pageJump(1); };
 $("srcModal").onclick = function(e){ if((e.target||e.srcElement)===this){ show(this,false); setZone("top"); } };
 
 loadSource(source);
