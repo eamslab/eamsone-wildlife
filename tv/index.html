@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
 <title>BebezukiTV</title>
 <style>
 /* BebezukiTV — estilo minimalista inspirado en interfaces de TV modernas.
@@ -98,6 +100,8 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#000;color:#
 .live{display:inline-block;padding:2px 8px;margin-right:8px;border-radius:6px;background:#ff453a;color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px}
 #pmsg{position:absolute;left:50%;top:38%;width:600px;margin-left:-300px;text-align:center;font-size:22px;font-weight:600;line-height:1.5;color:#fff;
   background:#1c1c21;background:rgba(28,28,33,.86);padding:22px 26px;border-radius:24px;display:none}
+#diag{position:absolute;right:30px;top:30px;width:520px;padding:14px 18px;border-radius:16px;background:#000;background:rgba(0,0,0,.82);color:#d1d1d6;font-size:14px;line-height:1.6;display:none;font-family:Arial,Helvetica,sans-serif}
+#diag b{color:#ffd60a}
 #pmsg small{display:block;font-size:15px;font-weight:400;color:#a1a1a6;margin-top:6px}
 
 /* Carga y avisos */
@@ -200,6 +204,22 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#000;color:#
 #kDots span{font-size:20px;font-weight:800;color:#fff}
 #kEmpty{font-size:26px;font-weight:800;color:#fff;text-align:center;padding-top:120px;line-height:1.5}
 
+/* Acceso privado */
+#locked{text-align:center;z-index:65;background:#000}
+#lockBox{position:absolute;left:50%;top:12%;width:520px;margin-left:-260px}
+#lockBrand{font-size:40px;font-weight:700;letter-spacing:-1px;color:#fff}
+#lockBrand span{font-weight:300;color:#a1a1a6}
+#lockTitle{margin-top:22px;font-size:22px;font-weight:600;color:#fff}
+#pinDots{margin:22px 0 8px;font-size:0;white-space:nowrap}
+#pinDots i{display:inline-block;width:22px;height:22px;margin:0 9px;border-radius:50%;border:2px solid #8e8e93}
+#pinDots i.on{background:#f5f5f7;border-color:#f5f5f7}
+#lockErr{font-size:16px;color:#ff6961;height:24px;line-height:24px}
+#pad{margin:10px auto 0;width:336px;font-size:0}
+.pk{display:inline-block;vertical-align:top;width:96px;height:64px;line-height:64px;margin:0 8px 12px;border-radius:32px;font-size:26px;font-weight:600;color:#fff;
+  background:#2c2c31;background:rgba(255,255,255,.12);cursor:pointer;text-align:center}
+.pk.sm{font-size:16px}
+.pk.f{background:#f5f5f7;color:#000;-webkit-box-shadow:0 8px 24px rgba(0,0,0,.5);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+
 #toast{position:absolute;left:50%;top:28px;width:380px;margin-left:-190px;text-align:center;background:#2c2c31;background:rgba(44,44,49,.95);color:#fff;
   font-size:17px;font-weight:600;padding:12px 18px;border-radius:24px;display:none;z-index:70;-webkit-box-shadow:0 12px 36px rgba(0,0,0,.6);box-shadow:0 12px 36px rgba(0,0,0,.6)}
 </style>
@@ -257,6 +277,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#000;color:#
 <div id="player">
   <video id="video" autoplay playsinline webkit-playsinline></video>
   <div id="pmsg"></div>
+  <div id="diag"></div>
   <div id="osd">
     <div id="osdLogo"></div>
     <div id="osdNum"></div>
@@ -270,6 +291,15 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#000;color:#
 
 <div id="loading"><div id="loadBox"><div id="loadBrand">Bebezuki<span>TV</span></div><div class="spin"></div><div id="loadingText">Cargando canales…</div></div></div>
 <div id="toast"></div>
+<div id="locked" class="screen">
+  <div id="lockBox">
+    <div id="lockBrand">Bebezuki<span>TV</span></div>
+    <div id="lockTitle">Introduce la contraseña</div>
+    <div id="pinDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="lockErr"></div>
+    <div id="pad"><span class="pk" id="pk0" data-k="1">1</span><span class="pk" id="pk1" data-k="2">2</span><span class="pk" id="pk2" data-k="3">3</span><span class="pk" id="pk3" data-k="4">4</span><span class="pk" id="pk4" data-k="5">5</span><span class="pk" id="pk5" data-k="6">6</span><span class="pk" id="pk6" data-k="7">7</span><span class="pk" id="pk7" data-k="8">8</span><span class="pk" id="pk8" data-k="9">9</span><span class="pk sm" id="pk9" data-k="del">Borrar</span><span class="pk" id="pk10" data-k="0">0</span><span class="pk sm" id="pk11" data-k="ok">Entrar</span></div>
+  </div>
+</div>
 
 <script>
 /* BebezukiTV — interfaz para canales de iptv-org/iptv. Solo ES5 (var, function, XMLHttpRequest). */
@@ -626,11 +656,17 @@ function closeSearch(){ show($("searchModal"),false); try{ $("q").blur(); }catch
 
 /* ---------- reproductor ---------- */
 var video=$("video"), hls=null, playList=[], playI=0, zapTimer, osdTimer, failTimer, modes=[], modeI=0, pushed=false;
-var lastT=-1, lastAdvance=0, errShown=false, recoveries=0, watchTimer=null, lastKick=0, tuneId=0, lastRetry=0, dismissed=false;
+var lastT=-1, lastAdvance=0, lastAlive=0, errShown=false, recoveries=0, watchTimer=null, lastKick=0, tuneId=0, lastRetry=0, dismissed=false;
+var curMode="", evLog=[], diagOn=false;
 function now(){ return new Date().getTime(); }
-// "Reproduciendo de verdad" = el tiempo del video avanzó en los últimos 3 s.
-// No depende del evento "playing", que algunos TV antiguos no envían.
-function advancing(){ return lastAdvance>0 && now()-lastAdvance < 3000; }
+// ¿Se está viendo el canal? Se usan varias señales porque los TV antiguos no envían todas:
+// el tiempo del video avanza, o el TV avisó hace poco que tiene datos/reproduce,
+// o el video tiene datos suficientes y no está en pausa ni con error.
+function advancing(){ return lastAdvance>0 && now()-lastAdvance < 4000; }
+function alive(){
+  if(advancing() || now()-lastAlive < 5000) return true;
+  try{ return video.readyState>=3 && !video.paused && !video.ended && !video.error; }catch(e){ return false; }
+}
 var nativeHls = false;
 try{ nativeHls = !!(video.canPlayType("application/vnd.apple.mpegurl") || video.canPlayType("application/x-mpegURL")); }catch(e){}
 var hasMSE = !!(window.MediaSource || window.WebKitMediaSource);
@@ -648,21 +684,28 @@ function openPlayer(list, i){
   tune(true);
 }
 function closePlayer(){
-  stopStream(); clearInterval(watchTimer); watchTimer=null; show($("player"),false);
+  stopStream(); clearInterval(watchTimer); watchTimer=null; show($("player"),false); showDiag(false);
   if(playerFrom==="kids"){ zone="kids"; renderKids(); return; }
   zone="grid"; renderGrid(); setZone("grid");
 }
+function resetState(){ lastT=-1; lastAdvance=0; lastAlive=0; recoveries=0; }
 function stopStream(){
   clearTimeout(failTimer); clearTimeout(zapTimer); tuneId++;
-  lastT=-1; lastAdvance=0; errShown=false; recoveries=0; dismissed=false;
+  resetState(); errShown=false; dismissed=false; evLog=[];
   if(hls){ try{ hls.destroy(); }catch(e){} hls=null; }
   try{ video.pause(); video.removeAttribute("src"); video.load(); }catch(e){}
+}
+function quality(){ var hgt=0; try{ hgt=video.videoHeight; }catch(e){} return hgt>0 ? hgt+"p" : ""; }
+function osdInfo(){
+  var c=playList[playI]; if(!c) return;
+  var q=quality();
+  $("osdInfo").innerHTML = '<span class="live">EN VIVO</span>'+esc(c.cats.join(", ")) + (q ? " · Calidad "+q : (c.q?" · "+esc(c.q):"")) + (c.n247?" · No emite 24/7":"") + (c.geo?" · Puede estar bloqueado en tu país":"");
 }
 function showOsd(){
   var c=playList[playI];
   $("osdLogo").innerHTML = logoHtml(c);
   $("osdName").innerHTML = esc(c.name)+(favs[c.url]?' <span class="fav" style="position:static">★</span>':'');
-  $("osdInfo").innerHTML = '<span class="live">EN VIVO</span>'+esc(c.cats.join(", ")) + (c.q?" · "+esc(c.q):"") + (c.n247?" · No emite 24/7":"") + (c.geo?" · Puede estar bloqueado en tu país":"");
+  osdInfo();
   $("osdNum").innerHTML = (playI+1)+" / "+playList.length;
   show($("osd"),true);
   clearTimeout(osdTimer); osdTimer=setTimeout(function(){ show($("osd"),false); },5000);
@@ -672,12 +715,12 @@ function hideError(){ errShown=false; msg(""); }
 function retryNow(){
   lastRetry=now(); tuneId++;
   if(hls){ try{ hls.destroy(); }catch(e){} hls=null; }
-  recoveries=0; modeI=0; attempt();
+  resetState(); modeI=0; attempt();
 }
 // OK o clic sobre el aviso: lo quita. Si el canal sigue caído, se sigue reintentando en silencio
 // sin volver a mostrar el aviso; si vuelve, simplemente se ve.
 function dismissError(){
-  if(advancing()){ hideError(); return; }
+  if(alive()){ hideError(); return; }
   dismissed=true; msg(""); retryNow();
 }
 function tune(now){
@@ -695,47 +738,19 @@ function tune(now){
   }, now ? 50 : 700);
 }
 var HLS_CFG = {
-  // Configuración para TV con poca memoria y CPU: búfer corto, calidad según el tamaño
-  // de pantalla, arranque en calidad baja y reintentos de red antes de rendirse.
+  // Mejor calidad posible sin ahogar al TV: el ABR sube a la calidad más alta que permita la red,
+  // y si el TV empieza a perder cuadros (CPU al límite) baja la calidad automáticamente.
   enableWorker:true, lowLatencyMode:false,
-  maxBufferLength:12, maxMaxBufferLength:24, maxBufferSize:20*1000*1000, backBufferLength:0,
-  capLevelToPlayerSize:true, capLevelOnFPSDrop:true, startLevel:-1, abrEwmaDefaultEstimate:900000,
-  liveSyncDurationCount:4, liveMaxLatencyDurationCount:12, maxLiveSyncPlaybackRate:1,
+  maxBufferLength:15, maxMaxBufferLength:30, maxBufferSize:30*1000*1000, backBufferLength:0,
+  capLevelOnFPSDrop:true, fpsDroppedMonitoringPeriod:4000, fpsDroppedMonitoringThreshold:0.2,
+  startLevel:-1, abrEwmaDefaultEstimate:2500000, abrBandWidthUpFactor:0.7,
+  liveSyncDurationCount:3, liveMaxLatencyDurationCount:10, maxLiveSyncPlaybackRate:1,
   manifestLoadingMaxRetry:3, levelLoadingMaxRetry:4, fragLoadingMaxRetry:6,
   fragLoadingRetryDelay:800, nudgeMaxRetry:6
 };
-var MAX_H = 720, MAX_BW = 3000000;
-// Para el reproductor nativo del TV: lee la lista maestra y elige la mejor calidad <= 720p,
-// así el TV no intenta descargar 1080p y se reduce el búfer. Si no se puede leer, usa el enlace original.
-function pickVariant(url, cb){
-  var done=false, t=setTimeout(function(){ if(!done){ done=true; cb(url); } }, 4000);
-  function finish(u){ if(!done){ done=true; clearTimeout(t); cb(u); } }
-  try{
-    xhr(url, function(text){
-      if(text.indexOf("#EXT-X-STREAM-INF")<0){ finish(url); return; }
-      var L=text.split(/\r?\n/), best=null, low=null, i, bw, hgt, m, u;
-      for(i=0;i<L.length;i++){
-        if(L[i].indexOf("#EXT-X-STREAM-INF")!==0) continue;
-        m=/BANDWIDTH=(\d+)/.exec(L[i]); bw=m?+m[1]:0;
-        m=/RESOLUTION=\d+x(\d+)/.exec(L[i]); hgt=m?+m[1]:0;
-        u=""; for(var j=i+1;j<L.length;j++){ var s=trim(L[j]); if(s && s.charAt(0)!=="#"){ u=s; break; } }
-        if(!u) continue;
-        var v={u:u,bw:bw,h:hgt};
-        if(!low || bw<low.bw) low=v;
-        if((hgt ? hgt<=MAX_H : bw<=MAX_BW) && (!best || bw>best.bw)) best=v;
-      }
-      var pick=best||low; if(!pick){ finish(url); return; }
-      u=pick.u;
-      if(!/^https?:/i.test(u)){
-        if(u.charAt(0)==="/"){ m=/^(https?:\/\/[^\/]+)/i.exec(url); u=(m?m[1]:"")+u; }
-        else u=url.replace(/[?#].*$/,"").replace(/[^\/]*$/,"")+u;
-      }
-      finish(u);
-    }, function(){ finish(url); });
-  }catch(e){ finish(url); }
-}
 function attempt(){
   var c=playList[playI], mode=modes[modeI], id=tuneId;
+  curMode=mode; logEv("modo "+mode);
   clearTimeout(failTimer); failTimer=setTimeout(fail, 30000);
   if(mode==="hlsjs"){
     loadHlsJs(function(){
@@ -743,62 +758,89 @@ function attempt(){
       if(!window.Hls || !Hls.isSupported()){ fail(); return; }
       hls = new Hls(HLS_CFG);
       hls.on(Hls.Events.ERROR, function(e,d){
-        if(!d || !d.fatal) return;
+        if(!d) return;
+        logEv("hls "+(d.fatal?"FATAL ":"")+d.details);
+        if(!d.fatal) return;
         // Antes de mostrar un error, intenta recuperarse solo (cortes de red o del decodificador).
         if(recoveries<3 && d.type===Hls.ErrorTypes.NETWORK_ERROR){ recoveries++; try{ hls.startLoad(); }catch(x){} return; }
         if(recoveries<3 && d.type===Hls.ErrorTypes.MEDIA_ERROR){ recoveries++; try{ hls.recoverMediaError(); }catch(x){} return; }
         fail();
       });
       hls.on(Hls.Events.MANIFEST_PARSED, function(){ tryPlay(); });
+      hls.on(Hls.Events.LEVEL_SWITCHED, function(){ osdInfo(); });
       hls.loadSource(c.url); hls.attachMedia(video);
     });
   } else {
-    var go=function(u){ if(id!==tuneId) return; video.src = u; try{ video.load(); }catch(e){} tryPlay(); };
-    if(/m3u8/i.test(c.url)) pickVariant(c.url, go); else go(c.url);
+    // Siempre el enlace original: el reproductor del TV elige solo la mejor calidad que permita la red
+    // y conserva audio, redirecciones y tokens del canal.
+    video.src = c.url; try{ video.load(); }catch(e){} tryPlay();
   }
 }
 function tryPlay(){ try{ var p=video.play(); if(p && p["catch"]) p["catch"](function(){}); }catch(e){} }
 function fail(){
   if(zone!=="player") return;
   clearTimeout(failTimer);
-  if(advancing()) return;   // el video se está viendo: era una falsa alarma
+  if(alive()) return;   // el video se está viendo: era una falsa alarma
+  logEv("falla en modo "+curMode);
   if(hls){ try{ hls.destroy(); }catch(e){} hls=null; }
-  if(modeI < modes.length-1){ modeI++; attempt(); return; }
+  if(modeI < modes.length-1){ modeI++; resetState(); attempt(); return; }
   errShown=true; lastRetry=now();
   if(!dismissed) msg("Este canal no está disponible ahora.<small>OK quita este aviso y reintenta · &#9650; &#9660; cambia de canal<br>Si el canal vuelve, el aviso se quitará solo.</small>");
   show($("osd"),true); clearTimeout(osdTimer);
 }
+function markAlive(){
+  lastAlive=now(); clearTimeout(failTimer); recoveries=0;
+  if($("pmsg").style.display==="block") hideError();   // el canal (volvió a) funcionar: quitar aviso solo
+}
 function onAdvance(){
   var t=video.currentTime;
-  // Solo cuenta como "avanzando" si el tiempo sube entre dos lecturas (ignora el 0 al reiniciar).
+  // Solo cuenta como avance si el tiempo sube entre dos lecturas (ignora el 0 al reiniciar).
   if(!(t>0)) return;
   if(lastT<0 || t<=lastT){ lastT=t; return; }
-  lastT=t; lastAdvance=now();
-  clearTimeout(failTimer);
-  if($("pmsg").style.display==="block") hideError();   // el canal volvió: quitar aviso automáticamente
-  recoveries=0;
+  lastT=t; lastAdvance=now(); markAlive();
 }
+function logEv(s){ evLog.push(s); if(evLog.length>7) evLog.shift(); if(diagOn) renderDiag(); }
+function onEv(e){
+  logEv(e.type);
+  if(zone!=="player") return;
+  if(e.type==="playing" || e.type==="canplay" || e.type==="loadeddata" || e.type==="canplaythrough"){ if(!video.paused || e.type==="playing") markAlive(); tryPlay(); }
+  if(e.type==="loadedmetadata" || e.type==="resize") osdInfo();
+  if(e.type==="waiting" && !errShown && !dismissed) msg("Cargando…");
+  if(e.type==="error" && !hls && video.getAttribute("src") && !alive()) fail();
+}
+var EVS=["loadedmetadata","loadeddata","canplay","canplaythrough","playing","waiting","stalled","error","resize","ended"];
+for(var ei=0;ei<EVS.length;ei++) video.addEventListener(EVS[ei], onEv, false);
 video.addEventListener("timeupdate", onAdvance, false);
-video.addEventListener("playing", function(){ clearTimeout(failTimer); }, false);
-video.addEventListener("waiting", function(){ if(zone==="player" && !errShown) msg("Cargando…"); }, false);
-video.addEventListener("error", function(){ if(zone==="player" && !hls && video.getAttribute("src") && !advancing()) fail(); }, false);
-// Vigilancia cada 2 s: detecta video congelado, intenta reanudarlo y solo muestra error si no se recupera.
+// Vigilancia cada 2 s. Nunca reinicia un canal que se está viendo.
 function watchdog(){
   if(zone!=="player"){ clearInterval(watchTimer); watchTimer=null; return; }
-  // Con el aviso en pantalla, reintenta en silencio cada 15 s: si el canal vuelve, el aviso se quita solo.
-  if(errShown){
-    if(now()-lastRetry>15000) retryNow();
-    return;
-  }
-  if(!lastAdvance) return;
-  var stalled = now()-lastAdvance;
-  if(stalled>6000 && $("pmsg").style.display!=="block") msg("Cargando…");
-  if(stalled>8000 && now()-lastKick>10000){
-    lastKick=now();
+  if(diagOn) renderDiag();
+  // Con el aviso puesto, reintenta en silencio cada 15 s: si el canal vuelve, el aviso se quita solo.
+  if(errShown){ if(!alive() && now()-lastRetry>15000) retryNow(); return; }
+  // Video congelado: solo se puede saber si el TV informa el tiempo del video.
+  if(!lastAdvance || advancing()) return;
+  var stalled = now()-lastAdvance, rs=0;
+  try{ rs=video.readyState; }catch(e){}
+  if(rs>=3 && !video.paused) return;
+  if(stalled>6000 && !dismissed && $("pmsg").style.display!=="block") msg("Cargando…");
+  if(stalled>8000 && now()-lastKick>12000){
+    lastKick=now(); logEv("reanudar");
     if(hls){ try{ hls.startLoad(); }catch(e){} }
+    else if(stalled>15000){ try{ video.src=playList[playI].url; video.load(); }catch(e){} lastT=-1; }   // el reproductor del TV no se recupera solo: recargar el canal
     tryPlay();
   }
   if(stalled>40000) fail();
+}
+// Diagnóstico (botón AMARILLO o tecla D): datos técnicos para revisar un canal que falla.
+function showDiag(on){ diagOn=on; show($("diag"),on); if(on) renderDiag(); }
+function renderDiag(){
+  var c=playList[playI]||{}, rs="?", ct="?", host="";
+  try{ rs=video.readyState; ct=video.currentTime.toFixed(1); }catch(e){}
+  var m=/^(https?:\/\/[^\/]+)/i.exec(c.url||""); host=m?m[1]:"";
+  $("diag").innerHTML = "<b>Diagnóstico</b><br>Modo: "+esc(curMode)+(nativeHls?" (TV sí reproduce HLS)":" (TV sin HLS propio)")+(hasMSE?" · MSE sí":" · MSE no")
+    +"<br>Estado: "+rs+" · Tiempo: "+ct+" · "+(video.paused?"pausa":"reproduciendo")+" · Calidad: "+(quality()||"?")
+    +(hls && hls.levels && hls.levels.length ? " · Niveles: "+hls.levels.length+" (actual "+(hls.currentLevel+1)+")" : "")
+    +"<br>Servidor: "+esc(host)+"<br>Eventos: "+esc(evLog.join(", "));
 }
 function zap(d){
   if(!playList.length) return;
@@ -926,6 +968,7 @@ var K = {L:37,U:38,R:39,D:40,OK:13, RED:403, PGUP:33, PGDN:34, CHUP:427, CHDN:42
 function isBack(k){ return k===8||k===27||k===461||k===10009||k===166||k===196||k===65385; }
 document.addEventListener("keydown", function(e){
   var k = e.keyCode, handled = true;
+  if(zone==="locked"){ lockedKey(k); if(e.preventDefault) e.preventDefault(); return; }
   if(zone==="search"){
     if(k===K.OK) doSearch(); else if(k===27||k===461||k===10009) closeSearch(); else handled=false;
     if(handled && e.preventDefault) e.preventDefault(); return;
@@ -951,6 +994,7 @@ document.addEventListener("keydown", function(e){
     else if(k===K.D||k===K.L||k===K.CHDN||k===K.PGDN) zap(-1);
     else if(k===K.OK){ if(errShown){ dismissError(); } else showOsd(); }
     else if(k===K.RED||k===70){ toggleFav(playList[playI]); showOsd(); }
+    else if(k===405||k===68){ showDiag(!diagOn); }
     else if(isBack(k)) backFromPlayer();
     else handled=false;
   } else if(zone==="src"){
@@ -1000,6 +1044,93 @@ $("pgPrev").onclick = function(){ pagerI=0; setZone("pager"); pageJump(-1); };
 $("pgNext").onclick = function(){ pagerI=1; setZone("pager"); pageJump(1); };
 $("srcModal").onclick = function(e){ if((e.target||e.srcElement)===this){ show(this,false); backToModalFrom(); } };
 
+/* ---------- acceso con contraseña numérica ----------
+   La dirección no cambia. Se pide una contraseña de 6 dígitos (botones numéricos del control,
+   teclado en pantalla o puntero). Solo se guarda su huella SHA-256, nunca la contraseña,
+   y el TV recuerda el acceso después de la primera vez. */
+var ACCESS_HASH = "fde88fad8f9fcb213a17c4bb1270a1940af740de4e320c2b838dfbc41051b430";
+var PIN_LEN = 6, pin = "", padI = 0, fails = 0, lockUntil = 0, lockTimer = null;
+function sha256(str){
+  var s=unescape(encodeURIComponent(str)), K=[], H=[], i, j, w=[], bytes=[], l, hex="";
+  function rr(x,n){ return (x>>>n)|(x<<(32-n)); }
+  var primes=[], n=2;
+  while(primes.length<64){ var p=true; for(j=0;j<primes.length&&primes[j]*primes[j]<=n;j++) if(n%primes[j]===0){p=false;break;} if(p) primes.push(n); n++; }
+  for(i=0;i<64;i++){ K[i]=(Math.pow(primes[i],1/3)%1)*4294967296|0; if(i<8) H[i]=(Math.pow(primes[i],1/2)%1)*4294967296|0; }
+  for(i=0;i<s.length;i++) bytes.push(s.charCodeAt(i));
+  l=bytes.length*8; bytes.push(0x80);
+  while(bytes.length%64!==56) bytes.push(0);
+  for(i=7;i>=0;i--) bytes.push(i>3?0:(l>>>(i*8))&255);
+  for(i=0;i<bytes.length;i+=64){
+    for(j=0;j<16;j++) w[j]=(bytes[i+j*4]<<24)|(bytes[i+j*4+1]<<16)|(bytes[i+j*4+2]<<8)|bytes[i+j*4+3];
+    for(j=16;j<64;j++){
+      var s0=rr(w[j-15],7)^rr(w[j-15],18)^(w[j-15]>>>3), s1=rr(w[j-2],17)^rr(w[j-2],19)^(w[j-2]>>>10);
+      w[j]=(w[j-16]+s0+w[j-7]+s1)|0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(j=0;j<64;j++){
+      var t1=(h+(rr(e,6)^rr(e,11)^rr(e,25))+((e&f)^(~e&g))+K[j]+w[j])|0;
+      var t2=((rr(a,2)^rr(a,13)^rr(a,22))+((a&b)^(a&c)^(b&c)))|0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  for(i=0;i<8;i++) hex+=("00000000"+(H[i]>>>0).toString(16)).slice(-8);
+  return hex;
+}
+
+function pinOk(p){ return sha256("bebezukitv:"+p)===ACCESS_HASH; }
+function drawPin(){
+  var d=$("pinDots").getElementsByTagName("i");
+  for(var i=0;i<d.length;i++) d[i].className = i<pin.length ? "on" : "";
+}
+function padFocus(){ focusEl($("pk"+padI)); }
+function waitLeft(){ return Math.ceil((lockUntil-now())/1000); }
+function pinKey(k){
+  if(lockUntil>now()){ $("lockErr").innerHTML="Demasiados intentos. Espera "+waitLeft()+" s."; return; }
+  if(k==="del"){ pin=pin.substring(0,pin.length-1); drawPin(); return; }
+  if(k==="ok"){ checkPin(); return; }
+  if(pin.length>=PIN_LEN) return;
+  pin+=k; $("lockErr").innerHTML=""; drawPin();
+  if(pin.length===PIN_LEN) setTimeout(checkPin, 150);
+}
+function checkPin(){
+  if(pin.length<PIN_LEN){ $("lockErr").innerHTML="Escribe los "+PIN_LEN+" dígitos."; return; }
+  if(pinOk(pin)){
+    lsSet("tv_access", ACCESS_HASH); pin=""; drawPin();
+    focusEl(null); show($("locked"),false); loadSource(source); return;
+  }
+  pin=""; drawPin(); fails++;
+  if(fails>=5){
+    fails=0; lockUntil=now()+30000;
+    clearInterval(lockTimer);
+    lockTimer=setInterval(function(){
+      if(lockUntil<=now()){ clearInterval(lockTimer); $("lockErr").innerHTML=""; }
+      else $("lockErr").innerHTML="Demasiados intentos. Espera "+waitLeft()+" s.";
+    }, 1000);
+    $("lockErr").innerHTML="Demasiados intentos. Espera 30 s.";
+  } else $("lockErr").innerHTML="Contraseña incorrecta.";
+}
+function lockedKey(k){
+  var col=padI%3, row=Math.floor(padI/3);
+  if(k>=48 && k<=57){ pinKey(String(k-48)); return; }
+  if(k>=96 && k<=105){ pinKey(String(k-96)); return; }
+  if(k===8 || k===46){ pinKey("del"); return; }
+  if(k===K.L && col>0) padI--; else if(k===K.R && col<2) padI++;
+  else if(k===K.U && row>0) padI-=3; else if(k===K.D && row<3) padI+=3;
+  else if(k===K.OK){ pinKey($("pk"+padI).getAttribute("data-k")); return; }
+  else if(isBack(k)){ pinKey("del"); return; }
+  padFocus();
+}
+function gate(){
+  if(lsGet("tv_access")===ACCESS_HASH){ loadSource(source); return; }
+  show($("loading"),false); show($("locked"),true); zone="locked"; padI=0; padFocus(); drawPin();
+}
+$("pad").onclick = function(e){
+  var t=e.target||e.srcElement;
+  while(t && t!==this && !(t.getAttribute && t.getAttribute("data-k"))) t=t.parentNode;
+  if(t && t!==this){ for(var i=0;i<12;i++) if($("pk"+i)===t) padI=i; padFocus(); pinKey(t.getAttribute("data-k")); }
+};
+
 $("pf0").onclick = function(){ pickProfile(0); };
 $("pf1").onclick = function(){ pickProfile(1); };
 $("hubTiles").onclick = function(e){ var i=dataI(e.target||e.srcElement, this); if(i>-1){ hubF={a:"tile",i:i}; openHubCat(i); } };
@@ -1014,7 +1145,7 @@ $("kExit").onclick = function(){ showProfiles(); };
 $("kPrev").onclick = function(){ kidsPage(-1); };
 $("kNext").onclick = function(){ kidsPage(1); };
 
-loadSource(source);
+gate();
 })();
 </script>
 </body>
