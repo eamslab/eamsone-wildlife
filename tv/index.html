@@ -4,96 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<title>EAMS TV</title>
+<meta name="theme-color" content="#000000">
+<title>BebezukiTV</title>
 <style>
-/* Diseñado para navegadores de TV antiguos: sin grid, sin flex, sin variables CSS. */
-html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b0d12;color:#eee;font-family:Arial,Helvetica,sans-serif}
+/* BebezukiTV — estilo minimalista inspirado en interfaces de TV modernas.
+   Compatible con navegadores de TV antiguos: sin grid, sin flex, sin variables CSS; transform con prefijos. */
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#000;color:#f5f5f7;
+  font-family:-apple-system,"SF Pro Display","Helvetica Neue",Roboto,Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
 *{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}
-#top{position:absolute;left:0;right:0;top:0;height:64px;background:#10131a;border-bottom:1px solid #22262f}
-#brand{position:absolute;left:24px;top:15px;font-size:28px;font-weight:bold;letter-spacing:1px;color:#fff}
-#brand b{color:#ffd400}
-#topBtns{position:absolute;left:250px;top:12px;white-space:nowrap}
-.btn{display:inline-block;padding:8px 20px;margin-right:10px;border:2px solid #2c313c;border-radius:22px;font-size:18px;color:#ccc;background:#161a23;cursor:pointer}
-.btn.f{background:#ffd400;color:#000;border-color:#ffd400}
-#clock{position:absolute;right:24px;top:19px;font-size:22px;color:#9aa}
-#side{position:absolute;left:0;top:65px;bottom:0;width:240px;overflow:hidden;background:#0e1117;border-right:1px solid #1d212b}
-#cats{list-style:none;margin:0;padding:8px 0 40px}
-#cats li{padding:10px 14px 10px 18px;font-size:19px;color:#bbb;border-left:5px solid transparent;white-space:nowrap;overflow:hidden;cursor:pointer}
-#cats li .n{float:right;color:#667;font-size:15px;margin-top:3px}
-#cats li.sel{color:#fff;border-left-color:#ffd400;background:#161b25}
-#cats li.f{background:#ffd400;color:#000;border-left-color:#ffd400}
-#cats li.f .n{color:#333}
-#main{position:absolute;left:241px;right:0;top:65px;bottom:0;padding:0 0 0 20px;overflow:hidden}
-#mainHead{height:54px;position:relative}
-#catTitle{margin:0;padding-top:13px;font-size:26px;font-weight:normal;color:#fff}
-#pageInfo{position:absolute;right:24px;top:19px;color:#889;font-size:17px}
-#grid{font-size:0;line-height:0}
-.card{display:inline-block;vertical-align:top;width:18.4%;margin:0 1.6% 14px 0;background:#161a23;border:3px solid #161a23;border-radius:8px;overflow:hidden;cursor:pointer;line-height:normal}
-.card.f{border-color:#ffd400;background:#262c3a}
-.logo{height:104px;line-height:104px;text-align:center;background:#e9ecf1;overflow:hidden;white-space:nowrap}
-.logo img{max-width:86%;max-height:84px;vertical-align:middle;border:0}
-.ini{display:inline-block;vertical-align:middle;line-height:normal;font-size:34px;font-weight:bold;color:#5a6274}
-.name{padding:8px 10px 2px;font-size:17px;color:#eee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta{padding:2px 10px 8px;font-size:13px;color:#8a92a3;height:24px;white-space:nowrap;overflow:hidden}
-.star{color:#ffd400}
-.tag{display:inline-block;padding:0 5px;margin-right:4px;border:1px solid #3a4150;border-radius:3px;font-size:12px}
-#empty{font-size:20px;color:#889;padding:40px 0;line-height:1.5}
-#hint{position:absolute;left:20px;right:0;bottom:0;height:34px;line-height:34px;color:#778;font-size:15px;border-top:1px solid #1d212b;background:#0b0d12;white-space:nowrap;overflow:hidden}
-#hint b{color:#bbb}
-.red{display:inline-block;width:12px;height:12px;background:#e33;border-radius:6px;margin-right:4px}
-.modal{position:absolute;left:0;top:0;width:100%;height:100%;background:#000;background:rgba(0,0,0,.85);display:none;z-index:40}
-.box{position:absolute;left:50%;top:70px;width:560px;margin-left:-280px;background:#141821;border:2px solid #2c313c;border-radius:12px;padding:20px}
-.box h2{margin:0 0 14px;font-size:24px;font-weight:normal}
-.opt{padding:12px 16px;font-size:20px;color:#ccc;border-radius:8px;cursor:pointer}
-.opt.cur{color:#ffd400}
-.opt.f{background:#ffd400;color:#000}
-#q{width:100%;font-size:26px;padding:12px;border:3px solid #ffd400;border-radius:8px;background:#fff;color:#000}
-.small{font-size:15px;color:#889;margin-top:12px;line-height:1.5}
+#bg{position:absolute;left:0;top:0;width:100%;height:100%;background:#0b0b0e;
+  background:-webkit-linear-gradient(top,#1d1d24 0%,#0b0b0e 45%,#000 100%);
+  background:linear-gradient(to bottom,#1d1d24 0%,#0b0b0e 45%,#000 100%)}
+
+/* Menú lateral flotante */
+#side{position:absolute;left:22px;top:22px;bottom:22px;width:236px;overflow:hidden;border-radius:26px;
+  background:#16161b;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);
+  -webkit-transition:opacity .25s;transition:opacity .25s}
+#side.dim{opacity:.55}
+#brand{padding:26px 24px 14px;font-size:25px;font-weight:700;letter-spacing:-.5px;color:#fff;white-space:nowrap}
+#brand span{font-weight:300;color:#a1a1a6}
+#sideScroll{position:absolute;left:0;right:0;top:76px;bottom:0;overflow:hidden}
+#cats{list-style:none;margin:0;padding:4px 12px 60px}
+#cats li{padding:10px 14px;margin-bottom:2px;font-size:18px;color:#8e8e93;border-radius:12px;white-space:nowrap;overflow:hidden;cursor:pointer}
+#cats li .n{float:right;font-size:14px;color:#636366;margin-top:2px}
+#cats li.sel{color:#fff;font-weight:600}
+#cats li.f{background:#f5f5f7;color:#000;font-weight:600;-webkit-box-shadow:0 8px 24px rgba(0,0,0,.45);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#cats li.f .n{color:#6e6e73}
+#cats li.sep{height:1px;padding:0;margin:8px 14px;background:rgba(255,255,255,.08)}
+
+/* Contenido */
+#main{position:absolute;left:282px;right:0;top:0;bottom:0;overflow:hidden;padding:0 34px 0 22px}
+#mainHead{position:relative;height:104px;padding-top:28px}
+#catTitle{margin:0;font-size:34px;font-weight:700;letter-spacing:-.6px;color:#fff;white-space:nowrap;overflow:hidden;margin-right:420px}
+#pageInfo{font-size:15px;color:#8e8e93;margin-top:4px}
+#topRight{position:absolute;right:0;top:30px;white-space:nowrap}
+.btn{display:inline-block;vertical-align:middle;padding:9px 20px;margin-left:10px;border-radius:22px;font-size:16px;font-weight:600;color:#d1d1d6;
+  background:#2c2c31;background:rgba(255,255,255,.1);cursor:pointer}
+.btn.f{background:#f5f5f7;color:#000;-webkit-box-shadow:0 8px 24px rgba(0,0,0,.5);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#clock{display:inline-block;vertical-align:middle;margin-left:22px;font-size:20px;font-weight:500;color:#a1a1a6}
+
+#grid{font-size:0;line-height:0;padding-top:10px}
+.card{display:inline-block;vertical-align:top;width:18%;margin:0 2% 6px 0;line-height:normal;cursor:pointer}
+.tile{position:relative;padding-bottom:56.25%;border-radius:14px;overflow:hidden;background:#e5e5ea;
+  background:-webkit-linear-gradient(top,#fbfbfd,#dedee3);background:linear-gradient(to bottom,#fbfbfd,#dedee3);
+  -webkit-box-shadow:0 6px 16px rgba(0,0,0,.35);box-shadow:0 6px 16px rgba(0,0,0,.35);
+  -webkit-transition:-webkit-transform .18s ease-out,box-shadow .18s;transition:transform .18s ease-out,box-shadow .18s}
+.tin{position:absolute;left:0;top:0;width:100%;height:100%;display:table;table-layout:fixed}
+.cell{display:table-cell;vertical-align:middle;text-align:center;overflow:hidden}
+.cell img{max-width:72%;max-height:64px;vertical-align:middle;border:0}
+.ini{font-size:30px;font-weight:700;color:#8e8e93;letter-spacing:-.5px}
+.fav{position:absolute;right:8px;top:7px;font-size:15px;color:#ff9f0a}
+.card.f .tile{-webkit-transform:scale(1.09);-o-transform:scale(1.09);-ms-transform:scale(1.09);transform:scale(1.09);
+  -webkit-box-shadow:0 0 0 3px #fff,0 22px 40px rgba(0,0,0,.7);box-shadow:0 0 0 3px #fff,0 22px 40px rgba(0,0,0,.7)}
+.name{padding:12px 2px 0;font-size:15px;font-weight:500;color:#a1a1a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{padding:3px 2px 12px;font-size:12px;color:#636366;height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.f .name{color:#fff;padding-top:16px}
+.card.f .meta{color:#a1a1a6}
+#empty{font-size:20px;color:#8e8e93;padding:50px 0;line-height:1.6}
+
+#hint{position:absolute;left:22px;right:34px;bottom:18px;font-size:14px;color:#6e6e73;white-space:nowrap;overflow:hidden}
+.key{display:inline-block;min-width:26px;padding:2px 7px;margin:0 5px 0 0;border-radius:7px;background:#2c2c31;background:rgba(255,255,255,.12);
+  color:#d1d1d6;font-size:12px;font-weight:600;text-align:center}
+.gap{display:inline-block;width:22px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:5px;background:#ff453a;margin-right:5px}
+
+/* Ventanas */
+.modal{position:absolute;left:0;top:0;width:100%;height:100%;background:#000;background:rgba(0,0,0,.72);display:none;z-index:40}
+.box{position:absolute;left:50%;top:80px;width:520px;margin-left:-260px;background:#1c1c21;border-radius:28px;padding:26px 22px;
+  -webkit-box-shadow:0 30px 80px rgba(0,0,0,.8);box-shadow:0 30px 80px rgba(0,0,0,.8)}
+.box h2{margin:0 0 16px 10px;font-size:24px;font-weight:700;letter-spacing:-.3px}
+.opt{padding:12px 18px;margin-bottom:2px;font-size:19px;color:#d1d1d6;border-radius:14px;cursor:pointer}
+.opt.cur{color:#fff;font-weight:600}
+.opt.f{background:#f5f5f7;color:#000}
+#q{width:100%;font-size:24px;padding:14px 18px;border:0;border-radius:14px;background:#f5f5f7;color:#000;outline:none}
+.small{font-size:14px;color:#8e8e93;margin:14px 0 0 4px;line-height:1.5}
+
+/* Reproductor */
 #player{position:absolute;left:0;top:0;width:100%;height:100%;background:#000;display:none;z-index:50}
 #video{position:absolute;left:0;top:0;width:100%;height:100%;background:#000}
-#osd{position:absolute;left:40px;right:40px;top:30px;padding:14px 18px;background:#000;background:rgba(0,0,0,.78);border-radius:12px;overflow:hidden}
-#osdLogo{float:left;width:120px;height:80px;line-height:80px;text-align:center;background:#e9ecf1;border-radius:6px;margin-right:18px;overflow:hidden}
-#osdLogo img{max-width:90%;max-height:70px;vertical-align:middle}
-#osdName{font-size:30px;color:#fff;margin-top:6px;white-space:nowrap;overflow:hidden}
-#osdInfo{font-size:17px;color:#aab;margin-top:8px}
-#osdNum{position:absolute;right:20px;top:14px;font-size:30px;color:#ffd400}
-#osdKeys{position:absolute;left:40px;right:40px;bottom:26px;text-align:center;font-size:16px;color:#ccd}
-#osdKeys span{background:#000;background:rgba(0,0,0,.7);padding:8px 16px;border-radius:16px}
-#pmsg{position:absolute;left:50%;top:50%;width:640px;margin-left:-320px;margin-top:-50px;text-align:center;font-size:24px;line-height:1.5;color:#fff;background:#000;background:rgba(0,0,0,.75);padding:20px;border-radius:12px;display:none}
-#pmsg small{display:block;font-size:17px;color:#aab;margin-top:6px}
-#loading{position:absolute;left:0;top:0;width:100%;height:100%;background:#0b0d12;z-index:60;text-align:center}
-#loading div{position:absolute;top:44%;left:0;width:100%;font-size:26px;color:#ccc;line-height:1.6}
-#toast{position:absolute;left:50%;bottom:60px;width:420px;margin-left:-210px;text-align:center;background:#ffd400;color:#000;font-size:20px;padding:12px;border-radius:24px;display:none;z-index:70}
+#osd{position:absolute;left:48px;right:48px;bottom:40px;padding:20px 24px;border-radius:26px;overflow:hidden;
+  background:#1c1c21;background:rgba(28,28,33,.86);-webkit-box-shadow:0 20px 60px rgba(0,0,0,.6);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#osdLogo{float:left;width:150px;height:84px;margin-right:22px;border-radius:12px;overflow:hidden;background:#e5e5ea;display:table;table-layout:fixed}
+#osdLogo .cell img{max-height:62px}
+#osdText{overflow:hidden;padding-top:4px}
+#osdName{font-size:28px;font-weight:700;letter-spacing:-.4px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:110px}
+#osdInfo{font-size:16px;color:#a1a1a6;margin-top:6px;white-space:nowrap;overflow:hidden}
+#osdKeys{font-size:13px;color:#8e8e93;margin-top:10px;white-space:nowrap;overflow:hidden}
+#osdNum{position:absolute;right:26px;top:24px;font-size:18px;font-weight:600;color:#8e8e93}
+.live{display:inline-block;padding:2px 8px;margin-right:8px;border-radius:6px;background:#ff453a;color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px}
+#pmsg{position:absolute;left:50%;top:38%;width:600px;margin-left:-300px;text-align:center;font-size:22px;font-weight:600;line-height:1.5;color:#fff;
+  background:#1c1c21;background:rgba(28,28,33,.86);padding:22px 26px;border-radius:24px;display:none}
+#pmsg small{display:block;font-size:15px;font-weight:400;color:#a1a1a6;margin-top:6px}
+
+/* Carga y avisos */
+#loading{position:absolute;left:0;top:0;width:100%;height:100%;background:#000;z-index:60;text-align:center}
+#loadBox{position:absolute;left:0;top:38%;width:100%}
+#loadBrand{font-size:54px;font-weight:700;letter-spacing:-1.5px;color:#fff}
+#loadBrand span{font-weight:300;color:#a1a1a6}
+.spin{width:34px;height:34px;margin:30px auto 18px;border-radius:50%;border:3px solid #3a3a3f;border-top-color:#f5f5f7;
+  -webkit-animation:spin .9s linear infinite;animation:spin .9s linear infinite}
+@-webkit-keyframes spin{to{-webkit-transform:rotate(360deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loadingText{font-size:17px;color:#8e8e93;line-height:1.6}
+#toast{position:absolute;left:50%;top:28px;width:380px;margin-left:-190px;text-align:center;background:#2c2c31;background:rgba(44,44,49,.95);color:#fff;
+  font-size:17px;font-weight:600;padding:12px 18px;border-radius:24px;display:none;z-index:70;-webkit-box-shadow:0 12px 36px rgba(0,0,0,.6);box-shadow:0 12px 36px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
-<div id="top">
-  <div id="brand">EAMS <b>TV</b></div>
-  <div id="topBtns"><span class="btn" id="btnSrc">Lista</span><span class="btn" id="btnSearch">Buscar</span></div>
-  <div id="clock"></div>
+<div id="bg"></div>
+<div id="side">
+  <div id="brand">Bebezuki<span>TV</span></div>
+  <div id="sideScroll"><ul id="cats"></ul></div>
 </div>
-<div id="side"><ul id="cats"></ul></div>
 <div id="main">
-  <div id="mainHead"><h1 id="catTitle"></h1><span id="pageInfo"></span></div>
+  <div id="mainHead">
+    <h1 id="catTitle"></h1>
+    <div id="pageInfo"></div>
+    <div id="topRight"><span class="btn" id="btnSearch">Buscar</span><span class="btn" id="btnSrc">Lista</span><span id="clock"></span></div>
+  </div>
   <div id="grid"></div>
-  <div id="hint"><b>OK</b> Ver canal &nbsp; <b>&#9668; &#9658; &#9650; &#9660;</b> Moverse &nbsp; <span class="red"></span><b>ROJO</b> Favorito &nbsp; <b>CH+ / CH-</b> Página &nbsp; <b>ATRÁS</b> Volver</div>
+  <div id="hint"><span class="key">OK</span>Ver<span class="gap"></span><span class="key">&#9668; &#9658; &#9650; &#9660;</span>Navegar<span class="gap"></span><span class="dot"></span>Favorito<span class="gap"></span><span class="key">CH+ CH&#8211;</span>Página<span class="gap"></span><span class="key">ATRÁS</span>Volver</div>
 </div>
 
-<div class="modal" id="srcModal"><div class="box"><h2>Elige una lista de canales</h2><div id="srcList"></div></div></div>
-<div class="modal" id="searchModal"><div class="box"><h2>Buscar canal</h2><input id="q" type="text" autocomplete="off"><div class="small">Escribe el nombre y pulsa OK. ATRÁS para cancelar.</div></div></div>
+<div class="modal" id="srcModal"><div class="box"><h2>Listas de canales</h2><div id="srcList"></div></div></div>
+<div class="modal" id="searchModal"><div class="box"><h2>Buscar</h2><input id="q" type="text" autocomplete="off" placeholder="Nombre del canal"><div class="small">Escribe y pulsa OK · ATRÁS para cancelar</div></div></div>
 
 <div id="player">
   <video id="video" autoplay playsinline webkit-playsinline></video>
-  <div id="osd"><div id="osdLogo"></div><div id="osdNum"></div><div id="osdName"></div><div id="osdInfo"></div></div>
   <div id="pmsg"></div>
-  <div id="osdKeys"><span><b>&#9650; &#9660;</b> Cambiar canal &nbsp; <b>OK</b> Info &nbsp; <b>ROJO</b> Favorito &nbsp; <b>ATRÁS</b> Salir</span></div>
+  <div id="osd">
+    <div id="osdLogo"></div>
+    <div id="osdNum"></div>
+    <div id="osdText">
+      <div id="osdName"></div>
+      <div id="osdInfo"></div>
+      <div id="osdKeys"><span class="key">&#9650; &#9660;</span>Cambiar canal<span class="gap"></span><span class="key">OK</span>Info<span class="gap"></span><span class="dot"></span>Favorito<span class="gap"></span><span class="key">ATRÁS</span>Salir</div>
+    </div>
+  </div>
 </div>
 
-<div id="loading"><div id="loadingText">Cargando canales…</div></div>
+<div id="loading"><div id="loadBox"><div id="loadBrand">Bebezuki<span>TV</span></div><div class="spin"></div><div id="loadingText">Cargando canales…</div></div></div>
 <div id="toast"></div>
 
 <script>
-/* EAMS TV — interfaz para canales de iptv-org/iptv. Solo ES5 (var, function, XMLHttpRequest). */
+/* BebezukiTV — interfaz para canales de iptv-org/iptv. Solo ES5 (var, function, XMLHttpRequest). */
 (function(){
 "use strict";
 
@@ -165,7 +219,7 @@ function xhr(url, ok, fail){
 }
 function loadSource(src){
   source = src; show($("loading"),true);
-  $("loadingText").innerHTML = "Cargando canales…<br><small>"+esc(src.name)+"</small>";
+  $("loadingText").innerHTML = "Cargando "+esc(src.name.toLowerCase())+"…";
   var key = "tv_cache_"+src.id, cached = lsJSON(key, null);
   var fresh = cached && cached.t && (new Date().getTime() - cached.t) < CACHE_HOURS*3600000;
   if(fresh && !src.url){ start(cached.d); return; }
@@ -224,9 +278,9 @@ function start(text){
     if(a==="Otros") return 1; if(b==="Otros") return -1;
     return byCat[b].length - byCat[a].length;
   });
-  cats = [{t:"Favoritos", dyn:"fav"}, {t:"Recientes", dyn:"rec"}, {t:"Todos los canales", items:channels}];
+  cats = [{t:"Favoritos", dyn:"fav"}, {t:"Recientes", dyn:"rec"}, {t:"Todos", items:channels}];
   for(i=0;i<keys.length;i++) cats.push({t:keys[i], items:byCat[keys[i]]});
-  $("btnSrc").innerHTML = "Lista: " + esc(source.name);
+  $("btnSrc").innerHTML = esc(source.name);
   show($("loading"), false);
   catIndex = sideI = (countFavs()>0 ? 0 : 2);
   renderSide(); selectCat(catIndex); measure(); setZone("side");
@@ -262,6 +316,7 @@ function renderSide(){
   var h="", i;
   for(i=0;i<cats.length;i++){
     var n = catItems(cats[i]).length;
+    if(i===3) h += '<li class="sep"></li>';
     h += '<li id="s'+i+'"'+(i===catIndex?' class="sel"':'')+' data-i="'+i+'"><span class="n">'+n+'</span>'+esc(cats[i].t)+'</li>';
   }
   $("cats").innerHTML = h;
@@ -275,7 +330,7 @@ function selectCat(i){
   renderGrid();
 }
 function scrollSide(){
-  var el=$("s"+sideI), box=$("side"); if(!el) return;
+  var el=$("s"+sideI), box=$("sideScroll"); if(!el) return;
   var top=el.offsetTop, h=el.offsetHeight;
   if(top < box.scrollTop+10) box.scrollTop = Math.max(0, top-60);
   else if(top+h > box.scrollTop+box.offsetHeight-10) box.scrollTop = top+h-box.offsetHeight+60;
@@ -290,15 +345,15 @@ function initials(name){
 window.imgErr = function(img){ var p=img.parentNode; if(p) p.innerHTML='<span class="ini">'+esc(p.getAttribute("data-ini"))+'</span>'; };
 function logoHtml(c){
   var ini = esc(initials(c.name));
-  return c.logo ? '<img src="'+esc(c.logo)+'" alt="" onerror="imgErr(this)">' : '<span class="ini">'+ini+'</span>';
+  return '<div class="cell" data-ini="'+ini+'">'+(c.logo ? '<img src="'+esc(c.logo)+'" alt="" onerror="imgErr(this)">' : '<span class="ini">'+ini+'</span>')+'</div>';
 }
 function metaHtml(c){
   var m = "";
-  if(favs[c.url]) m += '<span class="star">★</span> ';
-  if(c.q) m += '<span class="tag">'+esc(c.q)+'</span>';
-  if(c.n247) m += '<span class="tag">No 24/7</span>';
-  m += esc(c.cats.join(" · "));
-  return m;
+  var p = [];
+  if(c.q) p.push(c.q);
+  if(c.n247) p.push("No 24/7");
+  p.push(c.cats.join(", "));
+  return esc(p.join(" · "));
 }
 function renderGrid(){
   var per=COLS*ROWS, pages=Math.max(1,Math.ceil(items.length/per)), h="", i, c;
@@ -306,7 +361,7 @@ function renderGrid(){
   for(i=page*per;i<Math.min(items.length,(page+1)*per);i++){
     c = items[i];
     h += '<div class="card'+(zone==="grid"&&i===gridI?' f':'')+'" id="c'+i+'" data-i="'+i+'">'
-      +  '<div class="logo" data-ini="'+esc(initials(c.name))+'">'+logoHtml(c)+'</div>'
+      +  '<div class="tile"><div class="tin">'+logoHtml(c)+'</div>'+(favs[c.url]?'<span class="fav">★</span>':'')+'</div>'
       +  '<div class="name">'+esc(c.name)+'</div><div class="meta">'+metaHtml(c)+'</div></div>';
   }
   if(!items.length){
@@ -315,14 +370,14 @@ function renderGrid(){
         : d==="rec" ? "Aquí aparecerán los últimos canales que veas." : "No hay canales en esta sección.")+'</div>';
   }
   $("grid").innerHTML = h;
-  $("pageInfo").innerHTML = items.length ? items.length+" canales · Página "+(page+1)+" de "+pages : "";
+  $("pageInfo").innerHTML = items.length ? items.length+" canales  ·  Página "+(page+1)+" de "+pages : "";
 }
 function measure(){
   // Calcula cuántas filas caben según el alto real de la pantalla del TV.
   var card = $("grid").firstChild;
   if(!card || !card.offsetHeight) return;
-  var avail = $("main").offsetHeight - $("mainHead").offsetHeight - $("hint").offsetHeight - 8;
-  var r = Math.max(2, Math.floor(avail/(card.offsetHeight+14)));
+  var avail = $("main").offsetHeight - $("mainHead").offsetHeight - $("hint").offsetHeight - 40;
+  var r = Math.max(2, Math.floor(avail/(card.offsetHeight+6)));
   if(r!==ROWS){ ROWS=r; renderGrid(); }
 }
 function setGrid(i){
@@ -343,9 +398,10 @@ function setZone(z){
   rmClass($("s"+sideI),"f"); rmClass($("c"+gridI),"f");
   rmClass($("btnSrc"),"f"); rmClass($("btnSearch"),"f");
   zone = z;
+  if(z==="side") rmClass($("side"),"dim"); else addClass($("side"),"dim");
   if(z==="side"){ addClass($("s"+sideI),"f"); scrollSide(); }
   if(z==="grid"){ if(!items.length){ zone="side"; addClass($("s"+sideI),"f"); return; } addClass($("c"+gridI),"f"); }
-  if(z==="top") addClass(topI===0?$("btnSrc"):$("btnSearch"),"f");
+  if(z==="top") addClass(topI===0?$("btnSearch"):$("btnSrc"),"f");
 }
 function sideMove(d){
   var n=sideI+d; if(n<0){ setZone("top"); return; } if(n>=cats.length) return;
@@ -418,13 +474,12 @@ function stopStream(){
 }
 function showOsd(){
   var c=playList[playI];
-  $("osdLogo").setAttribute("data-ini", initials(c.name));
   $("osdLogo").innerHTML = logoHtml(c);
-  $("osdName").innerHTML = (favs[c.url]?'<span class="star">★</span> ':'')+esc(c.name);
-  $("osdInfo").innerHTML = esc(c.cats.join(" · ")) + (c.q?" · "+esc(c.q):"") + (c.n247?" · No emite 24/7":"") + (c.geo?" · Puede estar bloqueado en tu país":"");
+  $("osdName").innerHTML = esc(c.name)+(favs[c.url]?' <span class="fav" style="position:static">★</span>':'');
+  $("osdInfo").innerHTML = '<span class="live">EN VIVO</span>'+esc(c.cats.join(", ")) + (c.q?" · "+esc(c.q):"") + (c.n247?" · No emite 24/7":"") + (c.geo?" · Puede estar bloqueado en tu país":"");
   $("osdNum").innerHTML = (playI+1)+" / "+playList.length;
-  show($("osd"),true); show($("osdKeys"),true);
-  clearTimeout(osdTimer); osdTimer=setTimeout(function(){ show($("osd"),false); show($("osdKeys"),false); },5000);
+  show($("osd"),true);
+  clearTimeout(osdTimer); osdTimer=setTimeout(function(){ show($("osd"),false); },5000);
 }
 function msg(html){ var m=$("pmsg"); if(html){ m.innerHTML=html; show(m,true); } else show(m,false); }
 function tune(now){
@@ -464,7 +519,7 @@ function fail(){
   var c=playList[playI], extra="";
   if(location.protocol==="https:" && c.url.indexOf("http:")===0) extra="<small>Este canal usa un enlace http y el navegador puede bloquearlo en una página https.</small>";
   msg("Este canal no está disponible ahora.<small>&#9650; &#9660; para cambiar de canal · OK para reintentar</small>"+extra);
-  show($("osd"),true); show($("osdKeys"),true); clearTimeout(osdTimer);
+  show($("osd"),true); clearTimeout(osdTimer);
 }
 video.addEventListener("playing", function(){ clearTimeout(failTimer); msg(""); }, false);
 video.addEventListener("waiting", function(){ if(zone==="player") msg("Cargando…"); }, false);
@@ -499,8 +554,9 @@ document.addEventListener("keydown", function(e){
   } else if(zone==="top"){
     if(k===K.L && topI>0){ topI=0; setZone("top"); }
     else if(k===K.R && topI<1){ topI=1; setZone("top"); }
-    else if(k===K.D||isBack(k)) setZone("side");
-    else if(k===K.OK){ if(topI===0) openSources(); else openSearch(); }
+    else if(k===K.D) setZone(items.length?"grid":"side");
+    else if(isBack(k)) setZone("side");
+    else if(k===K.OK){ if(topI===0) openSearch(); else openSources(); }
     else if(k!==K.L && k!==K.R && k!==K.U) handled=false;
   } else if(zone==="side"){
     if(k===K.U) sideMove(-1); else if(k===K.D) sideMove(1);
@@ -524,8 +580,8 @@ function dataI(t, stop){ while(t && t!==stop){ if(t.getAttribute && t.getAttribu
 $("grid").onclick = function(e){ var i=dataI(e.target||e.srcElement, this); if(i>-1){ setZone("grid"); setGrid(i); openPlayer(items,i); } };
 $("cats").onclick = function(e){ var i=dataI(e.target||e.srcElement, this); if(i>-1){ rmClass($("s"+sideI),"f"); sideI=i; selectCat(i); setZone("side"); } };
 $("srcList").onclick = function(e){ var i=dataI(e.target||e.srcElement, this); if(i>-1) pickSource(i); };
-$("btnSrc").onclick = function(){ topI=0; setZone("top"); openSources(); };
-$("btnSearch").onclick = function(){ topI=1; setZone("top"); openSearch(); };
+$("btnSrc").onclick = function(){ topI=1; setZone("top"); openSources(); };
+$("btnSearch").onclick = function(){ topI=0; setZone("top"); openSearch(); };
 $("player").onclick = function(){ showOsd(); };
 $("srcModal").onclick = function(e){ if((e.target||e.srcElement)===this){ show(this,false); setZone("top"); } };
 

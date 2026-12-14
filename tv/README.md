@@ -1,8 +1,9 @@
-# EAMS TV
+# BebezukiTV
 
 Interfaz para ver en el navegador de un TV antiguo los canales gratuitos del repositorio
 [iptv-org/iptv](https://github.com/iptv-org/iptv).
 
+- Diseño moderno y minimalista inspirado en la interfaz de Apple TV: menú lateral flotante, mosaicos 16:9 que se elevan al enfocarlos y panel de información translúcido.
 - Portadas (logos) y nombres de cada canal, organizados por categorías en español.
 - Se maneja con el control remoto: flechas, OK, ATRÁS, CH+/CH- y botón ROJO (favoritos).
 - Favoritos y canales recientes se guardan en el TV.
