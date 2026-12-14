@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>EAMS TV</title>
+<style>
+/* Diseñado para navegadores de TV antiguos: sin grid, sin flex, sin variables CSS. */
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b0d12;color:#eee;font-family:Arial,Helvetica,sans-serif}
+*{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box}
+#top{position:absolute;left:0;right:0;top:0;height:64px;background:#10131a;border-bottom:1px solid #22262f}
+#brand{position:absolute;left:24px;top:15px;font-size:28px;font-weight:bold;letter-spacing:1px;color:#fff}
+#brand b{color:#ffd400}
+#topBtns{position:absolute;left:250px;top:12px;white-space:nowrap}
+.btn{display:inline-block;padding:8px 20px;margin-right:10px;border:2px solid #2c313c;border-radius:22px;font-size:18px;color:#ccc;background:#161a23;cursor:pointer}
+.btn.f{background:#ffd400;color:#000;border-color:#ffd400}
+#clock{position:absolute;right:24px;top:19px;font-size:22px;color:#9aa}
+#side{position:absolute;left:0;top:65px;bottom:0;width:240px;overflow:hidden;background:#0e1117;border-right:1px solid #1d212b}
+#cats{list-style:none;margin:0;padding:8px 0 40px}
+#cats li{padding:10px 14px 10px 18px;font-size:19px;color:#bbb;border-left:5px solid transparent;white-space:nowrap;overflow:hidden;cursor:pointer}
+#cats li .n{float:right;color:#667;font-size:15px;margin-top:3px}
+#cats li.sel{color:#fff;border-left-color:#ffd400;background:#161b25}
+#cats li.f{background:#ffd400;color:#000;border-left-color:#ffd400}
+#cats li.f .n{color:#333}
+#main{position:absolute;left:241px;right:0;top:65px;bottom:0;padding:0 0 0 20px;overflow:hidden}
+#mainHead{height:54px;position:relative}
+#catTitle{margin:0;padding-top:13px;font-size:26px;font-weight:normal;color:#fff}
+#pageInfo{position:absolute;right:24px;top:19px;color:#889;font-size:17px}
+#grid{font-size:0;line-height:0}
+.card{display:inline-block;vertical-align:top;width:18.4%;margin:0 1.6% 14px 0;background:#161a23;border:3px solid #161a23;border-radius:8px;overflow:hidden;cursor:pointer;line-height:normal}
+.card.f{border-color:#ffd400;background:#262c3a}
+.logo{height:104px;line-height:104px;text-align:center;background:#e9ecf1;overflow:hidden;white-space:nowrap}
+.logo img{max-width:86%;max-height:84px;vertical-align:middle;border:0}
+.ini{display:inline-block;vertical-align:middle;line-height:normal;font-size:34px;font-weight:bold;color:#5a6274}
+.name{padding:8px 10px 2px;font-size:17px;color:#eee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{padding:2px 10px 8px;font-size:13px;color:#8a92a3;height:24px;white-space:nowrap;overflow:hidden}
+.star{color:#ffd400}
+.tag{display:inline-block;padding:0 5px;margin-right:4px;border:1px solid #3a4150;border-radius:3px;font-size:12px}
+#empty{font-size:20px;color:#889;padding:40px 0;line-height:1.5}
+#hint{position:absolute;left:20px;right:0;bottom:0;height:34px;line-height:34px;color:#778;font-size:15px;border-top:1px solid #1d212b;background:#0b0d12;white-space:nowrap;overflow:hidden}
+#hint b{color:#bbb}
+.red{display:inline-block;width:12px;height:12px;background:#e33;border-radius:6px;margin-right:4px}
+.modal{position:absolute;left:0;top:0;width:100%;height:100%;background:#000;background:rgba(0,0,0,.85);display:none;z-index:40}
+.box{position:absolute;left:50%;top:70px;width:560px;margin-left:-280px;background:#141821;border:2px solid #2c313c;border-radius:12px;padding:20px}
+.box h2{margin:0 0 14px;font-size:24px;font-weight:normal}
+.opt{padding:12px 16px;font-size:20px;color:#ccc;border-radius:8px;cursor:pointer}
+.opt.cur{color:#ffd400}
+.opt.f{background:#ffd400;color:#000}
+#q{width:100%;font-size:26px;padding:12px;border:3px solid #ffd400;border-radius:8px;background:#fff;color:#000}
+.small{font-size:15px;color:#889;margin-top:12px;line-height:1.5}
+#player{position:absolute;left:0;top:0;width:100%;height:100%;background:#000;display:none;z-index:50}
+#video{position:absolute;left:0;top:0;width:100%;height:100%;background:#000}
+#osd{position:absolute;left:40px;right:40px;top:30px;padding:14px 18px;background:#000;background:rgba(0,0,0,.78);border-radius:12px;overflow:hidden}
+#osdLogo{float:left;width:120px;height:80px;line-height:80px;text-align:center;background:#e9ecf1;border-radius:6px;margin-right:18px;overflow:hidden}
+#osdLogo img{max-width:90%;max-height:70px;vertical-align:middle}
+#osdName{font-size:30px;color:#fff;margin-top:6px;white-space:nowrap;overflow:hidden}
+#osdInfo{font-size:17px;color:#aab;margin-top:8px}
+#osdNum{position:absolute;right:20px;top:14px;font-size:30px;color:#ffd400}
+#osdKeys{position:absolute;left:40px;right:40px;bottom:26px;text-align:center;font-size:16px;color:#ccd}
+#osdKeys span{background:#000;background:rgba(0,0,0,.7);padding:8px 16px;border-radius:16px}
+#pmsg{position:absolute;left:50%;top:50%;width:640px;margin-left:-320px;margin-top:-50px;text-align:center;font-size:24px;line-height:1.5;color:#fff;background:#000;background:rgba(0,0,0,.75);padding:20px;border-radius:12px;display:none}
+#pmsg small{display:block;font-size:17px;color:#aab;margin-top:6px}
+#loading{position:absolute;left:0;top:0;width:100%;height:100%;background:#0b0d12;z-index:60;text-align:center}
+#loading div{position:absolute;top:44%;left:0;width:100%;font-size:26px;color:#ccc;line-height:1.6}
+#toast{position:absolute;left:50%;bottom:60px;width:420px;margin-left:-210px;text-align:center;background:#ffd400;color:#000;font-size:20px;padding:12px;border-radius:24px;display:none;z-index:70}
+</style>
+</head>
+<body>
+<div id="top">
+  <div id="brand">EAMS <b>TV</b></div>
+  <div id="topBtns"><span class="btn" id="btnSrc">Lista</span><span class="btn" id="btnSearch">Buscar</span></div>
+  <div id="clock"></div>
+</div>
+<div id="side"><ul id="cats"></ul></div>
+<div id="main">
+  <div id="mainHead"><h1 id="catTitle"></h1><span id="pageInfo"></span></div>
+  <div id="grid"></div>
+  <div id="hint"><b>OK</b> Ver canal &nbsp; <b>&#9668; &#9658; &#9650; &#9660;</b> Moverse &nbsp; <span class="red"></span><b>ROJO</b> Favorito &nbsp; <b>CH+ / CH-</b> Página &nbsp; <b>ATRÁS</b> Volver</div>
+</div>
+
+<div class="modal" id="srcModal"><div class="box"><h2>Elige una lista de canales</h2><div id="srcList"></div></div></div>
+<div class="modal" id="searchModal"><div class="box"><h2>Buscar canal</h2><input id="q" type="text" autocomplete="off"><div class="small">Escribe el nombre y pulsa OK. ATRÁS para cancelar.</div></div></div>
+
+<div id="player">
+  <video id="video" autoplay playsinline webkit-playsinline></video>
+  <div id="osd"><div id="osdLogo"></div><div id="osdNum"></div><div id="osdName"></div><div id="osdInfo"></div></div>
+  <div id="pmsg"></div>
+  <div id="osdKeys"><span><b>&#9650; &#9660;</b> Cambiar canal &nbsp; <b>OK</b> Info &nbsp; <b>ROJO</b> Favorito &nbsp; <b>ATRÁS</b> Salir</span></div>
+</div>
+
+<div id="loading"><div id="loadingText">Cargando canales…</div></div>
+<div id="toast"></div>
+
+<script>
+/* EAMS TV — interfaz para canales de iptv-org/iptv. Solo ES5 (var, function, XMLHttpRequest). */
+(function(){
+"use strict";
+
+var BASES = ["https://iptv-org.github.io/iptv/", "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/"];
+var SOURCES = [
+  {id:"spa", name:"Canales en español", path:"languages/spa.m3u"},
+  {id:"co",  name:"Colombia",           path:"countries/co.m3u"},
+  {id:"mx",  name:"México",             path:"countries/mx.m3u"},
+  {id:"ar",  name:"Argentina",          path:"countries/ar.m3u"},
+  {id:"es",  name:"España",             path:"countries/es.m3u"},
+  {id:"us",  name:"Estados Unidos",     path:"countries/us.m3u"},
+  {id:"eng", name:"Canales en inglés",  path:"languages/eng.m3u"},
+  {id:"all", name:"Todos (lista muy grande)", path:"index.m3u"}
+];
+var CAT_ES = {
+  "General":"General","News":"Noticias","Sports":"Deportes","Movies":"Películas","Series":"Series",
+  "Kids":"Infantil","Music":"Música","Entertainment":"Entretenimiento","Religious":"Religión",
+  "Documentary":"Documentales","Animation":"Animación","Education":"Educación","Culture":"Cultura",
+  "Legislative":"Legislativo","Lifestyle":"Estilo de vida","Outdoor":"Aire libre","Comedy":"Comedia",
+  "Travel":"Viajes","Family":"Familia","Classic":"Clásicos","Business":"Negocios","Cooking":"Cocina",
+  "Public":"Pública","Science":"Ciencia","Weather":"Clima","Shop":"Compras","Auto":"Motor",
+  "Relax":"Relax","Interactive":"Interactivo","Undefined":"Otros"
+};
+var CACHE_HOURS = 12;
+var COLS = 5, ROWS = 3;
+
+/* ---------- utilidades ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function hasClass(el,c){ return (" "+el.className+" ").indexOf(" "+c+" ") > -1; }
+function addClass(el,c){ if(el && !hasClass(el,c)) el.className = (el.className ? el.className+" " : "") + c; }
+function rmClass(el,c){ if(el) el.className = (" "+el.className+" ").replace(" "+c+" "," ").replace(/^\s+|\s+$/g,""); }
+function trim(s){ return s.replace(/^\s+|\s+$/g,""); }
+function lsGet(k){ try{ return window.localStorage ? localStorage.getItem(k) : null; }catch(e){ return null; } }
+function lsSet(k,v){ try{ if(window.localStorage) localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+function lsJSON(k,def){ var v=lsGet(k); if(!v) return def; try{ return JSON.parse(v); }catch(e){ return def; } }
+function show(el,on){ el.style.display = on ? "block" : "none"; }
+var toastTimer;
+function toast(msg){ var t=$("toast"); t.innerHTML=esc(msg); show(t,true); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ show(t,false); },1800); }
+
+/* ---------- estado ---------- */
+var channels = [], cats = [], catIndex = 2, items = [];
+var zone = "side", sideI = 2, gridI = 0, page = 0, topI = 0, srcI = 0;
+var favs = lsJSON("tv_favs", {}), recents = lsJSON("tv_recent", []);
+var source = null, customUrl = null;
+
+(function readQuery(){
+  var m = /[?&]m3u=([^&]+)/.exec(location.search);
+  if(m){ customUrl = decodeURIComponent(m[1]); SOURCES.unshift({id:"custom", name:"Mi lista", url:customUrl}); }
+})();
+function findSource(id){ for(var i=0;i<SOURCES.length;i++) if(SOURCES[i].id===id) return SOURCES[i]; return null; }
+source = (customUrl && SOURCES[0]) || findSource(lsGet("tv_src")) || SOURCES[0];
+
+/* ---------- reloj ---------- */
+function tick(){ var d=new Date(), h=d.getHours(), m=d.getMinutes(); $("clock").innerHTML=(h<10?"0":"")+h+":"+(m<10?"0":"")+m; }
+tick(); setInterval(tick, 20000);
+
+/* ---------- carga de la lista ---------- */
+function xhr(url, ok, fail){
+  var r = new XMLHttpRequest(), done=false;
+  r.open("GET", url, true);
+  try{ r.timeout = 30000; }catch(e){}
+  r.onreadystatechange = function(){
+    if(r.readyState!==4 || done) return; done=true;
+    if(r.status>=200 && r.status<300 && r.responseText) ok(r.responseText); else fail();
+  };
+  r.ontimeout = function(){ if(!done){ done=true; fail(); } };
+  r.send();
+}
+function loadSource(src){
+  source = src; show($("loading"),true);
+  $("loadingText").innerHTML = "Cargando canales…<br><small>"+esc(src.name)+"</small>";
+  var key = "tv_cache_"+src.id, cached = lsJSON(key, null);
+  var fresh = cached && cached.t && (new Date().getTime() - cached.t) < CACHE_HOURS*3600000;
+  if(fresh && !src.url){ start(cached.d); return; }
+  var urls = src.url ? [src.url] : [BASES[0]+src.path, BASES[1]+src.path], i=0;
+  function next(){
+    if(i>=urls.length){
+      if(cached){ toast("Sin conexión: usando lista guardada"); start(cached.d); }
+      else $("loadingText").innerHTML = "No se pudo descargar la lista de canales.<br><small>Revisa la conexión del TV y recarga la página.</small>";
+      return;
+    }
+    xhr(urls[i++], function(text){
+      if(!src.url) lsSet(key, JSON.stringify({t:new Date().getTime(), d:text}));
+      start(text);
+    }, next);
+  }
+  next();
+}
+
+function attr(line, name){ var m = new RegExp(name+'="([^"]*)"').exec(line); return m ? m[1] : ""; }
+function parseM3U(text){
+  var lines = text.split(/\r?\n/), out = [], cur = null, i, s, q, p;
+  for(i=0;i<lines.length;i++){
+    s = trim(lines[i]); if(!s) continue;
+    if(s.indexOf("#EXTINF")===0){
+      p = s.lastIndexOf('"'); p = s.indexOf(",", p>0 ? p : 0);
+      var name = p>-1 ? trim(s.substring(p+1)) : "Canal";
+      q = /\((\d{3,4}[pi])\)/.exec(name);
+      cur = {
+        logo: attr(s,"tvg-logo"), group: attr(s,"group-title"),
+        q: q ? q[1] : "", n247: /\[Not 24\/7\]/i.test(name), geo: /\[Geo-blocked\]/i.test(name),
+        name: trim(name.replace(/\s*\(\d{3,4}[pi]\)/g,"").replace(/\s*\[[^\]]*\]/g,"")) || "Canal"
+      };
+    } else if(s.charAt(0)!=="#" && cur){
+      cur.url = s; out.push(cur); cur = null;
+    }
+  }
+  return out;
+}
+
+function start(text){
+  var list = parseM3U(text), byCat = {}, keys = [], i, j, g, c;
+  channels = [];
+  for(i=0;i<list.length;i++){
+    c = list[i]; g = c.group ? c.group.split(";") : ["Undefined"];
+    if((";"+c.group+";").indexOf(";XXX;")>-1) continue;
+    c.cats = [];
+    for(j=0;j<g.length;j++){
+      var k = CAT_ES[trim(g[j])] || trim(g[j]) || "Otros";
+      c.cats.push(k);
+      if(!byCat[k]){ byCat[k]=[]; keys.push(k); }
+      byCat[k].push(c);
+    }
+    channels.push(c);
+  }
+  keys.sort(function(a,b){
+    if(a==="Otros") return 1; if(b==="Otros") return -1;
+    return byCat[b].length - byCat[a].length;
+  });
+  cats = [{t:"Favoritos", dyn:"fav"}, {t:"Recientes", dyn:"rec"}, {t:"Todos los canales", items:channels}];
+  for(i=0;i<keys.length;i++) cats.push({t:keys[i], items:byCat[keys[i]]});
+  $("btnSrc").innerHTML = "Lista: " + esc(source.name);
+  show($("loading"), false);
+  catIndex = sideI = (countFavs()>0 ? 0 : 2);
+  renderSide(); selectCat(catIndex); measure(); setZone("side");
+}
+
+/* ---------- favoritos / recientes ---------- */
+function countFavs(){ var n=0; for(var k in favs) if(favs.hasOwnProperty(k)) n++; return n; }
+function byUrl(url){ for(var i=0;i<channels.length;i++) if(channels[i].url===url) return channels[i]; return null; }
+function catItems(cat){
+  if(cat.items) return cat.items;
+  var out=[], i;
+  if(cat.dyn==="fav"){ for(i=0;i<channels.length;i++) if(favs[channels[i].url]) out.push(channels[i]); }
+  if(cat.dyn==="rec"){ for(i=0;i<recents.length;i++){ var c=byUrl(recents[i]); if(c) out.push(c); } }
+  return out;
+}
+function toggleFav(c){
+  if(!c) return;
+  if(favs[c.url]){ delete favs[c.url]; toast("Quitado de favoritos"); }
+  else { favs[c.url]=1; toast("★ Añadido a favoritos"); }
+  lsSet("tv_favs", JSON.stringify(favs));
+  renderSide();
+  if(cats[catIndex].dyn==="fav"){ items=catItems(cats[catIndex]); if(gridI>=items.length) gridI=Math.max(0,items.length-1); }
+  renderGrid();
+}
+function addRecent(c){
+  for(var i=recents.length-1;i>=0;i--) if(recents[i]===c.url) recents.splice(i,1);
+  recents.unshift(c.url); if(recents.length>40) recents.length=40;
+  lsSet("tv_recent", JSON.stringify(recents));
+}
+
+/* ---------- menú lateral ---------- */
+function renderSide(){
+  var h="", i;
+  for(i=0;i<cats.length;i++){
+    var n = catItems(cats[i]).length;
+    h += '<li id="s'+i+'"'+(i===catIndex?' class="sel"':'')+' data-i="'+i+'"><span class="n">'+n+'</span>'+esc(cats[i].t)+'</li>';
+  }
+  $("cats").innerHTML = h;
+  if(zone==="side") addClass($("s"+sideI),"f");
+}
+var catTimer;
+function selectCat(i){
+  rmClass($("s"+catIndex),"sel"); catIndex=i; addClass($("s"+i),"sel");
+  items = catItems(cats[i]); gridI=0; page=0;
+  $("catTitle").innerHTML = esc(cats[i].t);
+  renderGrid();
+}
+function scrollSide(){
+  var el=$("s"+sideI), box=$("side"); if(!el) return;
+  var top=el.offsetTop, h=el.offsetHeight;
+  if(top < box.scrollTop+10) box.scrollTop = Math.max(0, top-60);
+  else if(top+h > box.scrollTop+box.offsetHeight-10) box.scrollTop = top+h-box.offsetHeight+60;
+}
+
+/* ---------- cuadrícula de canales ---------- */
+function initials(name){
+  var w = name.replace(/[^A-Za-z0-9ÁÉÍÓÚÑáéíóúñ ]/g,"").split(" "), s="";
+  for(var i=0;i<w.length && s.length<3;i++) if(w[i]) s+=w[i].charAt(0).toUpperCase();
+  return s || "TV";
+}
+window.imgErr = function(img){ var p=img.parentNode; if(p) p.innerHTML='<span class="ini">'+esc(p.getAttribute("data-ini"))+'</span>'; };
+function logoHtml(c){
+  var ini = esc(initials(c.name));
+  return c.logo ? '<img src="'+esc(c.logo)+'" alt="" onerror="imgErr(this)">' : '<span class="ini">'+ini+'</span>';
+}
+function metaHtml(c){
+  var m = "";
+  if(favs[c.url]) m += '<span class="star">★</span> ';
+  if(c.q) m += '<span class="tag">'+esc(c.q)+'</span>';
+  if(c.n247) m += '<span class="tag">No 24/7</span>';
+  m += esc(c.cats.join(" · "));
+  return m;
+}
+function renderGrid(){
+  var per=COLS*ROWS, pages=Math.max(1,Math.ceil(items.length/per)), h="", i, c;
+  if(page>=pages) page=pages-1;
+  for(i=page*per;i<Math.min(items.length,(page+1)*per);i++){
+    c = items[i];
+    h += '<div class="card'+(zone==="grid"&&i===gridI?' f':'')+'" id="c'+i+'" data-i="'+i+'">'
+      +  '<div class="logo" data-ini="'+esc(initials(c.name))+'">'+logoHtml(c)+'</div>'
+      +  '<div class="name">'+esc(c.name)+'</div><div class="meta">'+metaHtml(c)+'</div></div>';
+  }
+  if(!items.length){
+    var d = cats[catIndex].dyn;
+    h = '<div id="empty">'+(d==="fav" ? "Aún no tienes favoritos.<br>Selecciona un canal y pulsa el botón ROJO (o la tecla F) para guardarlo aquí."
+        : d==="rec" ? "Aquí aparecerán los últimos canales que veas." : "No hay canales en esta sección.")+'</div>';
+  }
+  $("grid").innerHTML = h;
+  $("pageInfo").innerHTML = items.length ? items.length+" canales · Página "+(page+1)+" de "+pages : "";
+}
+function measure(){
+  // Calcula cuántas filas caben según el alto real de la pantalla del TV.
+  var card = $("grid").firstChild;
+  if(!card || !card.offsetHeight) return;
+  var avail = $("main").offsetHeight - $("mainHead").offsetHeight - $("hint").offsetHeight - 8;
+  var r = Math.max(2, Math.floor(avail/(card.offsetHeight+14)));
+  if(r!==ROWS){ ROWS=r; renderGrid(); }
+}
+function setGrid(i){
+  if(i<0 || i>=items.length) return;
+  var per=COLS*ROWS, np=Math.floor(i/per);
+  rmClass($("c"+gridI),"f"); gridI=i;
+  if(np!==page){ page=np; renderGrid(); }
+  addClass($("c"+gridI),"f");
+}
+function pageJump(d){
+  var per=COLS*ROWS, pages=Math.ceil(items.length/per), np=page+d;
+  if(np<0 || np>=pages) return;
+  setGrid(Math.min(items.length-1, gridI + d*per));
+}
+
+/* ---------- zonas de foco (navegación con control remoto) ---------- */
+function setZone(z){
+  rmClass($("s"+sideI),"f"); rmClass($("c"+gridI),"f");
+  rmClass($("btnSrc"),"f"); rmClass($("btnSearch"),"f");
+  zone = z;
+  if(z==="side"){ addClass($("s"+sideI),"f"); scrollSide(); }
+  if(z==="grid"){ if(!items.length){ zone="side"; addClass($("s"+sideI),"f"); return; } addClass($("c"+gridI),"f"); }
+  if(z==="top") addClass(topI===0?$("btnSrc"):$("btnSearch"),"f");
+}
+function sideMove(d){
+  var n=sideI+d; if(n<0){ setZone("top"); return; } if(n>=cats.length) return;
+  rmClass($("s"+sideI),"f"); sideI=n; addClass($("s"+sideI),"f"); scrollSide();
+  clearTimeout(catTimer); catTimer=setTimeout(function(){ selectCat(sideI); },250);
+}
+function gridMove(dx,dy){
+  var col=gridI%COLS, n;
+  if(dx){
+    if(dx<0 && col===0){ setZone("side"); return; }
+    setGrid(gridI+dx); return;
+  }
+  n = gridI + dy*COLS;
+  if(n<0){ setZone("top"); return; }
+  if(n>=items.length){ if(Math.floor((items.length-1)/COLS) > Math.floor(gridI/COLS)) n=items.length-1; else return; }
+  setGrid(n);
+}
+
+/* ---------- modales: lista y búsqueda ---------- */
+function openSources(){
+  var h="";
+  for(var i=0;i<SOURCES.length;i++){
+    if(SOURCES[i]===source) srcI=i;
+    h += '<div class="opt'+(SOURCES[i]===source?' cur':'')+'" id="o'+i+'" data-i="'+i+'">'+esc(SOURCES[i].name)+(SOURCES[i]===source?' ✓':'')+'</div>';
+  }
+  $("srcList").innerHTML=h; show($("srcModal"),true); zone="src"; addClass($("o"+srcI),"f");
+}
+function srcMove(d){ var n=srcI+d; if(n<0||n>=SOURCES.length) return; rmClass($("o"+srcI),"f"); srcI=n; addClass($("o"+srcI),"f"); }
+function pickSource(i){
+  show($("srcModal"),false);
+  if(SOURCES[i]!==source){ if(SOURCES[i].id!=="custom") lsSet("tv_src",SOURCES[i].id); loadSource(SOURCES[i]); }
+  else setZone("top");
+}
+function openSearch(){ show($("searchModal"),true); zone="search"; var q=$("q"); q.value=""; try{ q.focus(); }catch(e){} }
+function doSearch(){
+  var q = trim($("q").value).toLowerCase(); show($("searchModal"),false); try{ $("q").blur(); }catch(e){}
+  if(!q){ setZone("top"); return; }
+  var out=[]; for(var i=0;i<channels.length;i++) if(channels[i].name.toLowerCase().indexOf(q)>-1) out.push(channels[i]);
+  if(cats[cats.length-1].search) cats.pop();
+  cats.push({t:'Búsqueda: "'+$("q").value+'"', items:out, search:true});
+  renderSide(); sideI=cats.length-1; selectCat(sideI); setZone(out.length?"grid":"side");
+}
+function closeSearch(){ show($("searchModal"),false); try{ $("q").blur(); }catch(e){} setZone("top"); }
+
+/* ---------- reproductor ---------- */
+var video=$("video"), hls=null, playList=[], playI=0, zapTimer, osdTimer, failTimer, modes=[], modeI=0, pushed=false;
+var nativeHls = false;
+try{ nativeHls = !!(video.canPlayType("application/vnd.apple.mpegurl") || video.canPlayType("application/x-mpegURL")); }catch(e){}
+var hasMSE = !!(window.MediaSource || window.WebKitMediaSource);
+
+function loadHlsJs(cb){
+  if(window.Hls){ cb(); return; }
+  var s=document.createElement("script"); s.src="hls.min.js";
+  s.onload=function(){ cb(); }; s.onerror=function(){ cb(); };
+  document.getElementsByTagName("head")[0].appendChild(s);
+}
+function openPlayer(list, i){
+  playList=list; playI=i; show($("player"),true); zone="player";
+  if(window.history && history.pushState && !pushed){ try{ history.pushState({tv:1},""); pushed=true; }catch(e){} }
+  tune(true);
+}
+function closePlayer(){
+  stopStream(); show($("player"),false); zone="grid";
+  renderGrid(); setZone("grid");
+}
+function stopStream(){
+  clearTimeout(failTimer); clearTimeout(zapTimer);
+  if(hls){ try{ hls.destroy(); }catch(e){} hls=null; }
+  try{ video.pause(); video.removeAttribute("src"); video.load(); }catch(e){}
+}
+function showOsd(){
+  var c=playList[playI];
+  $("osdLogo").setAttribute("data-ini", initials(c.name));
+  $("osdLogo").innerHTML = logoHtml(c);
+  $("osdName").innerHTML = (favs[c.url]?'<span class="star">★</span> ':'')+esc(c.name);
+  $("osdInfo").innerHTML = esc(c.cats.join(" · ")) + (c.q?" · "+esc(c.q):"") + (c.n247?" · No emite 24/7":"") + (c.geo?" · Puede estar bloqueado en tu país":"");
+  $("osdNum").innerHTML = (playI+1)+" / "+playList.length;
+  show($("osd"),true); show($("osdKeys"),true);
+  clearTimeout(osdTimer); osdTimer=setTimeout(function(){ show($("osd"),false); show($("osdKeys"),false); },5000);
+}
+function msg(html){ var m=$("pmsg"); if(html){ m.innerHTML=html; show(m,true); } else show(m,false); }
+function tune(now){
+  stopStream(); showOsd(); msg("Sintonizando…");
+  // Espera un momento antes de cargar para que cambiar rápido de canal no sature el TV.
+  zapTimer = setTimeout(function(){
+    var c=playList[playI]; addRecent(c);
+    var isHls = /\.m3u8(\?|$)/i.test(c.url) || c.url.indexOf("m3u8")>-1;
+    modes = [];
+    if(!isHls || nativeHls) modes.push("native");
+    if(isHls && hasMSE) modes.push("hlsjs");
+    if(!modes.length) modes.push("native");
+    modeI=0; attempt();
+  }, now ? 50 : 700);
+}
+function attempt(){
+  var c=playList[playI], mode=modes[modeI];
+  clearTimeout(failTimer); failTimer=setTimeout(fail, 25000);
+  if(mode==="hlsjs"){
+    loadHlsJs(function(){
+      if(!window.Hls || !Hls.isSupported()){ fail(); return; }
+      hls = new Hls({maxBufferLength:20, maxMaxBufferLength:30, backBufferLength:10, enableWorker:true});
+      hls.on(Hls.Events.ERROR, function(e,d){ if(d && d.fatal) fail(); });
+      hls.on(Hls.Events.MANIFEST_PARSED, function(){ tryPlay(); });
+      hls.loadSource(c.url); hls.attachMedia(video);
+    });
+  } else {
+    video.src = c.url; try{ video.load(); }catch(e){} tryPlay();
+  }
+}
+function tryPlay(){ try{ var p=video.play(); if(p && p["catch"]) p["catch"](function(){}); }catch(e){} }
+function fail(){
+  if(zone!=="player") return;
+  clearTimeout(failTimer);
+  if(hls){ try{ hls.destroy(); }catch(e){} hls=null; }
+  if(modeI < modes.length-1){ modeI++; attempt(); return; }
+  var c=playList[playI], extra="";
+  if(location.protocol==="https:" && c.url.indexOf("http:")===0) extra="<small>Este canal usa un enlace http y el navegador puede bloquearlo en una página https.</small>";
+  msg("Este canal no está disponible ahora.<small>&#9650; &#9660; para cambiar de canal · OK para reintentar</small>"+extra);
+  show($("osd"),true); show($("osdKeys"),true); clearTimeout(osdTimer);
+}
+video.addEventListener("playing", function(){ clearTimeout(failTimer); msg(""); }, false);
+video.addEventListener("waiting", function(){ if(zone==="player") msg("Cargando…"); }, false);
+video.addEventListener("error", function(){ if(zone==="player" && !hls && video.getAttribute("src")) fail(); }, false);
+function zap(d){
+  if(!playList.length) return;
+  playI = (playI + d + playList.length) % playList.length;
+  tune(false);
+}
+window.addEventListener("popstate", function(){ pushed=false; if(zone==="player") closePlayer(); }, false);
+function backFromPlayer(){ if(pushed){ try{ history.back(); return; }catch(e){} } closePlayer(); }
+
+/* ---------- teclado / control remoto ---------- */
+var K = {L:37,U:38,R:39,D:40,OK:13, RED:403, PGUP:33, PGDN:34, CHUP:427, CHDN:428};
+function isBack(k){ return k===8||k===27||k===461||k===10009||k===166||k===196||k===65385; }
+document.addEventListener("keydown", function(e){
+  var k = e.keyCode, handled = true;
+  if(zone==="search"){
+    if(k===K.OK) doSearch(); else if(k===27||k===461||k===10009) closeSearch(); else handled=false;
+    if(handled && e.preventDefault) e.preventDefault(); return;
+  }
+  if(zone==="player"){
+    if(k===K.U||k===K.R||k===K.CHUP||k===K.PGUP) zap(1);
+    else if(k===K.D||k===K.L||k===K.CHDN||k===K.PGDN) zap(-1);
+    else if(k===K.OK){ if($("pmsg").style.display==="block" && !/Sintonizando|Cargando/.test($("pmsg").innerHTML)) tune(true); else showOsd(); }
+    else if(k===K.RED||k===70){ toggleFav(playList[playI]); showOsd(); }
+    else if(isBack(k)) backFromPlayer();
+    else handled=false;
+  } else if(zone==="src"){
+    if(k===K.U) srcMove(-1); else if(k===K.D) srcMove(1); else if(k===K.OK) pickSource(srcI);
+    else if(isBack(k)){ show($("srcModal"),false); setZone("top"); } else handled=false;
+  } else if(zone==="top"){
+    if(k===K.L && topI>0){ topI=0; setZone("top"); }
+    else if(k===K.R && topI<1){ topI=1; setZone("top"); }
+    else if(k===K.D||isBack(k)) setZone("side");
+    else if(k===K.OK){ if(topI===0) openSources(); else openSearch(); }
+    else if(k!==K.L && k!==K.R && k!==K.U) handled=false;
+  } else if(zone==="side"){
+    if(k===K.U) sideMove(-1); else if(k===K.D) sideMove(1);
+    else if(k===K.R||k===K.OK){ clearTimeout(catTimer); if(catIndex!==sideI) selectCat(sideI); setZone("grid"); }
+    else if(k===K.PGUP||k===K.CHUP) sideMove(-5); else if(k===K.PGDN||k===K.CHDN) sideMove(5);
+    else if(k===K.L||isBack(k)){} else handled=false;
+  } else if(zone==="grid"){
+    if(k===K.L) gridMove(-1,0); else if(k===K.R) gridMove(1,0);
+    else if(k===K.U) gridMove(0,-1); else if(k===K.D) gridMove(0,1);
+    else if(k===K.OK) openPlayer(items, gridI);
+    else if(k===K.RED||k===70) toggleFav(items[gridI]);
+    else if(k===K.PGDN||k===K.CHDN) pageJump(1); else if(k===K.PGUP||k===K.CHUP) pageJump(-1);
+    else if(isBack(k)) setZone("side");
+    else handled=false;
+  } else handled=false;
+  if(handled && e.preventDefault) e.preventDefault();
+}, false);
+
+/* ---------- puntero / ratón (controles tipo "magic remote") ---------- */
+function dataI(t, stop){ while(t && t!==stop){ if(t.getAttribute && t.getAttribute("data-i")!==null) return +t.getAttribute("data-i"); t=t.parentNode; } return -1; }
+$("grid").onclick = function(e){ var i=dataI(e.target||e.srcElement, this); if(i>-1){ setZone("grid"); setGrid(i); openPlayer(items,i); } };
+$("cats").onclick = function(e){ var i=dataI(e.target||e.srcElement, this); if(i>-1){ rmClass($("s"+sideI),"f"); sideI=i; selectCat(i); setZone("side"); } };
+$("srcList").onclick = function(e){ var i=dataI(e.target||e.srcElement, this); if(i>-1) pickSource(i); };
+$("btnSrc").onclick = function(){ topI=0; setZone("top"); openSources(); };
+$("btnSearch").onclick = function(){ topI=1; setZone("top"); openSearch(); };
+$("player").onclick = function(){ showOsd(); };
+$("srcModal").onclick = function(e){ if((e.target||e.srcElement)===this){ show(this,false); setZone("top"); } };
+
+loadSource(source);
+})();
+</script>
+</body>
+</html>
