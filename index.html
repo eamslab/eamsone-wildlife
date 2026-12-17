@@ -260,10 +260,9 @@ const UA=navigator.userAgent, IS_ANDROID=/Android/i.test(UA), IS_IOS=/iPhone|iPa
 function igOpen(path){
   const web="https://www.instagram.com/"+path;
   if(IS_ANDROID&&!IN_IG){location.href="intent://instagram.com/"+path+"#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url="+encodeURIComponent(web)+";end";return}
-  if(IS_MOBILE){location.href=web;return} // iPhone: enlace universal → abre la app si está instalada
-  window.open(web,"_blank","noopener");
+  location.href=web; // iPhone: enlace universal → abre la app si está instalada
 }
-function bindIgLinks(root){root.querySelectorAll(".ig-link").forEach(a=>{if(a.dataset.bound)return;a.dataset.bound=1;a.addEventListener("click",e=>{e.preventDefault();igOpen(a.dataset.ig)})})}
+function bindIgLinks(root){root.querySelectorAll(".ig-link").forEach(a=>{if(a.dataset.bound)return;a.dataset.bound=1;if(!IS_MOBILE){a.target="_blank";a.rel="noopener";return}a.addEventListener("click",e=>{e.preventDefault();igOpen(a.dataset.ig)})})}
 const fmtN=n=>n>=1e6?(n/1e6).toFixed(1).replace(".",",").replace(",0","")+" M":n>=1e4?(n/1e3).toFixed(1).replace(".",",").replace(",0","")+" mil":new Intl.NumberFormat("es-CO").format(n);
 const fmtDate=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("es-CO",{day:"numeric",month:"short"})}catch(e){return ""}};
 function countUp(el,n){
