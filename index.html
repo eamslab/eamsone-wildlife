@@ -19,7 +19,7 @@ h1{font-size:clamp(62px,13vw,170px);line-height:.78;letter-spacing:-.065em;font-
 .by{margin-top:26px;color:#c7c7c7;font-size:13px;letter-spacing:.08em}
 .scroll{position:absolute;right:clamp(28px,6vw,90px);bottom:35px;z-index:2;color:#aaa;font-size:10px;letter-spacing:.2em;writing-mode:vertical-rl}
 section{max-width:1500px;margin:auto;padding:110px clamp(24px,6vw,90px)}
-.intro{display:grid;grid-template-columns:1fr 2fr;gap:8vw}
+.intro{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:8vw}
 .intro h2{font-size:clamp(35px,5vw,70px);font-weight:300;line-height:1.02;margin:0;letter-spacing:-.04em}
 .intro p{max-width:720px;color:#aaa;line-height:1.8;font-size:17px;margin-top:28px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 48px}
@@ -34,6 +34,16 @@ section{max-width:1500px;margin:auto;padding:110px clamp(24px,6vw,90px)}
 }
 .caption{padding:11px 1px 2px;font-size:12px}.caption span{display:block;color:#707070;font-size:10px;margin-top:5px}
 .more-wrap{text-align:center;padding:35px 0 0}.more{background:none;border:1px solid #333;color:#ddd;padding:12px 23px;border-radius:30px;font-size:10px;letter-spacing:.18em;cursor:pointer;transition:.25s}.more:hover{background:#eee;color:#111}
+.about{display:grid;grid-template-columns:1fr 2fr;gap:8vw}
+.about h2{font-size:clamp(35px,5vw,70px);font-weight:300;line-height:1.02;margin:15px 0 0;letter-spacing:-.04em}
+.about .alias{color:#777;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-top:18px}
+.about .lead{font-size:clamp(19px,2vw,24px);line-height:1.55;color:#e4e4e2;margin:0 0 30px;max-width:760px}
+.about p{max-width:720px;color:#aaa;line-height:1.8;font-size:17px;margin:0 0 22px}
+.awards{list-style:none;padding:0;margin:45px 0;border-top:1px solid var(--line);max-width:760px}
+.awards li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);color:#ccc;line-height:1.6;font-size:15px}
+.awards b{font-weight:400;color:var(--fg);display:block}
+.awards .year{font-size:28px;letter-spacing:-.03em;color:var(--fg);line-height:1}
+.about .closing{color:#e4e4e2;font-size:clamp(19px,2vw,24px);line-height:1.55;margin-top:10px}
 .wallpapers{border-top:1px solid var(--line)}
 .wallpapers h2{font-size:clamp(38px,6vw,80px);font-weight:300;letter-spacing:-.05em;margin:15px 0}
 .wallpapers p{color:#888;max-width:600px;line-height:1.7}
@@ -45,7 +55,7 @@ footer{border-top:1px solid var(--line);padding:28px clamp(24px,6vw,90px);displa
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:20;display:none;align-items:center;justify-content:center;padding:55px 70px}.lightbox.show{display:flex}.lightbox img{max-width:92vw;max-height:88svh;object-fit:contain}.lb-btn{position:absolute;border:0;background:none;color:#ddd;cursor:pointer;font-size:22px;padding:12px;opacity:.75;transition:.2s}.lb-btn:hover{opacity:1}.close{top:14px;right:18px;font-size:28px}.prev{left:18px;top:50%;transform:translateY(-50%)}.next{right:18px;top:50%;transform:translateY(-50%)}.lb-download{right:24px;bottom:20px;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
 .status{color:#666;font-size:12px}
 @keyframes reveal{to{opacity:1;transform:none}}
-@media(max-width:800px){.intro{grid-template-columns:1fr;gap:25px}.wall-grid{grid-template-columns:repeat(2,1fr)}.lightbox{padding:45px 35px}.prev{left:2px}.next{right:2px}}
+@media(max-width:800px){.intro,.about{grid-template-columns:1fr;gap:25px}.awards li{grid-template-columns:64px 1fr;gap:14px}.awards .year{font-size:22px}.wall-grid{grid-template-columns:repeat(2,1fr)}.lightbox{padding:45px 35px}.prev{left:2px}.next{right:2px}}
 @media(max-width:520px){.hero{height:72svh;min-height:480px;max-height:680px}.hero-bg{inset:-4%;background-position:center center;transform:translate3d(0,0,0) scale(1.04)}section{padding:75px 20px}.gallery{columns:2 140px;column-gap:9px}.card{margin-bottom:9px}.hero-content{padding:28px 20px}.scroll{right:18px}.wall-grid{gap:9px}footer{display:block;line-height:2}}
 </style>
 </head>
@@ -61,8 +71,26 @@ footer{border-top:1px solid var(--line);padding:28px clamp(24px,6vw,90px);displa
   <div class="scroll">SCROLL</div>
 </header>
 
+<section class="about" id="sobre-mi">
+  <div>
+    <div class="label">01 — About</div>
+    <h2>Edgar Andrés Molina Sanjuan</h2>
+    <div class="alias">Eams</div>
+  </div>
+  <div>
+    <p class="lead">Fotógrafo de naturaleza y fauna silvestre, apasionado por explorar, documentar y visibilizar la riqueza de la biodiversidad, especialmente de los ecosistemas del Caribe colombiano.</p>
+    <p>Su acercamiento al mundo de la fotografía comenzó en 2024, motivado por una causa ambiental: el activismo en defensa de los humedales de Alameda del Río, en Barranquilla, frente a las amenazas de intervención y destrucción por parte de un proyecto constructivo. En medio de este proceso encontró en la fotografía una herramienta para documentar, sensibilizar y generar conciencia sobre la importancia de proteger los ecosistemas y la vida silvestre. Su participación en esta causa le permitió ganar visibilidad y reconocimiento entre personas interesadas en la defensa del medioambiente.</p>
+    <p>Desde entonces, ha convertido su cámara en una herramienta para contar historias, descubrir la biodiversidad que habita en los territorios y acercar a las personas al fascinante mundo de la fauna silvestre. Su trabajo combina sensibilidad artística, observación y compromiso ambiental, con especial interés en las aves y los ecosistemas del Caribe colombiano.</p>
+    <ul class="awards" aria-label="Reconocimientos">
+      <li><span class="year">2025</span><span><b>Primer lugar · Concurso Mira al Centro</b>Versión Puerto Colombia — Categoría Cuerpos de Agua y Ambiental</span></li>
+      <li><span class="year">2026</span><span><b>Primer lugar · Concurso virtual BeenTo</b>Centro de Barranquilla — Categoría Situaciones</span></li>
+    </ul>
+    <p class="closing">Más que capturar imágenes, busca crear conexiones entre las personas y la naturaleza, demostrando que la fotografía también puede ser una forma de activismo, memoria y conservación.</p>
+  </div>
+</section>
+
 <section class="intro">
-  <div class="label">01 — Observing</div>
+  <div class="label">02 — Observing</div>
   <div>
     <h2>Un instante. Una especie. Una historia.</h2>
     <p>Fotografía de fauna silvestre desde Colombia y Latinoamérica. Una mirada de nuestra naturaleza, sus texturas y esos momentos que duran apenas unos segundos desde mis ojos.</p>
@@ -70,21 +98,21 @@ footer{border-top:1px solid var(--line);padding:28px clamp(24px,6vw,90px);displa
 </section>
 
 <section id="galeria">
-  <div class="label">02 — Wildlife</div>
+  <div class="label">03 — Wildlife</div>
   <div class="filters" id="filters"></div>
   <div class="gallery" id="gallery"><p class="status">Cargando fotografías…</p></div>
   <div class="more-wrap"><button class="more" id="moreBtn" style="display:none">VER MÁS</button></div>
 </section>
 
 <section class="wallpapers" id="wallpapers">
-  <div class="label">03 — Wallpapers</div>
+  <div class="label">04 — Wallpapers</div>
   <h2>Lleva la naturaleza contigo.</h2>
   <p>He preparado para ti estos fondos de pantalla GRATIS para tu móvil. Estas imágenes son las únicas disponibles para descarga directa desde el portafolio.</p>
   <div class="wall-grid" id="wallGrid"><p class="status">Cargando wallpapers…</p></div>
 </section>
 
 <section class="contact" id="contacto">
-  <div class="label">04 — Contact</div>
+  <div class="label">05 — Contact</div>
   <h2 id="contactTitle">Hablemos.</h2>
   <div id="contactData"><p class="status">Cargando información…</p></div>
 </section>
