@@ -22,10 +22,7 @@ section{max-width:1500px;margin:auto;padding:110px clamp(24px,6vw,90px)}
 .intro{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:8vw}
 .intro h2{font-size:clamp(35px,5vw,70px);font-weight:300;line-height:1.02;margin:0;letter-spacing:-.04em}
 .intro p{max-width:720px;color:#aaa;line-height:1.8;font-size:17px;margin-top:28px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 48px}
-.filter{background:none;border:1px solid var(--line);color:#aaa;border-radius:30px;padding:9px 16px;font-size:11px;letter-spacing:.08em;cursor:pointer;transition:.25s}
-.filter:hover,.filter.active{background:#eee;color:#111;border-color:#eee}
-.gallery{columns:3 260px;column-gap:16px}
+.gallery{columns:3 260px;column-gap:16px;margin-top:48px}
 .card{break-inside:avoid;margin:0 0 16px;cursor:pointer;opacity:0;transform:translateY(12px);animation:reveal .6s ease forwards}
 .card img{width:100%;height:auto;display:block;transition:transform .5s ease,opacity .5s ease}
 .card:hover img{
@@ -99,7 +96,6 @@ footer{border-top:1px solid var(--line);padding:28px clamp(24px,6vw,90px);displa
 
 <section id="galeria">
   <div class="label">03 — Wildlife</div>
-  <div class="filters" id="filters"></div>
   <div class="gallery" id="gallery"><p class="status">Cargando fotografías…</p></div>
   <div class="more-wrap"><button class="more" id="moreBtn" style="display:none">VER MÁS</button></div>
 </section>
@@ -137,7 +133,7 @@ async function init(){
     gallery=(data.gallery||[]).map(clean); wallpapers=(data.wallpapers||[]).map(clean).map((x,i)=>({...x,alt:`Fondo de pantalla de fauna silvestre ${i+1} · EAMSONE`}));
     gallery.forEach(x=>x.alt=[x.especie,x.cientifico,x.lugar].filter(Boolean).join(" · ")||"Fotografía de fauna silvestre · EAMSONE");
     setBanner(data.banner);
-    renderFilters(); renderGallery("all"); renderWalls(); renderContact(data.contact||"");
+    renderGallery(); renderWalls(); renderContact(data.contact||"");
   }catch(e){
     document.getElementById("gallery").innerHTML='<p class="status">No se pudieron cargar las fotografías.</p>';
     document.getElementById("wallGrid").innerHTML='';
@@ -150,21 +146,13 @@ function setBanner(url){
   img.onload=()=>{const bg=document.getElementById("heroBg");bg.style.transition="opacity .6s ease";bg.style.opacity="0";setTimeout(()=>{bg.style.backgroundImage=`url("${url}")`;bg.style.opacity="1"},600)};
   img.src=url;
 }
-function renderFilters(){
-  const cats=[...new Set(gallery.map(x=>x.categoria).filter(Boolean))];
-  const f=document.getElementById("filters");
-  if(cats.length<2){f.innerHTML="";f.style.display="none";return}
-  f.style.display="";
-  f.innerHTML='<button class="filter active" data-cat="all">TODAS</button>'+cats.map(c=>`<button class="filter" data-cat="${esc(c)}">${esc(c).toUpperCase()}</button>`).join("");
-  f.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{f.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");visible=9;renderGallery(b.dataset.cat)});
-}
-function renderGallery(cat){
-  const list=cat==="all"?gallery:gallery.filter(x=>x.categoria===cat); currentList=list;
+function renderGallery(){
+  const list=gallery; currentList=list;
   const show=list.slice(0,visible), g=document.getElementById("gallery"); g.innerHTML="";
   show.forEach((x,i)=>{const c=document.createElement("article");c.className="card";c.style.animationDelay=(i*.035)+"s";c.innerHTML=`<img src="${x.imagen}" alt="${esc(x.alt)}" loading="lazy"><div class="caption">${esc(x.especie)}<span>${esc([x.cientifico,x.lugar].filter(Boolean).join(" · "))}</span></div>`;c.onclick=()=>openLightbox(i,list,false);g.appendChild(c)});
   document.getElementById("moreBtn").style.display=list.length>visible?"inline-block":"none";
 }
-document.getElementById("moreBtn").onclick=()=>{visible+=9;const active=document.querySelector(".filter.active");renderGallery(active?active.dataset.cat:"all")};
+document.getElementById("moreBtn").onclick=()=>{visible+=9;renderGallery()};
 function renderWalls(){
   const g=document.getElementById("wallGrid");g.innerHTML="";
   const show=wallpapers.slice(0,wallVisible);
