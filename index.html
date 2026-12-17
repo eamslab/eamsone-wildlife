@@ -142,12 +142,13 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .ig-stats{display:flex;gap:clamp(24px,4vw,56px);margin-top:20px}
 .ig-stat b{display:block;white-space:nowrap;font-stretch:125%;font-weight:900;font-size:clamp(26px,4vw,56px);letter-spacing:-.05em;line-height:.9}
 .ig-stat span{color:var(--mute);font-size:14px;font-weight:500}
-.ig-follow{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;transition:transform .25s ease,box-shadow .25s ease}
-.ig-follow:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(238,42,123,.28)}
-.ig-follow svg{width:20px;height:20px}
+.ig-follow{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:1px solid #3a3936;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:.25s}
+.ig-follow:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ig-follow svg{width:18px;height:18px}
 .ig-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:clamp(48px,6vw,80px) 0 18px}
 .ig-sub h3{margin:0;font-stretch:125%;font-weight:900;font-size:clamp(26px,3.2vw,44px);letter-spacing:-.04em;line-height:1}
-.ig-sub a{color:#c9c7c2;font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid #3a3936;padding-bottom:2px}
+.ig-sub a{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);font-size:14px;font-weight:500;text-decoration:none;transition:color .25s}
+.ig-sub a:hover{color:var(--ink)}
 .reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
 .reels::-webkit-scrollbar{display:none}
 .reel{flex:0 0 clamp(200px,23vw,320px);position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#141413;scroll-snap-align:start;color:#fff;text-decoration:none}
@@ -242,9 +243,9 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       </div>
       <div class="ig-cta"><a class="ig-follow ig-link" data-ig="eamsone/" href="https://www.instagram.com/eamsone/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span data-t="follow">Seguir en Instagram</span></a></div>
     </div>
-    <div class="ig-sub"><h3 data-t="reels">Reels</h3><a class="ig-link" data-ig="eamsone/reels/" href="https://www.instagram.com/eamsone/reels/" data-t="allReels">Ver todos los reels ↗</a></div>
+    <div class="ig-sub"><h3 data-t="reels">Reels</h3><a class="ig-link" data-ig="eamsone/reels/" href="https://www.instagram.com/eamsone/reels/" data-t="allReels">Ver todos →</a></div>
     <div class="reels" id="igReels"></div>
-    <div class="ig-sub"><h3 data-t="pubs">Publicaciones</h3><a class="ig-link" data-ig="eamsone/" href="https://www.instagram.com/eamsone/" data-t="seeProfile">Ver perfil ↗</a></div>
+    <div class="ig-sub"><h3 data-t="pubs">Publicaciones</h3><a class="ig-link" data-ig="eamsone/" href="https://www.instagram.com/eamsone/" data-t="seeProfile">Ver perfil →</a></div>
     <div class="posts" id="igGrid"></div>
   </div>
 </section>
@@ -306,7 +307,7 @@ p1:"His journey into photography began in 2024, driven by an environmental cause
 p2:"Since then, he has turned his camera into a tool for telling stories, discovering the biodiversity that lives across the region and bringing people closer to the fascinating world of wildlife. His work combines artistic sensitivity, observation and environmental commitment, with a special interest in birds and the ecosystems of the Colombian Caribbean.",
 p3:"As a content creator he shares reels, tips and field trips on Instagram that bring wildlife photography to thousands of people.",
 p4:"More than capturing images, he seeks to create connections between people and nature, showing that photography can also be a form of activism, memory and conservation.",
-igAvatar:"@eamsone Instagram profile",igRole:"<b>Content creator</b> · Wildlife photographer",followers:"followers",posts:"posts",follow:"Follow on Instagram",reels:"Reels",allReels:"See all reels ↗",pubs:"Posts",seeProfile:"View profile ↗",
+igAvatar:"@eamsone Instagram profile",igRole:"<b>Content creator</b> · Wildlife photographer",followers:"followers",posts:"posts",follow:"Follow on Instagram",reels:"Reels",allReels:"See all →",pubs:"Posts",seeProfile:"View profile →",
 loadingPhotos:"Loading photos…",more:"See more photos",count:n=>n+" photos",
 wallsP:"Free wallpapers for your phone. These are the only images in the portfolio available for direct download.",prevs:"Previous",nexts:"Next",loadingWalls:"Loading wallpapers…",download:"Download",
 talk:"Let’s talk.",footer:"EAMSONE · Edgar Andrés Molina Sanjuan · Wildlife photographer and content creator",
@@ -323,7 +324,7 @@ p1:"Sua aproximação com a fotografia começou em 2024, motivada por uma causa 
 p2:"Desde então, transformou sua câmera em uma ferramenta para contar histórias, descobrir a biodiversidade que habita os territórios e aproximar as pessoas do fascinante mundo da vida selvagem. Seu trabalho combina sensibilidade artística, observação e compromisso ambiental, com especial interesse pelas aves e pelos ecossistemas do Caribe colombiano.",
 p3:"Como criador de conteúdo, compartilha no Instagram reels, dicas e saídas de campo que aproximam a fotografia de vida selvagem de milhares de pessoas.",
 p4:"Mais do que capturar imagens, busca criar conexões entre as pessoas e a natureza, mostrando que a fotografia também pode ser uma forma de ativismo, memória e conservação.",
-igAvatar:"Perfil do Instagram @eamsone",igRole:"<b>Criador de conteúdo</b> · Fotógrafo de vida selvagem",followers:"seguidores",posts:"publicações",follow:"Seguir no Instagram",reels:"Reels",allReels:"Ver todos os reels ↗",pubs:"Publicações",seeProfile:"Ver perfil ↗",
+igAvatar:"Perfil do Instagram @eamsone",igRole:"<b>Criador de conteúdo</b> · Fotógrafo de vida selvagem",followers:"seguidores",posts:"publicações",follow:"Seguir no Instagram",reels:"Reels",allReels:"Ver todos →",pubs:"Publicações",seeProfile:"Ver perfil →",
 loadingPhotos:"Carregando fotografias…",more:"Ver mais fotografias",count:n=>n+" fotografias",
 wallsP:"Papéis de parede grátis para o seu celular. São as únicas imagens do portfólio disponíveis para download direto.",prevs:"Anteriores",nexts:"Próximos",loadingWalls:"Carregando wallpapers…",download:"Baixar",
 talk:"Vamos conversar.",footer:"EAMSONE · Edgar Andrés Molina Sanjuan · Fotógrafo de vida selvagem e criador de conteúdo",
@@ -340,7 +341,7 @@ p1:"Son approche de la photographie a commencé en 2024, motivée par une cause 
 p2:"Depuis, il a fait de son appareil photo un outil pour raconter des histoires, découvrir la biodiversité qui peuple les territoires et rapprocher les gens du monde fascinant de la faune sauvage. Son travail allie sensibilité artistique, observation et engagement environnemental, avec un intérêt particulier pour les oiseaux et les écosystèmes des Caraïbes colombiennes.",
 p3:"En tant que créateur de contenu, il partage sur Instagram des reels, des conseils et des sorties sur le terrain qui rapprochent la photographie animalière de milliers de personnes.",
 p4:"Plus que de capturer des images, il cherche à créer des liens entre les gens et la nature, en montrant que la photographie peut aussi être une forme de militantisme, de mémoire et de conservation.",
-igAvatar:"Profil Instagram @eamsone",igRole:"<b>Créateur de contenu</b> · Photographe animalier",followers:"abonnés",posts:"publications",follow:"Suivre sur Instagram",reels:"Reels",allReels:"Voir tous les reels ↗",pubs:"Publications",seeProfile:"Voir le profil ↗",
+igAvatar:"Profil Instagram @eamsone",igRole:"<b>Créateur de contenu</b> · Photographe animalier",followers:"abonnés",posts:"publications",follow:"Suivre sur Instagram",reels:"Reels",allReels:"Tout voir →",pubs:"Publications",seeProfile:"Voir le profil →",
 loadingPhotos:"Chargement des photos…",more:"Voir plus de photos",count:n=>n+" photos",
 wallsP:"Des fonds d’écran gratuits pour votre téléphone. Ce sont les seules images du portfolio disponibles en téléchargement direct.",prevs:"Précédents",nexts:"Suivants",loadingWalls:"Chargement des fonds d’écran…",download:"Télécharger",
 talk:"Parlons-en.",footer:"EAMSONE · Edgar Andrés Molina Sanjuan · Photographe animalier et créateur de contenu",
@@ -357,7 +358,7 @@ p1:"Zur Fotografie kam er 2024 durch ein Umweltanliegen: den Einsatz für die Fe
 p2:"Seitdem nutzt er seine Kamera, um Geschichten zu erzählen, die Artenvielfalt der Region zu entdecken und Menschen die faszinierende Welt der Wildtiere näherzubringen. Seine Arbeit verbindet künstlerisches Gespür, Beobachtung und Umweltengagement, mit besonderem Interesse an Vögeln und den Ökosystemen der kolumbianischen Karibik.",
 p3:"Als Content Creator teilt er auf Instagram Reels, Tipps und Exkursionen, die Tausenden von Menschen die Wildtierfotografie näherbringen.",
 p4:"Mehr als nur Bilder einzufangen, möchte er Verbindungen zwischen Menschen und Natur schaffen und zeigen, dass Fotografie auch eine Form von Aktivismus, Erinnerung und Naturschutz sein kann.",
-igAvatar:"Instagram-Profil @eamsone",igRole:"<b>Content Creator</b> · Wildtierfotograf",followers:"Follower",posts:"Beiträge",follow:"Auf Instagram folgen",reels:"Reels",allReels:"Alle Reels ansehen ↗",pubs:"Beiträge",seeProfile:"Profil ansehen ↗",
+igAvatar:"Instagram-Profil @eamsone",igRole:"<b>Content Creator</b> · Wildtierfotograf",followers:"Follower",posts:"Beiträge",follow:"Auf Instagram folgen",reels:"Reels",allReels:"Alle ansehen →",pubs:"Beiträge",seeProfile:"Profil ansehen →",
 loadingPhotos:"Fotos werden geladen…",more:"Mehr Fotos",count:n=>n+" Fotos",
 wallsP:"Kostenlose Hintergrundbilder für dein Handy. Es sind die einzigen Bilder des Portfolios, die direkt heruntergeladen werden können.",prevs:"Zurück",nexts:"Weiter",loadingWalls:"Wallpaper werden geladen…",download:"Herunterladen",
 talk:"Lass uns reden.",footer:"EAMSONE · Edgar Andrés Molina Sanjuan · Wildtierfotograf und Content Creator",
@@ -374,7 +375,7 @@ p1:"Il suo avvicinamento alla fotografia è iniziato nel 2024, spinto da una cau
 p2:"Da allora ha trasformato la sua macchina fotografica in uno strumento per raccontare storie, scoprire la biodiversità che abita i territori e avvicinare le persone all’affascinante mondo della fauna selvatica. Il suo lavoro unisce sensibilità artistica, osservazione e impegno ambientale, con un interesse particolare per gli uccelli e gli ecosistemi dei Caraibi colombiani.",
 p3:"Come creatore di contenuti condivide su Instagram reel, consigli e uscite sul campo che avvicinano migliaia di persone alla fotografia naturalistica.",
 p4:"Più che catturare immagini, cerca di creare connessioni tra le persone e la natura, dimostrando che la fotografia può essere anche una forma di attivismo, memoria e conservazione.",
-igAvatar:"Profilo Instagram @eamsone",igRole:"<b>Creatore di contenuti</b> · Fotografo di fauna selvatica",followers:"follower",posts:"post",follow:"Segui su Instagram",reels:"Reel",allReels:"Vedi tutti i reel ↗",pubs:"Post",seeProfile:"Vedi profilo ↗",
+igAvatar:"Profilo Instagram @eamsone",igRole:"<b>Creatore di contenuti</b> · Fotografo di fauna selvatica",followers:"follower",posts:"post",follow:"Segui su Instagram",reels:"Reel",allReels:"Vedi tutti →",pubs:"Post",seeProfile:"Vedi profilo →",
 loadingPhotos:"Caricamento foto…",more:"Altre foto",count:n=>n+" foto",
 wallsP:"Sfondi gratuiti per il tuo telefono. Sono le uniche immagini del portfolio disponibili per il download diretto.",prevs:"Precedenti",nexts:"Successivi",loadingWalls:"Caricamento sfondi…",download:"Scarica",
 talk:"Parliamone.",footer:"EAMSONE · Edgar Andrés Molina Sanjuan · Fotografo di fauna selvatica e creatore di contenuti",
