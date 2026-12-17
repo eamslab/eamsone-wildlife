@@ -80,8 +80,13 @@ h2{margin:0;font-size:clamp(44px,8.5vw,132px)}
 .about p.body{color:#a9a7a2;font-size:17px;line-height:1.75;margin:0 0 20px;max-width:38em}
 .awards{display:grid;gap:14px;margin-top:42px}
 .award{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
-.award .pos{font-stretch:125%;font-weight:900;font-size:clamp(46px,5vw,72px);letter-spacing:-.05em;line-height:.8}
-.award .pos sup{font-size:.4em;vertical-align:top;margin-left:2px}
+/* Insignia de premio: laurel dorado al estilo de los festivales de cine */
+.laurel{--gold:linear-gradient(135deg,#f7e7a1 0%,#d4a94e 45%,#f3d98b 70%,#a87a2c 100%);position:relative;width:clamp(104px,9vw,124px);aspect-ratio:1;display:grid;place-content:center;text-align:center}
+.laurel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.laurel .pos,.laurel .place{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.laurel .pos{font-stretch:125%;font-weight:900;font-size:clamp(34px,3vw,42px);letter-spacing:-.05em;line-height:.85;margin-top:-6px}
+.laurel .pos sup{font-size:.42em;vertical-align:top;margin-left:1px;letter-spacing:0}
+.laurel .place{display:block;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-top:6px;padding-left:.22em}
 .award b{display:block;font-weight:700;font-size:17px}
 .award span{color:var(--mute);font-size:15px}
 .award .yr{color:var(--ink);font-weight:600}
@@ -232,9 +237,10 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       <div class="rv">
         <p class="name">Edgar Andrés Molina Sanjuan</p>
         <div class="alias" data-t="alias">EamsOne · Creador de contenido · Barranquilla, Colombia</div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7a1"/><stop offset=".45" stop-color="#d4a94e"/><stop offset=".7" stop-color="#f3d98b"/><stop offset="1" stop-color="#a87a2c"/></linearGradient><symbol id="laurelBranch" viewBox="0 0 100 100"><path d="M35.0 83.1 L33.0 82.2 L31.1 81.3 L29.2 80.2 L27.4 79.0 L25.6 77.7 L24.0 76.4 L22.4 74.9 L20.8 73.4 L19.4 71.8 L18.1 70.1 L16.8 68.3 L15.6 66.5 L14.6 64.6 L13.6 62.7 L12.8 60.7 L12.0 58.6 L11.4 56.6 L10.9 54.5 L10.5 52.3 L10.2 50.2 L10.1 48.0 L10.0 45.9 L10.1 43.7 L10.2 41.5 L10.5 39.4 L11.0 37.3 L11.5 35.2 L12.1 33.1 L12.9 31.1 L13.7 29.1 L14.7 27.2 L15.8 25.3 L17.0 23.5 L18.2 21.7 L19.6 20.0 L21.0 18.4 L22.6 16.9 L24.2 15.4 L25.9 14.1 L27.6 12.8" fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round"/><g fill="url(#gold)"><path transform="translate(29.2 80.2) rotate(177) scale(0.97)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(29.2 80.2) rotate(245) scale(0.97)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(20.8 73.4) rotate(193) scale(0.93)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(20.8 73.4) rotate(261) scale(0.93)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(14.6 64.6) rotate(208) scale(0.89)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(14.6 64.6) rotate(276) scale(0.89)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(10.9 54.5) rotate(224) scale(0.84)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(10.9 54.5) rotate(292) scale(0.84)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(10.1 43.7) rotate(239) scale(0.80)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(10.1 43.7) rotate(307) scale(0.80)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(12.1 33.1) rotate(255) scale(0.76)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(12.1 33.1) rotate(323) scale(0.76)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(17.0 23.5) rotate(270) scale(0.71)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(17.0 23.5) rotate(338) scale(0.71)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(24.2 15.4) rotate(286) scale(0.67)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(24.2 15.4) rotate(354) scale(0.67)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/><path transform="translate(27.6 12.8) rotate(326) scale(.62)" d="M0 0C4-4.2 11-4.2 15 0C11 4.2 4 4.2 0 0Z"/></g></symbol></defs></svg>
         <div class="awards">
-          <div class="award"><div class="pos" data-t="pos">1<sup>er</sup></div><div><b data-t="aw1t">Concurso Mira al Centro</b><span data-t="aw1"><span class="yr">2025</span> · Versión Puerto Colombia · Cuerpos de Agua y Ambiental</span></div></div>
-          <div class="award"><div class="pos" data-t="pos">1<sup>er</sup></div><div><b data-t="aw2t">Concurso virtual BeenTo</b><span data-t="aw2"><span class="yr">2026</span> · Centro de Barranquilla · Situaciones</span></div></div>
+          <div class="award"><div class="laurel"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#laurelBranch"/><use href="#laurelBranch" transform="translate(100 0) scale(-1 1)"/></svg><div><div class="pos" data-t="pos">1<sup>er</sup></div><span class="place" data-t="place">lugar</span></div></div><div><b data-t="aw1t">Concurso Mira al Centro</b><span data-t="aw1"><span class="yr">2025</span> · Versión Puerto Colombia · Cuerpos de Agua y Ambiental</span></div></div>
+          <div class="award"><div class="laurel"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#laurelBranch"/><use href="#laurelBranch" transform="translate(100 0) scale(-1 1)"/></svg><div><div class="pos" data-t="pos">1<sup>er</sup></div><span class="place" data-t="place">lugar</span></div></div><div><b data-t="aw2t">Concurso virtual BeenTo</b><span data-t="aw2"><span class="yr">2026</span> · Centro de Barranquilla · Situaciones</span></div></div>
         </div>
       </div>
       <div class="rv">
@@ -319,7 +325,7 @@ const I18N={
 en:{title:"EAMSONE — Wildlife photography and content creation",desc:"EAMSONE · Edgar Andrés Molina Sanjuan. Wildlife photographer and content creator from the Colombian Caribbean.",
 navAbout:"About",navGallery:"Gallery",navWalls:"Wallpapers",navContact:"Contact",menu:"Menu",close:"Close",
 heroAlt:"Edgar Molina walking among pelicans in flight",heroRole:"Wildlife photography · Content creator",heroScroll:"Scroll",heroPlace:"Colombian Caribbean",
-statement:"Photography can also be <em>activism, memory and conservation.</em>",alias:"EamsOne · Content creator · Barranquilla, Colombia",pos:"1<sup>st</sup>",
+statement:"Photography can also be <em>activism, memory and conservation.</em>",alias:"EamsOne · Content creator · Barranquilla, Colombia",pos:"1<sup>st</sup>",place:"place",
 aw1t:"Mira al Centro contest",aw1:'<span class="yr">2025</span> · Puerto Colombia edition · Water Bodies and Environment',
 aw2t:"BeenTo online contest",aw2:'<span class="yr">2026</span> · Downtown Barranquilla · Situations',
 lead:"Graphic designer from the Universidad Autónoma del Caribe, nature and wildlife photographer and content creator, passionate about exploring, documenting and showcasing the richness of biodiversity, especially in the ecosystems of the Colombian Caribbean.",
@@ -336,7 +342,7 @@ photoAlt:"Wildlife photograph",wallAlt:"Wildlife wallpaper",reelAria:"Watch reel
 pt:{title:"EAMSONE — Fotografia de vida selvagem e criação de conteúdo",desc:"EAMSONE · Edgar Andrés Molina Sanjuan. Fotógrafo de vida selvagem e criador de conteúdo do Caribe colombiano.",
 navAbout:"Sobre mim",navGallery:"Galeria",navWalls:"Wallpapers",navContact:"Contato",menu:"Menu",close:"Fechar",
 heroAlt:"Edgar Molina caminhando entre pelicanos em voo",heroRole:"Fotografia de vida selvagem · Criador de conteúdo",heroScroll:"Role",heroPlace:"Caribe colombiano",
-statement:"A fotografia também pode ser <em>ativismo, memória e conservação.</em>",alias:"EamsOne · Criador de conteúdo · Barranquilla, Colômbia",pos:"1<sup>º</sup>",
+statement:"A fotografia também pode ser <em>ativismo, memória e conservação.</em>",alias:"EamsOne · Criador de conteúdo · Barranquilla, Colômbia",pos:"1<sup>º</sup>",place:"lugar",
 aw1t:"Concurso Mira al Centro",aw1:'<span class="yr">2025</span> · Edição Puerto Colombia · Corpos d’Água e Meio Ambiente',
 aw2t:"Concurso virtual BeenTo",aw2:'<span class="yr">2026</span> · Centro de Barranquilla · Situações',
 lead:"Designer gráfico formado pela Universidad Autónoma del Caribe, fotógrafo de natureza e vida selvagem e criador de conteúdo, apaixonado por explorar, documentar e dar visibilidade à riqueza da biodiversidade, especialmente dos ecossistemas do Caribe colombiano.",
@@ -353,7 +359,7 @@ photoAlt:"Fotografia de vida selvagem",wallAlt:"Papel de parede de vida selvagem
 fr:{title:"EAMSONE — Photographie animalière et création de contenu",desc:"EAMSONE · Edgar Andrés Molina Sanjuan. Photographe animalier et créateur de contenu des Caraïbes colombiennes.",
 navAbout:"À propos",navGallery:"Galerie",navWalls:"Fonds d’écran",navContact:"Contact",menu:"Menu",close:"Fermer",
 heroAlt:"Edgar Molina marchant parmi des pélicans en vol",heroRole:"Photographie animalière · Créateur de contenu",heroScroll:"Défilez",heroPlace:"Caraïbes colombiennes",
-statement:"La photographie peut aussi être <em>militantisme, mémoire et conservation.</em>",alias:"EamsOne · Créateur de contenu · Barranquilla, Colombie",pos:"1<sup>er</sup>",
+statement:"La photographie peut aussi être <em>militantisme, mémoire et conservation.</em>",alias:"EamsOne · Créateur de contenu · Barranquilla, Colombie",pos:"1<sup>re</sup>",place:"place",
 aw1t:"Concours Mira al Centro",aw1:'<span class="yr">2025</span> · Édition Puerto Colombia · Plans d’eau et environnement',
 aw2t:"Concours en ligne BeenTo",aw2:'<span class="yr">2026</span> · Centre de Barranquilla · Situations',
 lead:"Graphiste diplômé de l’Universidad Autónoma del Caribe, photographe de nature et de faune sauvage et créateur de contenu, passionné par l’exploration, la documentation et la mise en valeur de la richesse de la biodiversité, en particulier des écosystèmes des Caraïbes colombiennes.",
@@ -370,7 +376,7 @@ photoAlt:"Photographie de faune sauvage",wallAlt:"Fond d’écran de faune sauva
 de:{title:"EAMSONE — Wildtierfotografie und Content Creation",desc:"EAMSONE · Edgar Andrés Molina Sanjuan. Wildtierfotograf und Content Creator aus der kolumbianischen Karibik.",
 navAbout:"Über mich",navGallery:"Galerie",navWalls:"Wallpaper",navContact:"Kontakt",menu:"Menü",close:"Schließen",
 heroAlt:"Edgar Molina zwischen fliegenden Pelikanen",heroRole:"Wildtierfotografie · Content Creator",heroScroll:"Scrollen",heroPlace:"Kolumbianische Karibik",
-statement:"Fotografie kann auch <em>Aktivismus, Erinnerung und Naturschutz</em> sein.",alias:"EamsOne · Content Creator · Barranquilla, Kolumbien",pos:"1.",
+statement:"Fotografie kann auch <em>Aktivismus, Erinnerung und Naturschutz</em> sein.",alias:"EamsOne · Content Creator · Barranquilla, Kolumbien",pos:"1.",place:"Platz",
 aw1t:"Wettbewerb Mira al Centro",aw1:'<span class="yr">2025</span> · Ausgabe Puerto Colombia · Gewässer und Umwelt',
 aw2t:"Online-Wettbewerb BeenTo",aw2:'<span class="yr">2026</span> · Zentrum von Barranquilla · Situationen',
 lead:"Grafikdesigner der Universidad Autónoma del Caribe, Natur- und Wildtierfotograf und Content Creator mit der Leidenschaft, den Reichtum der Biodiversität zu erkunden, zu dokumentieren und sichtbar zu machen – besonders in den Ökosystemen der kolumbianischen Karibik.",
@@ -387,7 +393,7 @@ photoAlt:"Wildtierfotografie",wallAlt:"Wildtier-Hintergrundbild",reelAria:"Reel 
 it:{title:"EAMSONE — Fotografia naturalistica e creazione di contenuti",desc:"EAMSONE · Edgar Andrés Molina Sanjuan. Fotografo di fauna selvatica e creatore di contenuti dei Caraibi colombiani.",
 navAbout:"Chi sono",navGallery:"Galleria",navWalls:"Sfondi",navContact:"Contatti",menu:"Menu",close:"Chiudi",
 heroAlt:"Edgar Molina che cammina tra pellicani in volo",heroRole:"Fotografia di fauna selvatica · Creatore di contenuti",heroScroll:"Scorri",heroPlace:"Caraibi colombiani",
-statement:"La fotografia può essere anche <em>attivismo, memoria e conservazione.</em>",alias:"EamsOne · Creatore di contenuti · Barranquilla, Colombia",pos:"1<sup>º</sup>",
+statement:"La fotografia può essere anche <em>attivismo, memoria e conservazione.</em>",alias:"EamsOne · Creatore di contenuti · Barranquilla, Colombia",pos:"1<sup>º</sup>",place:"posto",
 aw1t:"Concorso Mira al Centro",aw1:'<span class="yr">2025</span> · Edizione Puerto Colombia · Corpi d’acqua e ambiente',
 aw2t:"Concorso online BeenTo",aw2:'<span class="yr">2026</span> · Centro di Barranquilla · Situazioni',
 lead:"Graphic designer laureato presso la Universidad Autónoma del Caribe, fotografo di natura e fauna selvatica e creatore di contenuti, appassionato nell’esplorare, documentare e valorizzare la ricchezza della biodiversità, in particolare degli ecosistemi dei Caraibi colombiani.",
