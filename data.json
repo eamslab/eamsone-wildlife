@@ -1,0 +1,584 @@
+{
+"banner": "https://drive.google.com/thumbnail?id=105QLG_6p97REOEUOPNQvX_8PHHK1tezE&sz=w2200",
+"gallery": [
+{
+"imagen": "https://drive.google.com/thumbnail?id=1CfMa392znIBqZExC0nQpeXAhJ2HBQmFU&sz=w1800",
+"nombre": "Ardilla centroamericana _ Echinosciurus variegatoides_Cerro Azul, Panamá.png",
+"especie": "Ardilla centroamericana ",
+"cientifico": " Echinosciurus variegatoides",
+"lugar": "Cerro Azul, Panamá",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1oS6Pm23d6nyw8RpamQ1VxMnEOhuZCnzz&sz=w1800",
+"nombre": "Buco bobito _ Hypnelus ruficollis _ Santa Rosa, Repelón.png",
+"especie": "Buco bobito ",
+"cientifico": " Hypnelus ruficollis ",
+"lugar": " Santa Rosa, Repelón",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=10G3GPsMoaBR6w8W7W0gOuk4O4zfw9Y29&sz=w1800",
+"nombre": "Gavilan caracolero_Rostrhamus sociabilis _Manatí, Atlántico.png",
+"especie": "Gavilan caracolero",
+"cientifico": "Rostrhamus sociabilis ",
+"lugar": "Manatí, Atlántico",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1lndNEujFiesn9OY0LP0rGI7msUe3ZsOW&sz=w1800",
+"nombre": "Bufalo de agua_ _Ñanguma, Bolívar.png",
+"especie": "Bufalo de agua",
+"cientifico": " ",
+"lugar": "Ñanguma, Bolívar",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1DmYiVPGOeS-GUmMJasXLbXQUKndQSa_U&sz=w1800",
+"nombre": "Guacamaya bandera _ Ara macao _ Reserva Corazón Fino, Piojó",
+"especie": "Guacamaya bandera ",
+"cientifico": " Ara macao ",
+"lugar": " Reserva Corazón Fino, Piojó",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1KntiX63aSqQc2TDWAe6-OdebuNJAjrhW&sz=w1800",
+"nombre": "Tordo_ Turdus leucomelas_ Minca, Santa Marta",
+"especie": "Tordo",
+"cientifico": " Turdus leucomelas",
+"lugar": " Minca, Santa Marta",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1ePuRWIv-57aGwOfpkBt0rno5CqDKXnac&sz=w1800",
+"nombre": "Chinche_macrofotografía _ Reserva Corazón Fino, Piojó.jpg",
+"especie": "Chinche",
+"cientifico": "macrofotografía ",
+"lugar": " Reserva Corazón Fino, Piojó",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=14LBtottRJworSRZhcZh9uRd2pMpzS5uz&sz=w1800",
+"nombre": "Rana amarilla_ Dendropsohus microcephalus_Reserva Corazón Fino, Piojó.jpg",
+"especie": "Rana amarilla",
+"cientifico": " Dendropsohus microcephalus",
+"lugar": "Reserva Corazón Fino, Piojó",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1D0PGugNVPW5vIw-dDsSrKqJ-sDCub4Uv&sz=w1800",
+"nombre": "Pajaro carpintero con corazones fortografía viral por los corazones en sus plumas _ Colaptes punctigula_El Uvito, Santo Tomas.jpg",
+"especie": "Pajaro carpintero con corazones fortografía viral por los corazones en sus plumas ",
+"cientifico": " Colaptes punctigula",
+"lugar": "El Uvito, Santo Tomas",
+"categoria": "Aves",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1arI1FTxHKAwHZOhCnRMyzpXYt1ZZPCf2&sz=w1800",
+"nombre": "Araña preparando su cena_ Fotografía nocturna macro",
+"especie": "Araña preparando su cena",
+"cientifico": " Fotografía nocturna macro",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1VyKAqUtCeO0OCgRAOslRYcWXbz7ODUGs&sz=w1800",
+"nombre": "Rana Platanera de ojos tornasol_ _Reserva Corazón Fino, Piojó.jpg",
+"especie": "Rana Platanera de ojos tornasol",
+"cientifico": " ",
+"lugar": "Reserva Corazón Fino, Piojó",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1C2FtlqbEpe0T5lr1QmxEG-3VvQ-qS0Hm&sz=w1800",
+"nombre": "Mapaná rabo seco_ Bothrops atrox _ Reserva Corazón Fino, Piojó.jpg",
+"especie": "Mapaná rabo seco",
+"cientifico": " Bothrops atrox ",
+"lugar": " Reserva Corazón Fino, Piojó",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1p1Pf6KtmejtunJasDGRQmh8sPTynGUr2&sz=w1800",
+"nombre": "Martín pescador gigante_ Megaceryle torquata_El Evito, Santo Tomas.jpg",
+"especie": "Martín pescador gigante",
+"cientifico": " Megaceryle torquata",
+"lugar": "El Evito, Santo Tomas",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1WyDUwOJ6TgSqNxUk82fRMQt5N6n92s6P&sz=w1800",
+"nombre": "Toche de agua_ Chrysomus icterocephalus _ El Uvito, Santo Tomas.jpg",
+"especie": "Toche de agua",
+"cientifico": " Chrysomus icterocephalus ",
+"lugar": " El Uvito, Santo Tomas",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=12vqsV-39OzICNHn9tTgdTqH2V4Fk5yTx&sz=w1800",
+"nombre": "Toche de agua hembra_ Chrysomus icterocephalus _ El Uvito, Santo Tomas.jpg",
+"especie": "Toche de agua hembra",
+"cientifico": " Chrysomus icterocephalus ",
+"lugar": " El Uvito, Santo Tomas",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=18er9bZlRfDg5_k4UPPaAZSaIAziEv41y&sz=w1800",
+"nombre": "Polla de agua_ _ El Uvito, Santo Tomas.jpg",
+"especie": "Polla de agua",
+"cientifico": " ",
+"lugar": " El Uvito, Santo Tomas",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1qfAqgP4K-40DpR9mkCcYhW1FJFquZpp1&sz=w1800",
+"nombre": "Mono aullador rojo_ _Juaruco, Tubará.jpg",
+"especie": "Mono aullador rojo",
+"cientifico": " ",
+"lugar": "Juaruco, Tubará",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1nXOwGMNSCPJHfMJAgTcNkih1bqtHjLGz&sz=w1800",
+"nombre": "Cormoran_Phalacrocorax brasilianus _Ecoparque Cienaga de Mallorquin, Barranquilla.jpg",
+"especie": "Cormoran",
+"cientifico": "Phalacrocorax brasilianus ",
+"lugar": "Ecoparque Cienaga de Mallorquin, Barranquilla",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1_3fq-e2B4wICaYxgeHEi9Di2iAz5-ysn&sz=w1800",
+"nombre": "Cormoran _Phalacrocorax brasilianus _Ecoparque Cienaga de Mallorquin, Barranquilla.jpg",
+"especie": "Cormoran ",
+"cientifico": "Phalacrocorax brasilianus ",
+"lugar": "Ecoparque Cienaga de Mallorquin, Barranquilla",
+"categoria": "Fauna",
+"descargable": false
+}
+],
+"wallpapers": [
+{
+"imagen": "https://drive.google.com/thumbnail?id=1etTmATPdoNNCQ__pgDPFvVgbRJoUvJl9&sz=w1800",
+"nombre": "IMG_3011.PNG",
+"especie": "IMG",
+"cientifico": "3011",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1QHISCDZTuPzLdqJ0DPAA6zDTElFxAXIR&sz=w1800",
+"nombre": "IMG_3024.PNG",
+"especie": "IMG",
+"cientifico": "3024",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=12V6F1TuJp1DDFAIcCSLTiHcRzHk0e9rT&sz=w1800",
+"nombre": "IMG_2161.PNG",
+"especie": "IMG",
+"cientifico": "2161",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=15HdgCO1W3hAq9IC32CJXzuseTRpLQBNC&sz=w1800",
+"nombre": "DSC_3513ECOPARQUE MALLORQUIN - DOMINGO - SEPTIEMBRE .png",
+"especie": "DSC",
+"cientifico": "3513ECOPARQUE MALLORQUIN - DOMINGO - SEPTIEMBRE ",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1zvfkHmN00BRs1IfKy1VV2PxW6Q4QvXqp&sz=w1800",
+"nombre": "IMG_1964.PNG",
+"especie": "IMG",
+"cientifico": "1964",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1V1MOrzT9S5C9sPRLvqNdQ5iVL_rev0Z7&sz=w1800",
+"nombre": "IMG_5364.JPG",
+"especie": "IMG",
+"cientifico": "5364",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1I0iBxVKeisLHZrbdEfUeSdkRuzM1OPh4&sz=w1800",
+"nombre": "DSC_0481VALLEDUPAR - JULIO-2.jpg",
+"especie": "DSC",
+"cientifico": "0481VALLEDUPAR - JULIO-2",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1QiFXuCeAlASpksHFKZvfKLSa06_UyU1y&sz=w1800",
+"nombre": "DSC_9652nocturnos-2.jpg",
+"especie": "DSC",
+"cientifico": "9652nocturnos-2",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1tUmplc6DYaSThVDK3mPKn7m64T8D2GFJ&sz=w1800",
+"nombre": "DSC_9627nocturnos-3.jpg",
+"especie": "DSC",
+"cientifico": "9627nocturnos-3",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1bme5f68kGec46V-LMXMuKsKfANkZJwBu&sz=w1800",
+"nombre": "DSC_9507nocturnos.jpg",
+"especie": "DSC",
+"cientifico": "9507nocturnos",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1EuPQWv1FjjoqAAx7JDmzxrOTZHEAvVLh&sz=w1800",
+"nombre": "DSC_8724PANAMA.jpg",
+"especie": "DSC",
+"cientifico": "8724PANAMA",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1lkyb0SxMxV-aXK1hPZkFIsO0HqpiqDfZ&sz=w1800",
+"nombre": "DSC_8551PANAMA.jpg",
+"especie": "DSC",
+"cientifico": "8551PANAMA",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1o5AfeCfEZkGHd9QlM6oob8LTr6Ti9Jwi&sz=w1800",
+"nombre": "DSC_9334PANAMA.jpg",
+"especie": "DSC",
+"cientifico": "9334PANAMA",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1h2-u_l037Iydtt5_e0FyNlT2ax-PcqmS&sz=w1800",
+"nombre": "DSC_7167PANAMA.jpg",
+"especie": "DSC",
+"cientifico": "7167PANAMA",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1Mohm4qcxiK7FdTG9NAzfDZ-Dx0_qDZWg&sz=w1800",
+"nombre": "DSC_7078PANAMA.jpg",
+"especie": "DSC",
+"cientifico": "7078PANAMA",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=19kp-enyooZHyOeLOP993jyYACmXfQnb4&sz=w1800",
+"nombre": "DSC_2711-DxO_DeepPRIME 3fotos.jpg",
+"especie": "DSC",
+"cientifico": "2711-DxO",
+"lugar": "DeepPRIME 3fotos",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1tiKYOBvXnVZRCLnRAhsBPyBo6Z_hOl4o&sz=w1800",
+"nombre": "DSC_2697-DxO_DeepPRIME 3fotos.jpg",
+"especie": "DSC",
+"cientifico": "2697-DxO",
+"lugar": "DeepPRIME 3fotos",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=15sTVDHK9hktSxf8sflXi5pPLzCZdyZ8C&sz=w1800",
+"nombre": "DSC_1773-Mejorado-NR21 DE MARZO - SALINAS DEL REY_.jpg",
+"especie": "DSC",
+"cientifico": "1773-Mejorado-NR21 DE MARZO - SALINAS DEL REY",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=12XWrlmhZBTjHAqVmV5IOkpraKAn9sOsz&sz=w1800",
+"nombre": "DSC_1696-Mejorado-NR21 DE MARZO - SALINAS DEL REY_.jpg",
+"especie": "DSC",
+"cientifico": "1696-Mejorado-NR21 DE MARZO - SALINAS DEL REY",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=11j0g1B_rEemkmAdWPUwGfbPpHe1Tgyxa&sz=w1800",
+"nombre": "DSC_1153-Mejorado-NREL UVITO 2.jpg",
+"especie": "DSC",
+"cientifico": "1153-Mejorado-NREL UVITO 2",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1blr-R7J7jpJ6jLU1uhRZ0gt8BqYlHIER&sz=w1800",
+"nombre": "DSC_3452-Mejorado-NREL UVITO.jpg",
+"especie": "DSC",
+"cientifico": "3452-Mejorado-NREL UVITO",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1xeokVtgtSs-6CGug0h2yCkLcuemIn-iR&sz=w1800",
+"nombre": "DSC_0039-Mejorado-NR2026-01-03-5.jpg",
+"especie": "DSC",
+"cientifico": "0039-Mejorado-NR2026-01-03-5",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1o_DruRgJa0Oea_kXZiaY6e2FVEjKGWmv&sz=w1800",
+"nombre": "DSC_9379115D5300-2.jpg",
+"especie": "DSC",
+"cientifico": "9379115D5300-2",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1w9tPexhEGzoMaAJQAO7oBoyTLUZH0jIa&sz=w1800",
+"nombre": "DSC_8501-Mejorado-NR2025-12-07.jpg",
+"especie": "DSC",
+"cientifico": "8501-Mejorado-NR2025-12-07",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=15qqhepyTb5myNXDMcJ2qG6e12YgedshG&sz=w1800",
+"nombre": "DSC_8487-Mejorado-NR2025-12-07.jpg",
+"especie": "DSC",
+"cientifico": "8487-Mejorado-NR2025-12-07",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1kwHhTZcWUybFjdzum7-g9C8fLZzYt849&sz=w1800",
+"nombre": "DSC_89562025-12-07.jpg",
+"especie": "DSC",
+"cientifico": "89562025-12-07",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1BBj9kgB3pwOjlmLTsggFr4B0DAf2_KvS&sz=w1800",
+"nombre": "DSC_87312025-12-07.jpg",
+"especie": "DSC",
+"cientifico": "87312025-12-07",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=19OCtmYjAbtUIGKnsDOyUa7w4eW9rch6B&sz=w1800",
+"nombre": "DSC_7705-Mejorado-NR2025-11-16.jpg",
+"especie": "DSC",
+"cientifico": "7705-Mejorado-NR2025-11-16",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1nSLVsXVcdIzRyztpMF9DjhMXS3Ewu61b&sz=w1800",
+"nombre": "DSC_7365-DxO_DeepPRIME 32025-11-05-3.jpg",
+"especie": "DSC",
+"cientifico": "7365-DxO",
+"lugar": "DeepPRIME 32025-11-05-3",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1OaPb6C10aSryV5dcwAoBhMONv1DGF64L&sz=w1800",
+"nombre": "DSC_7004-DxO_DeepPRIME 32025-11-01-2.jpg",
+"especie": "DSC",
+"cientifico": "7004-DxO",
+"lugar": "DeepPRIME 32025-11-01-2",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1hFhLUcAx6YI5Hwx5sL_-lt_lsxHwQgwH&sz=w1800",
+"nombre": "IMG_8614.JPG",
+"especie": "IMG",
+"cientifico": "8614",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1ABISq5OD6ACxxeHQCS8Uf-l5tCk3gBbr&sz=w1800",
+"nombre": "IMG_8613.JPG",
+"especie": "IMG",
+"cientifico": "8613",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1S5zFrGFUKdh3Vtha9rc955KUk4sQBS8G&sz=w1800",
+"nombre": "IMG_8603.JPG",
+"especie": "IMG",
+"cientifico": "8603",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1nEk3FM2uHsWK4ipnaX8NMqjl3SVi3OmS&sz=w1800",
+"nombre": "DSC_4957-Mejorado-NR2025-09-07.jpg",
+"especie": "DSC",
+"cientifico": "4957-Mejorado-NR2025-09-07",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1GJYurG7mGa4Qvkf-yx5GSXw_E-Iga_zD&sz=w1800",
+"nombre": "DSC_4590-Mejorado-NR2025-09-07.jpg",
+"especie": "DSC",
+"cientifico": "4590-Mejorado-NR2025-09-07",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1ANr1K9IlgtTI40I_YcR71izwHdMRV7GU&sz=w1800",
+"nombre": "DSC_4848-Mejorado-NR2025-09-07.jpg",
+"especie": "DSC",
+"cientifico": "4848-Mejorado-NR2025-09-07",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1ad9uf4r-rHwi5IfK0oI5td1wqWTFqEll&sz=w1800",
+"nombre": "DSC_39382025-07-19.jpg",
+"especie": "DSC",
+"cientifico": "39382025-07-19",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1qw3D7k6GUueDivj7YIFbUqRrfsHdUksx&sz=w1800",
+"nombre": "DSC_3900-Mejorado-NR2025-07-19.jpg",
+"especie": "DSC",
+"cientifico": "3900-Mejorado-NR2025-07-19",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1PdN5Sr9_wjk_aGtzP1VKGx6BRY3AqlNm&sz=w1800",
+"nombre": "DSC_41642025-08-03.jpg",
+"especie": "DSC",
+"cientifico": "41642025-08-03",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1TiYE0qSIbvt03pTseY47hDa4D3PzuoFi&sz=w1800",
+"nombre": "DSC_3644-Mejorado-NR2025-07-19.jpg",
+"especie": "DSC",
+"cientifico": "3644-Mejorado-NR2025-07-19",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1FQdu1owfqZZslec2Jp1lLyS8zlfnaUTo&sz=w1800",
+"nombre": "DSC_3037-Mejorado-NR2025-06-29-2.jpg",
+"especie": "DSC",
+"cientifico": "3037-Mejorado-NR2025-06-29-2",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=16fATWLTnXXnBEtVUnRTGg8pZKdzMXa5v&sz=w1800",
+"nombre": "DSC_3254-Mejorado-NR2025-06-29.jpg",
+"especie": "DSC",
+"cientifico": "3254-Mejorado-NR2025-06-29",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1XQl4iHJPdbGX1m12BdMHvWuxEEI28rzt&sz=w1800",
+"nombre": "DSC_1712-Mejorado-NR2025-06-08.jpg",
+"especie": "DSC",
+"cientifico": "1712-Mejorado-NR2025-06-08",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1zzY2AUvVEE-rW0OTdS-L3dgtl1AF_koM&sz=w1800",
+"nombre": "DSC_0710-Mejorado-NR2025-05-18.jpg",
+"especie": "DSC",
+"cientifico": "0710-Mejorado-NR2025-05-18",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1licZqlx-afu7Yt3Yg8vGcihyUZoK5fuT&sz=w1800",
+"nombre": "DSC_6397-Mejorado-NR2025-03-27.jpg",
+"especie": "DSC",
+"cientifico": "6397-Mejorado-NR2025-03-27",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+}
+],
+"contact": "EAMSONE WILDLIFE PHOTOGRAPHY\nBy Edgar Molina\nBarranquilla, Colombia\neams.bq@gmail.com\nhttps://instagram.com/eamsone\n"
+}
