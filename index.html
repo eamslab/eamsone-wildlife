@@ -19,7 +19,7 @@ h1{font-size:clamp(62px,13vw,170px);line-height:.78;letter-spacing:-.065em;font-
 .by{margin-top:26px;color:#c7c7c7;font-size:13px;letter-spacing:.08em}
 .scroll{position:absolute;right:clamp(28px,6vw,90px);bottom:35px;z-index:2;color:#aaa;font-size:10px;letter-spacing:.2em;writing-mode:vertical-rl}
 section{max-width:1500px;margin:auto;padding:110px clamp(24px,6vw,90px)}
-.intro{display:grid;grid-template-columns:1fr 2fr;gap:8vw}
+.intro{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:8vw}
 .intro h2{font-size:clamp(35px,5vw,70px);font-weight:300;line-height:1.02;margin:0;letter-spacing:-.04em}
 .intro p{max-width:720px;color:#aaa;line-height:1.8;font-size:17px;margin-top:28px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 48px}
@@ -34,7 +34,7 @@ section{max-width:1500px;margin:auto;padding:110px clamp(24px,6vw,90px)}
 }
 .caption{padding:11px 1px 2px;font-size:12px}.caption span{display:block;color:#707070;font-size:10px;margin-top:5px}
 .more-wrap{text-align:center;padding:35px 0 0}.more{background:none;border:1px solid #333;color:#ddd;padding:12px 23px;border-radius:30px;font-size:10px;letter-spacing:.18em;cursor:pointer;transition:.25s}.more:hover{background:#eee;color:#111}
-.about{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:8vw}
+.about{display:grid;grid-template-columns:1fr 2fr;gap:8vw}
 .about h2{font-size:clamp(35px,5vw,70px);font-weight:300;line-height:1.02;margin:15px 0 0;letter-spacing:-.04em}
 .about .alias{color:#777;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-top:18px}
 .about .lead{font-size:clamp(19px,2vw,24px);line-height:1.55;color:#e4e4e2;margin:0 0 30px;max-width:760px}
@@ -71,24 +71,9 @@ footer{border-top:1px solid var(--line);padding:28px clamp(24px,6vw,90px);displa
   <div class="scroll">SCROLL</div>
 </header>
 
-<section class="intro">
-  <div class="label">01 — Observing</div>
-  <div>
-    <h2>Un instante. Una especie. Una historia.</h2>
-    <p>Fotografía de fauna silvestre desde Colombia y Latinoamérica. Una mirada de nuestra naturaleza, sus texturas y esos momentos que duran apenas unos segundos desde mis ojos.</p>
-  </div>
-</section>
-
-<section id="galeria">
-  <div class="label">02 — Wildlife</div>
-  <div class="filters" id="filters"></div>
-  <div class="gallery" id="gallery"><p class="status">Cargando fotografías…</p></div>
-  <div class="more-wrap"><button class="more" id="moreBtn" style="display:none">VER MÁS</button></div>
-</section>
-
 <section class="about" id="sobre-mi">
   <div>
-    <div class="label">03 — About</div>
+    <div class="label">01 — About</div>
     <h2>Edgar Andrés Molina Sanjuan</h2>
     <div class="alias">Eams</div>
   </div>
@@ -102,6 +87,21 @@ footer{border-top:1px solid var(--line);padding:28px clamp(24px,6vw,90px);displa
     </ul>
     <p class="closing">Más que capturar imágenes, busca crear conexiones entre las personas y la naturaleza, demostrando que la fotografía también puede ser una forma de activismo, memoria y conservación.</p>
   </div>
+</section>
+
+<section class="intro">
+  <div class="label">02 — Observing</div>
+  <div>
+    <h2>Un instante. Una especie. Una historia.</h2>
+    <p>Fotografía de fauna silvestre desde Colombia y Latinoamérica. Una mirada de nuestra naturaleza, sus texturas y esos momentos que duran apenas unos segundos desde mis ojos.</p>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="label">03 — Wildlife</div>
+  <div class="filters" id="filters"></div>
+  <div class="gallery" id="gallery"><p class="status">Cargando fotografías…</p></div>
+  <div class="more-wrap"><button class="more" id="moreBtn" style="display:none">VER MÁS</button></div>
 </section>
 
 <section class="wallpapers" id="wallpapers">
