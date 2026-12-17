@@ -136,7 +136,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .ig-role{margin-top:10px;color:#c9c7c2;font-weight:500}
 .ig-role b{color:var(--ink);font-weight:700}
 .ig-stats{display:flex;gap:clamp(24px,4vw,56px);margin-top:20px}
-.ig-stat b{display:block;font-stretch:125%;font-weight:900;font-size:clamp(30px,4vw,56px);letter-spacing:-.05em;line-height:.9}
+.ig-stat b{display:block;white-space:nowrap;font-stretch:125%;font-weight:900;font-size:clamp(26px,4vw,56px);letter-spacing:-.05em;line-height:.9}
 .ig-stat span{color:var(--mute);font-size:14px;font-weight:500}
 .ig-follow{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;transition:transform .25s ease,box-shadow .25s ease}
 .ig-follow:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(238,42,123,.28)}
@@ -167,6 +167,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   .ig-head{grid-template-columns:auto minmax(0,1fr)}.ig-cta{grid-column:1/-1}.ig-follow{width:100%}
   .posts{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
   .reel{flex-basis:62vw}
+  .ig-head{gap:18px}.ig-stats{gap:22px}
 }
 @media(max-width:700px){
   nav .links{display:none}.menu-btn{display:block}
@@ -182,12 +183,12 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 
 <nav id="nav">
   <a class="mark" href="#inicio">EAMSONE</a>
-  <div class="links"><a href="#sobre-mi">Sobre mí</a><a href="#galeria">Galería</a><a href="#instagram">Instagram</a><a href="#wallpapers">Wallpapers</a><a href="#contacto">Contacto</a></div>
+  <div class="links"><a href="#sobre-mi">Sobre mí</a><a href="#instagram">Instagram</a><a href="#galeria">Galería</a><a href="#wallpapers">Wallpapers</a><a href="#contacto">Contacto</a></div>
   <button class="menu-btn" id="menuBtn" aria-expanded="false">Menú</button>
 </nav>
 <div class="overlay" id="overlay">
   <button class="x" id="menuClose">Cerrar</button>
-  <a href="#sobre-mi">Sobre mí</a><a href="#galeria">Galería</a><a href="#instagram">Instagram</a><a href="#wallpapers">Wallpapers</a><a href="#contacto">Contacto</a>
+  <a href="#sobre-mi">Sobre mí</a><a href="#instagram">Instagram</a><a href="#galeria">Galería</a><a href="#wallpapers">Wallpapers</a><a href="#contacto">Contacto</a>
 </div>
 
 <header class="hero" id="inicio">
@@ -222,14 +223,6 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   </div>
 </section>
 
-<section id="galeria">
-  <div class="inner">
-    <div class="gal-head rv"><h2 class="wide">Galería</h2><span class="count" id="count"></span></div>
-    <div class="grid" id="grid"><p class="status">Cargando fotografías…</p></div>
-    <button class="more" id="more" hidden>Ver más fotografías</button>
-  </div>
-</section>
-
 <section class="ig" id="instagram">
   <div class="inner">
     <div class="rv"><h2 class="wide">Instagram</h2></div>
@@ -249,6 +242,14 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <div class="reels" id="igReels"></div>
     <div class="ig-sub"><h3>Publicaciones</h3><a class="ig-link" data-ig="eamsone/" href="https://www.instagram.com/eamsone/">Ver perfil ↗</a></div>
     <div class="posts" id="igGrid"></div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="inner">
+    <div class="gal-head rv"><h2 class="wide">Galería</h2><span class="count" id="count"></span></div>
+    <div class="grid" id="grid"><p class="status">Cargando fotografías…</p></div>
+    <button class="more" id="more" hidden>Ver más fotografías</button>
   </div>
 </section>
 
