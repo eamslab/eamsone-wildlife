@@ -2,188 +2,311 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050505">
-<link rel="preload" as="image" href="./banner.webp" fetchpriority="high">
-<title>EAMSONE — Wildlife Photographer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<title>EAMSONE — Fotografía de fauna silvestre</title>
+<meta name="description" content="EAMSONE · Edgar Andrés Molina Sanjuan. Fotografía de naturaleza y fauna silvestre del Caribe colombiano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,100,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050505;--fg:#f3f3f1;--muted:#929292;--line:#252525}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,sans-serif;font-weight:300}
-button,a{font:inherit}.hero{height:100svh;min-height:620px;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:#050505}
-.hero-bg{position:absolute;inset:-8%;background:url("./banner.webp") center/cover no-repeat;filter:grayscale(1);transform:translate3d(0,0,0) scale(1.06);will-change:transform}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 30%,rgba(0,0,0,.78) 100%)}
-.hero-content{position:relative;z-index:1;padding:clamp(28px,6vw,90px);width:100%}
-.eyebrow,.label{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#bdbdbd}
-h1{font-size:clamp(62px,13vw,170px);line-height:.78;letter-spacing:-.065em;font-weight:400;margin:15px 0}
-.hero-title{font-size:clamp(12px,1.5vw,18px);letter-spacing:.28em}
-.by{margin-top:26px;color:#c7c7c7;font-size:13px;letter-spacing:.08em}
-.scroll{position:absolute;right:clamp(28px,6vw,90px);bottom:35px;z-index:2;color:#aaa;font-size:10px;letter-spacing:.2em;writing-mode:vertical-rl}
-section{max-width:1500px;margin:auto;padding:110px clamp(24px,6vw,90px)}
-.intro{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:8vw}
-.intro h2{font-size:clamp(35px,5vw,70px);font-weight:300;line-height:1.02;margin:0;letter-spacing:-.04em}
-.intro p{max-width:720px;color:#aaa;line-height:1.8;font-size:17px;margin-top:28px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 48px}
-.filter{background:none;border:1px solid var(--line);color:#aaa;border-radius:30px;padding:9px 16px;font-size:11px;letter-spacing:.08em;cursor:pointer;transition:.25s}
-.filter:hover,.filter.active{background:#eee;color:#111;border-color:#eee}
-.gallery{columns:3 260px;column-gap:16px}
-.card{break-inside:avoid;margin:0 0 16px;cursor:pointer;opacity:0;transform:translateY(12px);animation:reveal .6s ease forwards}
-.card img{width:100%;height:auto;display:block;transition:transform .5s ease,opacity .5s ease}
-.card:hover img{
-  transform:scale(1.012);
-  opacity:1;
+:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f2f1ee;--mute:#8d8b86;--dim:#55534f;--line:#1f1e1c;--pad:clamp(18px,4vw,56px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{display:block}
+.wide{font-stretch:125%;font-weight:900;letter-spacing:-.045em;line-height:.86}
+.fit{display:inline-block;white-space:nowrap}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35);transition:transform .4s ease,background .4s ease}
+nav.solid{background:rgba(10,10,10,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav.hide{transform:translateY(-100%)}
+nav .mark{font-stretch:125%;font-weight:900;font-size:17px;letter-spacing:-.02em;text-decoration:none}
+nav .links{display:flex;gap:28px}
+nav .links a{text-decoration:none;font-size:14px;font-weight:500}
+nav .links a:hover{text-decoration:underline;text-underline-offset:5px}
+.menu-btn{display:none;font-weight:600;font-size:14px;min-height:44px;padding:0 4px}
+.overlay{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column;justify-content:center;padding:var(--pad)}
+.overlay.show{display:flex}
+.overlay a{font-stretch:125%;font-weight:900;font-size:clamp(40px,13vw,72px);letter-spacing:-.04em;line-height:1.05;text-decoration:none}
+.overlay .x{position:absolute;top:14px;right:var(--pad);min-height:44px;font-weight:600;font-size:14px}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-img{position:absolute;inset:0;background:#111 url("./banner.webp") center 30%/cover no-repeat;transform:scale(1.04);transition:opacity .8s ease}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.6) 0,rgba(10,10,10,0) 22%,rgba(10,10,10,0) 50%,rgba(10,10,10,.92) 100%)}
+.hero-in{position:relative;z-index:1;padding:0 var(--pad) clamp(22px,3.5vw,44px)}
+.hero h1{margin:0 0 0 -.04em;font-size:14.5vw}
+.hero-meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(14px,2vw,26px);font-size:clamp(14px,1.3vw,18px);font-weight:500}
+.hero-meta span:last-child{color:#c9c7c2}
+
+/* sections */
+section{padding:clamp(80px,12vw,170px) var(--pad)}
+.inner{max-width:1440px;margin:0 auto}
+.kicker{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 22px}
+h2{margin:0;font-size:clamp(44px,8.5vw,132px)}
+
+/* about */
+.statement{font-size:clamp(30px,4.6vw,70px);font-weight:800;font-stretch:112%;letter-spacing:-.035em;line-height:1.02;margin:0;max-width:16ch}
+.statement em{font-style:normal;color:var(--mute)}
+.about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,7vw,120px);margin-top:clamp(60px,9vw,130px);padding-top:clamp(36px,4vw,56px);border-top:1px solid var(--line)}
+.name{font-size:clamp(28px,3vw,44px);font-weight:800;font-stretch:112%;letter-spacing:-.03em;line-height:1.02;margin:0}
+.alias{color:var(--mute);margin-top:10px;font-weight:500}
+.lead{font-size:clamp(19px,1.7vw,24px);line-height:1.5;font-weight:500;margin:0 0 28px;max-width:34em}
+.about p.body{color:#a9a7a2;font-size:17px;line-height:1.75;margin:0 0 20px;max-width:38em}
+.awards{display:grid;gap:14px;margin-top:42px}
+.award{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.award .pos{font-stretch:125%;font-weight:900;font-size:clamp(46px,5vw,72px);letter-spacing:-.05em;line-height:.8}
+.award .pos sup{font-size:.4em;vertical-align:top;margin-left:2px}
+.award b{display:block;font-weight:700;font-size:17px}
+.award span{color:var(--mute);font-size:15px}
+.award .yr{color:var(--ink);font-weight:600}
+
+/* gallery */
+.gal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,56px)}
+.count{color:var(--mute);font-weight:500}
+.grid{display:flex;flex-wrap:wrap;gap:6px;--h:300px}
+.grid:after{content:"";flex-grow:999999}
+.ph{position:relative;margin:0;flex:var(--r,1.5) 1 calc(var(--r,1.5)*var(--h));overflow:hidden;background:#141413;cursor:zoom-in}
+.ph img{width:100%;height:100%;aspect-ratio:var(--r,1.5);object-fit:cover;opacity:0;transition:opacity .6s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ph img.ok{opacity:1}
+.ph:hover img{transform:scale(1.03)}
+.ph figcaption{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transform:translateY(6px);transition:.35s ease;pointer-events:none}
+.ph:hover figcaption,.ph:focus-visible figcaption{opacity:1;transform:none}
+.ph figcaption b{display:block;font-weight:700;font-size:16px;line-height:1.2}
+.ph figcaption i{color:#cfcdc8;font-size:13px}
+.more{display:block;margin:clamp(36px,5vw,64px) auto 0;border:1px solid #3a3936;border-radius:999px;padding:0 30px;min-height:52px;font-weight:600;font-size:15px;transition:.25s}
+.more:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.status{color:var(--mute)}
+
+/* wallpapers */
+.walls{border-top:1px solid var(--line)}
+.wall-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:clamp(30px,4vw,50px)}
+.wall-head p{color:#a9a7a2;max-width:34em;margin:22px 0 0;font-size:17px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:52px;height:52px;border:1px solid #3a3936;border-radius:50%;font-size:20px;transition:.25s}
+.arrows button:hover{background:var(--ink);color:var(--bg)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;margin:0 calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+.strip::-webkit-scrollbar{display:none}
+.wall{flex:0 0 clamp(170px,19vw,260px);scroll-snap-align:start;position:relative;background:#141413;border-radius:14px;overflow:hidden;cursor:zoom-in}
+.wall img{width:100%;aspect-ratio:9/16;object-fit:cover}
+.dl{position:absolute;left:10px;right:10px;bottom:10px;min-height:44px;border-radius:999px;background:rgba(10,10,10,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-weight:600;font-size:14px;transition:.25s}
+.dl:hover{background:var(--ink);color:var(--bg)}
+
+/* contact */
+.contact{border-top:1px solid var(--line)}
+.contact h2{font-size:12vw}
+.c-links{display:flex;flex-direction:column;gap:6px;margin-top:clamp(36px,5vw,64px)}
+.c-links a{font-stretch:112%;font-weight:800;font-size:clamp(22px,3.6vw,52px);letter-spacing:-.03em;text-decoration:none;width:fit-content;max-width:100%;overflow-wrap:anywhere;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .4s ease}
+.c-links a:hover{background-size:100% 2px}
+.c-meta{color:var(--mute);margin-top:32px;font-weight:500}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px var(--pad);border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:#050505;display:none;flex-direction:column}
+.lb.show{display:flex}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:10px var(--pad);color:var(--mute);font-weight:500;font-size:14px}
+.lb-top button{min-height:44px;color:var(--ink);font-weight:600}
+.lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 clamp(8px,6vw,96px);position:relative}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;transition:opacity .3s ease}
+.lb-nav{position:absolute;top:0;bottom:0;width:20%;display:flex;align-items:center;font-size:26px;color:#cfcdc8;opacity:.6;transition:.2s}
+.lb-nav:hover{opacity:1}
+.lb-prev{left:0;justify-content:flex-start;padding-left:var(--pad)}
+.lb-next{right:0;justify-content:flex-end;padding-right:var(--pad)}
+.lb-cap{padding:16px var(--pad) 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;min-height:84px}
+.lb-cap b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;line-height:1.1}
+.lb-cap i{color:#a9a7a2}
+.lb-cap .pl{color:var(--mute)}
+.lb-cap .dl{position:static;padding:0 22px;background:var(--ink);color:var(--bg)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){
+  .about-grid{grid-template-columns:minmax(0,1fr)}
+  .wall-head{grid-template-columns:minmax(0,1fr)}.arrows{display:none}
 }
-.caption{padding:11px 1px 2px;font-size:12px}.caption span{display:block;color:#707070;font-size:10px;margin-top:5px}
-.more-wrap{text-align:center;padding:35px 0 0}.more{background:none;border:1px solid #333;color:#ddd;padding:12px 23px;border-radius:30px;font-size:10px;letter-spacing:.18em;cursor:pointer;transition:.25s}.more:hover{background:#eee;color:#111}
-.about{display:grid;grid-template-columns:1fr 2fr;gap:8vw}
-.about h2{font-size:clamp(35px,5vw,70px);font-weight:300;line-height:1.02;margin:15px 0 0;letter-spacing:-.04em}
-.about .alias{color:#777;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-top:18px}
-.about .lead{font-size:clamp(19px,2vw,24px);line-height:1.55;color:#e4e4e2;margin:0 0 30px;max-width:760px}
-.about p{max-width:720px;color:#aaa;line-height:1.8;font-size:17px;margin:0 0 22px}
-.awards{list-style:none;padding:0;margin:45px 0;border-top:1px solid var(--line);max-width:760px}
-.awards li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);color:#ccc;line-height:1.6;font-size:15px}
-.awards b{font-weight:400;color:var(--fg);display:block}
-.awards .year{font-size:28px;letter-spacing:-.03em;color:var(--fg);line-height:1}
-.about .closing{color:#e4e4e2;font-size:clamp(19px,2vw,24px);line-height:1.55;margin-top:10px}
-.wallpapers{border-top:1px solid var(--line)}
-.wallpapers h2{font-size:clamp(38px,6vw,80px);font-weight:300;letter-spacing:-.05em;margin:15px 0}
-.wallpapers p{color:#888;max-width:600px;line-height:1.7}
-.wall-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:45px}
-.wall{position:relative;background:#111;overflow:hidden;cursor:pointer}.wall img{width:100%;display:block;aspect-ratio:9/16;object-fit:cover;transition:.5s}.wall:hover img{transform:scale(1.015)}
-.download{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.2);padding:11px;border-radius:4px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
-.contact{border-top:1px solid var(--line);text-align:center}.contact h2{font-size:clamp(55px,9vw,120px);font-weight:300;letter-spacing:-.06em;margin:18px 0}.contact p{color:#999;line-height:1.8}.contact a{color:#eee;text-decoration:none;border-bottom:1px solid #555;padding-bottom:3px}
-footer{border-top:1px solid var(--line);padding:28px clamp(24px,6vw,90px);display:flex;justify-content:space-between;color:#666;font-size:10px;letter-spacing:.08em}
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:20;display:none;align-items:center;justify-content:center;padding:55px 70px}.lightbox.show{display:flex}.lightbox img{max-width:92vw;max-height:88svh;object-fit:contain}.lb-btn{position:absolute;border:0;background:none;color:#ddd;cursor:pointer;font-size:22px;padding:12px;opacity:.75;transition:.2s}.lb-btn:hover{opacity:1}.close{top:14px;right:18px;font-size:28px}.prev{left:18px;top:50%;transform:translateY(-50%)}.next{right:18px;top:50%;transform:translateY(-50%)}.lb-download{right:24px;bottom:20px;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-.status{color:#666;font-size:12px}
-@keyframes reveal{to{opacity:1;transform:none}}
-@media(max-width:800px){.intro,.about{grid-template-columns:1fr;gap:25px}.awards li{grid-template-columns:64px 1fr;gap:14px}.awards .year{font-size:22px}.wall-grid{grid-template-columns:repeat(2,1fr)}.lightbox{padding:45px 35px}.prev{left:2px}.next{right:2px}}
-@media(max-width:520px){.hero{height:72svh;min-height:480px;max-height:680px}.hero-bg{inset:-4%;background-position:center center;transform:translate3d(0,0,0) scale(1.04)}section{padding:75px 20px}.gallery{columns:2 140px;column-gap:9px}.card{margin-bottom:9px}.hero-content{padding:28px 20px}.scroll{right:18px}.wall-grid{gap:9px}footer{display:block;line-height:2}}
+@media(max-width:700px){
+  nav .links{display:none}.menu-btn{display:block}
+  .grid{--h:150px;gap:4px}
+  .ph figcaption{display:none}
+  .lb-nav{display:none}
+  .hero-meta{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+
+<nav id="nav">
+  <a class="mark" href="#inicio">EAMSONE</a>
+  <div class="links"><a href="#sobre-mi">Sobre mí</a><a href="#galeria">Galería</a><a href="#wallpapers">Wallpapers</a><a href="#contacto">Contacto</a></div>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false">Menú</button>
+</nav>
+<div class="overlay" id="overlay">
+  <button class="x" id="menuClose">Cerrar</button>
+  <a href="#sobre-mi">Sobre mí</a><a href="#galeria">Galería</a><a href="#wallpapers">Wallpapers</a><a href="#contacto">Contacto</a>
+</div>
+
 <header class="hero" id="inicio">
-  <div class="hero-bg" id="heroBg"></div>
-  <div class="hero-content">
-    <div class="eyebrow">_Hola, soy...</div>
-    <h1>EAMSONE</h1>
-    <div class="hero-title">WILDLIFE PHOTOGRAPHER</div>
-    <div class="by">By Edgar Molina</div>
+  <div class="hero-img" id="heroImg" role="img" aria-label="Edgar Molina caminando entre pelícanos en vuelo"></div>
+  <div class="hero-in">
+    <h1 class="wide fit">EAMSONE</h1>
+    <div class="hero-meta"><span>Fotografía de fauna silvestre</span><span>Caribe colombiano</span></div>
   </div>
-  <div class="scroll">SCROLL</div>
 </header>
 
 <section class="about" id="sobre-mi">
-  <div>
-    <div class="label">01 — About</div>
-    <h2>Edgar Andrés Molina Sanjuan</h2>
-    <div class="alias">Eams</div>
-  </div>
-  <div>
-    <p class="lead">Fotógrafo de naturaleza y fauna silvestre, apasionado por explorar, documentar y visibilizar la riqueza de la biodiversidad, especialmente de los ecosistemas del Caribe colombiano.</p>
-    <p>Su acercamiento al mundo de la fotografía comenzó en 2024, motivado por una causa ambiental: el activismo en defensa de los humedales de Alameda del Río, en Barranquilla, frente a las amenazas de intervención y destrucción por parte de un proyecto constructivo. En medio de este proceso encontró en la fotografía una herramienta para documentar, sensibilizar y generar conciencia sobre la importancia de proteger los ecosistemas y la vida silvestre. Su participación en esta causa le permitió ganar visibilidad y reconocimiento entre personas interesadas en la defensa del medioambiente.</p>
-    <p>Desde entonces, ha convertido su cámara en una herramienta para contar historias, descubrir la biodiversidad que habita en los territorios y acercar a las personas al fascinante mundo de la fauna silvestre. Su trabajo combina sensibilidad artística, observación y compromiso ambiental, con especial interés en las aves y los ecosistemas del Caribe colombiano.</p>
-    <ul class="awards" aria-label="Reconocimientos">
-      <li><span class="year">2025</span><span><b>Primer lugar · Concurso Mira al Centro</b>Versión Puerto Colombia — Categoría Cuerpos de Agua y Ambiental</span></li>
-      <li><span class="year">2026</span><span><b>Primer lugar · Concurso virtual BeenTo</b>Centro de Barranquilla — Categoría Situaciones</span></li>
-    </ul>
-    <p class="closing">Más que capturar imágenes, busca crear conexiones entre las personas y la naturaleza, demostrando que la fotografía también puede ser una forma de activismo, memoria y conservación.</p>
-  </div>
-</section>
-
-<section class="intro">
-  <div class="label">02 — Observing</div>
-  <div>
-    <h2>Un instante. Una especie. Una historia.</h2>
-    <p>Fotografía de fauna silvestre desde Colombia y Latinoamérica. Una mirada de nuestra naturaleza, sus texturas y esos momentos que duran apenas unos segundos desde mis ojos.</p>
+  <div class="inner">
+    <p class="kicker rv">Sobre mí</p>
+    <p class="statement rv">La fotografía también puede ser <em>activismo, memoria y conservación.</em></p>
+    <div class="about-grid">
+      <div class="rv">
+        <p class="name">Edgar Andrés Molina Sanjuan</p>
+        <div class="alias">Eams · Barranquilla, Colombia</div>
+        <div class="awards">
+          <div class="award"><div class="pos">1<sup>er</sup></div><div><b>Concurso Mira al Centro</b><span><span class="yr">2025</span> · Versión Puerto Colombia · Cuerpos de Agua y Ambiental</span></div></div>
+          <div class="award"><div class="pos">1<sup>er</sup></div><div><b>Concurso virtual BeenTo</b><span><span class="yr">2026</span> · Centro de Barranquilla · Situaciones</span></div></div>
+        </div>
+      </div>
+      <div class="rv">
+        <p class="lead">Fotógrafo de naturaleza y fauna silvestre, apasionado por explorar, documentar y visibilizar la riqueza de la biodiversidad, especialmente de los ecosistemas del Caribe colombiano.</p>
+        <p class="body">Su acercamiento al mundo de la fotografía comenzó en 2024, motivado por una causa ambiental: el activismo en defensa de los humedales de Alameda del Río, en Barranquilla, frente a las amenazas de intervención y destrucción por parte de un proyecto constructivo. En medio de este proceso encontró en la fotografía una herramienta para documentar, sensibilizar y generar conciencia sobre la importancia de proteger los ecosistemas y la vida silvestre. Su participación en esta causa le permitió ganar visibilidad y reconocimiento entre personas interesadas en la defensa del medioambiente.</p>
+        <p class="body">Desde entonces, ha convertido su cámara en una herramienta para contar historias, descubrir la biodiversidad que habita en los territorios y acercar a las personas al fascinante mundo de la fauna silvestre. Su trabajo combina sensibilidad artística, observación y compromiso ambiental, con especial interés en las aves y los ecosistemas del Caribe colombiano.</p>
+        <p class="body">Más que capturar imágenes, busca crear conexiones entre las personas y la naturaleza, demostrando que la fotografía también puede ser una forma de activismo, memoria y conservación.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="galeria">
-  <div class="label">03 — Wildlife</div>
-  <div class="filters" id="filters"></div>
-  <div class="gallery" id="gallery"><p class="status">Cargando fotografías…</p></div>
-  <div class="more-wrap"><button class="more" id="moreBtn" style="display:none">VER MÁS</button></div>
+  <div class="inner">
+    <div class="gal-head rv"><h2 class="wide">Galería</h2><span class="count" id="count"></span></div>
+    <div class="grid" id="grid"><p class="status">Cargando fotografías…</p></div>
+    <button class="more" id="more" hidden>Ver más fotografías</button>
+  </div>
 </section>
 
-<section class="wallpapers" id="wallpapers">
-  <div class="label">04 — Wallpapers</div>
-  <h2>Lleva la naturaleza contigo.</h2>
-  <p>He preparado para ti estos fondos de pantalla GRATIS para tu móvil. Estas imágenes son las únicas disponibles para descarga directa desde el portafolio.</p>
-  <div class="wall-grid" id="wallGrid"><p class="status">Cargando wallpapers…</p></div>
+<section class="walls" id="wallpapers">
+  <div class="inner">
+    <div class="wall-head rv">
+      <div><h2 class="wide">Wallpapers</h2><p>Fondos de pantalla gratis para tu móvil. Son las únicas imágenes del portafolio disponibles para descarga directa.</p></div>
+      <div class="arrows"><button id="wPrev" aria-label="Anteriores">←</button><button id="wNext" aria-label="Siguientes">→</button></div>
+    </div>
+    <div class="strip" id="strip"><p class="status">Cargando wallpapers…</p></div>
+  </div>
 </section>
 
 <section class="contact" id="contacto">
-  <div class="label">05 — Contact</div>
-  <h2 id="contactTitle">Hablemos.</h2>
-  <div id="contactData"><p class="status">Cargando información…</p></div>
+  <div class="inner">
+    <div class="rv"><h2 class="wide fit">Hablemos.</h2></div>
+    <div class="c-links rv" id="cLinks"></div>
+    <div class="c-meta" id="cMeta"></div>
+  </div>
 </section>
 
-<footer><div>EAMSONE · WILDLIFE PHOTOGRAPHER</div><div>By Edgar Molina · 2026</div></footer>
+<footer><span>EAMSONE · Edgar Andrés Molina Sanjuan</span><span id="yr">2026</span></footer>
 
-<div class="lightbox" id="lightbox">
-  <button class="lb-btn close" aria-label="Cerrar">×</button>
-  <button class="lb-btn prev" aria-label="Anterior">←</button>
-  <img id="lbImg" alt="">
-  <button class="lb-btn next" aria-label="Siguiente">→</button>
-  <button class="lb-btn lb-download" id="lbDownload" style="display:none">↓ Descargar</button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de fotografías">
+  <div class="lb-top"><span id="lbCount"></span><button id="lbClose">Cerrar ✕</button></div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" alt="">
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">←</button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente">→</button>
+  </div>
+  <div class="lb-cap"><div id="lbText"></div><button class="dl" id="lbDl" hidden>Descargar</button></div>
 </div>
 
 <script>
+{
 const API_URL="https://script.google.com/macros/s/AKfycbxJeMUulmI7OFaJ6iRXSLBFEntlkeTQDbyu-DRfz0_RtO5CbzwIKcj_D549_DjIXTxe/exec";
-let gallery=[], wallpapers=[], visible=9, wallVisible=8, currentIndex=0, currentList=[];
+const STEP=12;
+let gallery=[],walls=[],shown=STEP,list=[],idx=0,isWall=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+const clean=x=>{const o={...x};["especie","cientifico","lugar","nombre"].forEach(k=>o[k]=String(o[k]??"").replace(/\s+/g," ").trim());return o};
+const size=(u,w)=>String(u).replace(/sz=w\d+/,"sz=w"+w);
 
-async function init(){
-  try{
-    const r=await fetch(API_URL); const data=await r.json();
-    gallery=data.gallery||[]; wallpapers=data.wallpapers||[];
-    renderFilters(); renderGallery("all"); renderWalls(); renderContact(data.contact||"");
-  }catch(e){
-    document.getElementById("gallery").innerHTML='<p class="status">No se pudieron cargar las fotografías.</p>';
-    document.getElementById("wallGrid").innerHTML='';
-  }
+async function load(){
+  if(window.DEMO_DATA) return window.DEMO_DATA;
+  const r=await fetch(API_URL);return r.json();
 }
-function renderFilters(){
-  const cats=[...new Set(gallery.map(x=>x.categoria).filter(Boolean))];
-  const f=document.getElementById("filters");
-  f.innerHTML='<button class="filter active" data-cat="all">TODAS</button>'+cats.map(c=>`<button class="filter" data-cat="${esc(c)}">${esc(c).toUpperCase()}</button>`).join("");
-  f.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{f.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");visible=9;renderGallery(b.dataset.cat)});
+load().then(d=>{
+  gallery=(d.gallery||[]).map(clean);
+  walls=(d.wallpapers||[]).map(clean).map((x,i)=>({...x,alt:`Fondo de pantalla de fauna silvestre ${i+1}`}));
+  gallery.forEach(x=>x.alt=[x.especie,x.cientifico,x.lugar].filter(Boolean).join(" · ")||"Fotografía de fauna silvestre");
+  if(d.banner){const im=new Image();im.onload=()=>{$("heroImg").style.backgroundImage=`url("${d.banner}")`};im.src=d.banner}
+  renderGrid();renderWalls();renderContact(d.contact||"");
+}).catch(()=>{$("grid").innerHTML='<p class="status">No se pudieron cargar las fotografías.</p>';$("strip").innerHTML=""});
+
+function renderGrid(){
+  const g=$("grid");
+  $("count").textContent=gallery.length+" fotografías";
+  g.innerHTML=gallery.slice(0,shown).map((x,i)=>`<figure class="ph" tabindex="0" data-i="${i}"><img src="${esc(size(x.imagen,1000))}" alt="${esc(x.alt)}" loading="lazy" decoding="async"><figcaption><b>${esc(x.especie)}</b><i>${esc([x.cientifico,x.lugar].filter(Boolean).join(" · "))}</i></figcaption></figure>`).join("");
+  g.querySelectorAll("img").forEach(im=>{
+    const done=()=>{if(im.naturalWidth){im.parentNode.style.setProperty("--r",(im.naturalWidth/im.naturalHeight).toFixed(3))}im.classList.add("ok")};
+    im.complete?done():im.addEventListener("load",done);im.addEventListener("error",()=>im.classList.add("ok"));
+  });
+  g.querySelectorAll(".ph").forEach(f=>{const open=()=>openLb(gallery,+f.dataset.i,false);f.onclick=open;f.onkeydown=e=>{if(e.key==="Enter")open()}});
+  $("more").hidden=gallery.length<=shown;
 }
-function renderGallery(cat){
-  const list=cat==="all"?gallery:gallery.filter(x=>x.categoria===cat); currentList=list;
-  const show=list.slice(0,visible), g=document.getElementById("gallery"); g.innerHTML="";
-  show.forEach((x,i)=>{const c=document.createElement("article");c.className="card";c.style.animationDelay=(i*.035)+"s";c.innerHTML=`<img src="${x.imagen}" alt="${esc(x.especie)}" loading="lazy"><div class="caption">${esc(x.especie)}<span>${esc([x.cientifico,x.lugar].filter(Boolean).join(" · "))}</span></div>`;c.onclick=()=>openLightbox(i,list,false);g.appendChild(c)});
-  document.getElementById("moreBtn").style.display=list.length>visible?"inline-block":"none";
-}
-document.getElementById("moreBtn").onclick=()=>{visible+=9;const active=document.querySelector(".filter.active");renderGallery(active?active.dataset.cat:"all")};
+$("more").onclick=()=>{shown+=STEP;renderGrid()};
+
 function renderWalls(){
-  const g=document.getElementById("wallGrid");g.innerHTML="";
-  const show=wallpapers.slice(0,wallVisible);
-  show.forEach((x,i)=>{const d=document.createElement("div");d.className="wall";d.innerHTML=`<img src="${x.imagen}" alt="${esc(x.especie)}" loading="lazy" decoding="async"><button class="download">↓ Descargar</button>`;d.querySelector(".download").onclick=e=>{e.stopPropagation();downloadFile(x.imagen,x.nombre||"eamsone-wallpaper.jpg")};d.onclick=()=>openLightbox(i,wallpapers,true);g.appendChild(d)});
-  const old=document.getElementById("wallMoreBtn");if(old) old.remove();
-  if(wallpapers.length>wallVisible){const wrap=document.createElement("div");wrap.className="more-wrap";wrap.id="wallMoreBtn";wrap.innerHTML='<button class="more">VER MÁS</button>';wrap.querySelector("button").onclick=()=>{wallVisible+=8;renderWalls()};g.parentNode.appendChild(wrap);}
+  const s=$("strip");
+  s.innerHTML=walls.map((x,i)=>`<div class="wall" data-i="${i}"><img src="${esc(size(x.imagen,700))}" alt="${esc(x.alt)}" loading="lazy" decoding="async"><button class="dl" aria-label="Descargar ${esc(x.alt)}">Descargar</button></div>`).join("");
+  s.querySelectorAll(".wall").forEach(w=>{const x=walls[+w.dataset.i];w.onclick=()=>openLb(walls,+w.dataset.i,true);w.querySelector(".dl").onclick=e=>{e.stopPropagation();download(x)}});
 }
+const slide=n=>{const s=$("strip");s.scrollBy({left:n*s.clientWidth*.8,behavior:"smooth"})};
+$("wPrev").onclick=()=>slide(-1);$("wNext").onclick=()=>slide(1);
+
 function renderContact(txt){
-  const box=document.getElementById("contactData");
-  if(!txt){box.innerHTML='<p class="status">Añade un archivo <b>contacto.txt</b> a la carpeta principal de Drive.</p>';return}
   const lines=txt.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  box.innerHTML=lines.map(line=>{
-    const safe=esc(line);
-    if(/^https?:\/\//i.test(line)) return `<p><a href="${safe}" target="_blank" rel="noopener">${safe}</a></p>`;
-    if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(line)) return `<p><a href="mailto:${safe}">${safe}</a></p>`;
-    return `<p>${safe}</p>`;
-  }).join("");
+  const links=[],meta=[];
+  lines.forEach(l=>{
+    if(/^https?:\/\//i.test(l)){const ig=l.match(/instagram\.com\/([\w.]+)/i);links.push(`<a href="${esc(l)}" target="_blank" rel="noopener">${ig?"Instagram @"+esc(ig[1]):esc(l.replace(/^https?:\/\//,""))} ↗</a>`)}
+    else if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(l)) links.push(`<a href="mailto:${esc(l)}">${esc(l)}</a>`);
+    else meta.push(esc(l));
+  });
+  $("cLinks").innerHTML=links.join("");$("cMeta").innerHTML=meta.join(" · ");
 }
-function openLightbox(i,list,isWall){currentIndex=i;currentList=list;document.getElementById("lbImg").src=list[i].imagen;document.getElementById("lbImg").alt=list[i].especie||"";document.getElementById("lightbox").classList.add("show");document.getElementById("lbDownload").style.display=isWall?"block":"none";document.getElementById("lbDownload").onclick=()=>downloadFile(list[currentIndex].imagen,list[currentIndex].nombre||"eamsone-wallpaper.jpg")}
-function closeLb(){document.getElementById("lightbox").classList.remove("show")}
-document.querySelector(".close").onclick=closeLb;
-document.querySelector(".prev").onclick=()=>step(-1);document.querySelector(".next").onclick=()=>step(1);
-function step(n){if(!currentList.length)return;currentIndex=(currentIndex+n+currentList.length)%currentList.length;document.getElementById("lbImg").src=currentList[currentIndex].imagen}
-document.getElementById("lightbox").onclick=e=>{if(e.target.id==="lightbox")closeLb()};
-document.addEventListener("keydown",e=>{if(!document.getElementById("lightbox").classList.contains("show"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
-let sy=0;document.getElementById("lightbox").addEventListener("touchstart",e=>sy=e.changedTouches[0].screenY);document.getElementById("lightbox").addEventListener("touchend",e=>{const dy=e.changedTouches[0].screenY-sy;if(Math.abs(dy)<30)return;});
-function downloadFile(url,name){const a=document.createElement("a");a.href=url;a.download=name;a.target="_blank";document.body.appendChild(a);a.click();a.remove()}
-function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
-window.addEventListener("scroll",()=>{const bg=document.getElementById("heroBg");const y=Math.min(window.scrollY*.18,100);bg.style.transform=`translate3d(0,${y}px,0) scale(1.06)`},{passive:true});
-init();
+
+function download(x){const a=document.createElement("a");a.href=x.imagen;a.download=x.nombre||"eamsone-wallpaper.jpg";a.target="_blank";document.body.appendChild(a);a.click();a.remove()}
+
+function openLb(l,i,w){list=l;idx=i;isWall=w;show();$("lb").classList.add("show");document.body.style.overflow="hidden";$("lbClose").focus()}
+function closeLb(){$("lb").classList.remove("show");document.body.style.overflow=""}
+function show(){
+  const x=list[idx],img=$("lbImg");
+  img.style.opacity=0;img.onload=()=>img.style.opacity=1;img.src=size(x.imagen,2000);img.alt=x.alt||"";
+  $("lbCount").textContent=String(idx+1).padStart(2,"0")+" / "+String(list.length).padStart(2,"0");
+  $("lbText").innerHTML=isWall?"<b>Wallpaper</b><span class='pl'>EAMSONE · Para tu móvil</span>":`<b>${esc(x.especie)}</b>${x.cientifico?`<i>${esc(x.cientifico)}</i>`:""}${x.lugar?`<span class="pl">${x.cientifico?" · ":""}${esc(x.lugar)}</span>`:""}`;
+  $("lbDl").hidden=!isWall;
+  [1,-1].forEach(n=>{const p=list[(idx+n+list.length)%list.length];if(p)new Image().src=size(p.imagen,2000)});
+}
+const step=n=>{idx=(idx+n+list.length)%list.length;show()};
+$("lbPrev").onclick=()=>step(-1);$("lbNext").onclick=()=>step(1);$("lbClose").onclick=closeLb;
+$("lbDl").onclick=()=>download(list[idx]);
+$("lbStage").onclick=e=>{if(e.target.id==="lbStage")closeLb()};
+document.addEventListener("keydown",e=>{if(!$("lb").classList.contains("show"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+let sx=0;$("lbStage").addEventListener("touchstart",e=>sx=e.changedTouches[0].clientX,{passive:true});
+$("lbStage").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)step(dx<0?1:-1)},{passive:true});
+
+const menu=o=>{$("overlay").classList.toggle("show",o);$("menuBtn").setAttribute("aria-expanded",o)};
+$("menuBtn").onclick=()=>menu(true);$("menuClose").onclick=()=>menu(false);
+$("overlay").querySelectorAll("a").forEach(a=>a.onclick=()=>menu(false));
+
+let lastY=0;
+addEventListener("scroll",()=>{const y=scrollY;$("nav").classList.toggle("hide",y>lastY&&y>200);$("nav").classList.toggle("solid",y>innerHeight*.8);lastY=y},{passive:true});
+const fit=()=>document.querySelectorAll(".fit").forEach(el=>{const p=el.parentNode,cs=getComputedStyle(p),w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.fontSize="100px";el.style.fontSize=(100*w/el.getBoundingClientRect().width)+"px"});
+fit();document.fonts&&document.fonts.ready.then(fit);addEventListener("resize",fit);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+$("yr").textContent=new Date().getFullYear();
+}
 </script>
 </body>
 </html>
