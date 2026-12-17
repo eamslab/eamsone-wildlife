@@ -1,0 +1,22 @@
+{
+  "usuario": "eamsone",
+  "nombre": "Edgar Eams",
+  "rol": "Fotógrafo de fauna silvestre · Creador de contenido",
+  "seguidores": 13800,
+  "publicaciones": 947,
+  "actualizado": "2026-12-17",
+  "reels": [
+    { "codigo": "Dg42F0-BTuz", "imagen": "ig/Dg42F0-BTuz.webp", "fecha": "2026-12-13", "texto": "Festival de Guailato" },
+    { "codigo": "Dgz5w4mp4R8", "imagen": "ig/Dgz5w4mp4R8.webp", "fecha": "2026-12-11", "texto": "Consejo para vivir de la fotografía de aves" },
+    { "codigo": "DgnkFnuJRyg", "imagen": "ig/DgnkFnuJRyg.webp", "fecha": "2026-12-06", "texto": "Garza blanca en la ciénaga" }
+  ],
+  "fotos": [
+    { "codigo": "Dg-K0rXpUbu", "imagen": "ig/Dg-K0rXpUbu.webp", "fecha": "2026-12-15" },
+    { "codigo": "DgxhoiTkYKi", "imagen": "ig/DgxhoiTkYKi.webp", "fecha": "2026-12-10" },
+    { "codigo": "DgtOunWH_wp", "imagen": "ig/DgtOunWH_wp.webp", "fecha": "2026-12-08" },
+    { "codigo": "DgpnkULEXt7", "imagen": "ig/DgpnkULEXt7.webp", "fecha": "2026-12-07" },
+    { "codigo": "DgZ87sxEdBg", "imagen": "ig/DgZ87sxEdBg.webp", "fecha": "2026-12-01" },
+    { "codigo": "DZ7cHrKEYDZ", "imagen": "ig/DZ7cHrKEYDZ.webp", "fecha": "2026-06-23" },
+    { "codigo": "DLKZaKsAYfa", "imagen": "ig/DLKZaKsAYfa.webp", "fecha": "2025-06-21" }
+  ]
+}
