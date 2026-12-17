@@ -142,12 +142,13 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .ig-stats{display:flex;gap:clamp(24px,4vw,56px);margin-top:20px}
 .ig-stat b{display:block;white-space:nowrap;font-stretch:125%;font-weight:900;font-size:clamp(26px,4vw,56px);letter-spacing:-.05em;line-height:.9}
 .ig-stat span{color:var(--mute);font-size:14px;font-weight:500}
-.ig-follow{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;transition:transform .25s ease,box-shadow .25s ease}
-.ig-follow:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(238,42,123,.28)}
-.ig-follow svg{width:20px;height:20px}
+.ig-follow{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:1px solid #3a3936;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:.25s}
+.ig-follow:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ig-follow svg{width:18px;height:18px}
 .ig-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:clamp(48px,6vw,80px) 0 18px}
 .ig-sub h3{margin:0;font-stretch:125%;font-weight:900;font-size:clamp(26px,3.2vw,44px);letter-spacing:-.04em;line-height:1}
-.ig-sub a{color:#c9c7c2;font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid #3a3936;padding-bottom:2px}
+.ig-sub a{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);font-size:14px;font-weight:500;text-decoration:none;transition:color .25s}
+.ig-sub a:hover{color:var(--ink)}
 .reels{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
 .reels::-webkit-scrollbar{display:none}
 .reel{flex:0 0 clamp(200px,23vw,320px);position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#141413;scroll-snap-align:start;color:#fff;text-decoration:none}
@@ -171,6 +172,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   .ig-head{grid-template-columns:auto minmax(0,1fr)}.ig-cta{grid-column:1/-1}.ig-follow{width:100%}
   .posts{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
   .reel{flex-basis:62vw}
+  .ig-sub{margin:44px 0 12px;align-items:center}.ig-sub h3{font-size:20px;font-weight:800;font-stretch:112%;letter-spacing:-.02em}.ig-sub a{font-size:13px;min-height:40px}
   .ig-head{gap:18px}.ig-stats{gap:22px}
 }
 @media(max-width:700px){
@@ -210,14 +212,14 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <div class="about-grid">
       <div class="rv">
         <p class="name">Edgar Andrés Molina Sanjuan</p>
-        <div class="alias" data-t="alias">Eams · Creador de contenido · Barranquilla, Colombia</div>
+        <div class="alias" data-t="alias">EamsOne · Creador de contenido · Barranquilla, Colombia</div>
         <div class="awards">
           <div class="award"><div class="pos" data-t="pos">1<sup>er</sup></div><div><b data-t="aw1t">Concurso Mira al Centro</b><span data-t="aw1"><span class="yr">2025</span> · Versión Puerto Colombia · Cuerpos de Agua y Ambiental</span></div></div>
           <div class="award"><div class="pos" data-t="pos">1<sup>er</sup></div><div><b data-t="aw2t">Concurso virtual BeenTo</b><span data-t="aw2"><span class="yr">2026</span> · Centro de Barranquilla · Situaciones</span></div></div>
         </div>
       </div>
       <div class="rv">
-        <p class="lead" data-t="lead">Fotógrafo de naturaleza y fauna silvestre y creador de contenido, apasionado por explorar, documentar y visibilizar la riqueza de la biodiversidad, especialmente de los ecosistemas del Caribe colombiano.</p>
+        <p class="lead" data-t="lead">Diseñador gráfico de la Universidad Autónoma del Caribe, fotógrafo de naturaleza y fauna silvestre y creador de contenido, apasionado por explorar, documentar y visibilizar la riqueza de la biodiversidad, especialmente de los ecosistemas del Caribe colombiano.</p>
         <p class="body" data-t="p1">Su acercamiento al mundo de la fotografía comenzó en 2024, motivado por una causa ambiental: el activismo en defensa de los humedales de Alameda del Río, en Barranquilla, frente a las amenazas de intervención y destrucción por parte de un proyecto constructivo. En medio de este proceso encontró en la fotografía una herramienta para documentar, sensibilizar y generar conciencia sobre la importancia de proteger los ecosistemas y la vida silvestre. Su participación en esta causa le permitió ganar visibilidad y reconocimiento entre personas interesadas en la defensa del medioambiente.</p>
         <p class="body" data-t="p2">Desde entonces, ha convertido su cámara en una herramienta para contar historias, descubrir la biodiversidad que habita en los territorios y acercar a las personas al fascinante mundo de la fauna silvestre. Su trabajo combina sensibilidad artística, observación y compromiso ambiental, con especial interés en las aves y los ecosistemas del Caribe colombiano.</p>
         <p class="body" data-t="p3">Como creador de contenido comparte en Instagram reels, consejos y salidas de campo que acercan la fotografía de fauna a miles de personas.</p>
@@ -242,9 +244,9 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       </div>
       <div class="ig-cta"><a class="ig-follow ig-link" data-ig="eamsone/" href="https://www.instagram.com/eamsone/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span data-t="follow">Seguir en Instagram</span></a></div>
     </div>
-    <div class="ig-sub"><h3 data-t="reels">Reels</h3><a class="ig-link" data-ig="eamsone/reels/" href="https://www.instagram.com/eamsone/reels/" data-t="allReels">Ver todos los reels ↗</a></div>
+    <div class="ig-sub"><h3 data-t="reels">Reels</h3><a class="ig-link" data-ig="eamsone/reels/" href="https://www.instagram.com/eamsone/reels/" data-t="allReels">Ver todos →</a></div>
     <div class="reels" id="igReels"></div>
-    <div class="ig-sub"><h3 data-t="pubs">Publicaciones</h3><a class="ig-link" data-ig="eamsone/" href="https://www.instagram.com/eamsone/" data-t="seeProfile">Ver perfil ↗</a></div>
+    <div class="ig-sub"><h3 data-t="pubs">Publicaciones</h3><a class="ig-link" data-ig="eamsone/" href="https://www.instagram.com/eamsone/" data-t="seeProfile">Ver perfil →</a></div>
     <div class="posts" id="igGrid"></div>
   </div>
 </section>
@@ -298,15 +300,15 @@ const I18N={
 en:{title:"EAMSONE — Wildlife photography and content creation",desc:"EAMSONE · Edgar Andrés Molina Sanjuan. Wildlife photographer and content creator from the Colombian Caribbean.",
 navAbout:"About",navGallery:"Gallery",navWalls:"Wallpapers",navContact:"Contact",menu:"Menu",close:"Close",
 heroAlt:"Edgar Molina walking among pelicans in flight",heroRole:"Wildlife photography · Content creator",heroPlace:"Colombian Caribbean",
-statement:"Photography can also be <em>activism, memory and conservation.</em>",alias:"Eams · Content creator · Barranquilla, Colombia",pos:"1<sup>st</sup>",
+statement:"Photography can also be <em>activism, memory and conservation.</em>",alias:"EamsOne · Content creator · Barranquilla, Colombia",pos:"1<sup>st</sup>",
 aw1t:"Mira al Centro contest",aw1:'<span class="yr">2025</span> · Puerto Colombia edition · Water Bodies and Environment',
 aw2t:"BeenTo online contest",aw2:'<span class="yr">2026</span> · Downtown Barranquilla · Situations',
-lead:"Nature and wildlife photographer and content creator, passionate about exploring, documenting and showcasing the richness of biodiversity, especially in the ecosystems of the Colombian Caribbean.",
+lead:"Graphic designer from the Universidad Autónoma del Caribe, nature and wildlife photographer and content creator, passionate about exploring, documenting and showcasing the richness of biodiversity, especially in the ecosystems of the Colombian Caribbean.",
 p1:"His journey into photography began in 2024, driven by an environmental cause: activism in defense of the Alameda del Río wetlands in Barranquilla, threatened with intervention and destruction by a construction project. Along the way he found in photography a tool to document, raise awareness and help people understand why protecting ecosystems and wildlife matters. His involvement in this cause earned him visibility and recognition among people committed to defending the environment.",
 p2:"Since then, he has turned his camera into a tool for telling stories, discovering the biodiversity that lives across the region and bringing people closer to the fascinating world of wildlife. His work combines artistic sensitivity, observation and environmental commitment, with a special interest in birds and the ecosystems of the Colombian Caribbean.",
 p3:"As a content creator he shares reels, tips and field trips on Instagram that bring wildlife photography to thousands of people.",
 p4:"More than capturing images, he seeks to create connections between people and nature, showing that photography can also be a form of activism, memory and conservation.",
-igAvatar:"@eamsone Instagram profile",igRole:"<b>Content creator</b> · Wildlife photographer",followers:"followers",posts:"posts",follow:"Follow on Instagram",reels:"Reels",allReels:"See all reels ↗",pubs:"Posts",seeProfile:"View profile ↗",
+igAvatar:"@eamsone Instagram profile",igRole:"<b>Content creator</b> · Wildlife photographer",followers:"followers",posts:"posts",follow:"Follow on Instagram",reels:"Reels",allReels:"See all →",pubs:"Posts",seeProfile:"View profile →",
 loadingPhotos:"Loading photos…",more:"See more photos",count:n=>n+" photos",
 wallsP:"Free wallpapers for your phone. These are the only images in the portfolio available for direct download.",prevs:"Previous",nexts:"Next",loadingWalls:"Loading wallpapers…",download:"Download",
 talk:"Let’s talk.",footer:"EAMSONE · Edgar Andrés Molina Sanjuan · Wildlife photographer and content creator",
@@ -315,15 +317,15 @@ photoAlt:"Wildlife photograph",wallAlt:"Wildlife wallpaper",reelAria:"Watch reel
 pt:{title:"EAMSONE — Fotografia de vida selvagem e criação de conteúdo",desc:"EAMSONE · Edgar Andrés Molina Sanjuan. Fotógrafo de vida selvagem e criador de conteúdo do Caribe colombiano.",
 navAbout:"Sobre mim",navGallery:"Galeria",navWalls:"Wallpapers",navContact:"Contato",menu:"Menu",close:"Fechar",
 heroAlt:"Edgar Molina caminhando entre pelicanos em voo",heroRole:"Fotografia de vida selvagem · Criador de conteúdo",heroPlace:"Caribe colombiano",
-statement:"A fotografia também pode ser <em>ativismo, memória e conservação.</em>",alias:"Eams · Criador de conteúdo · Barranquilla, Colômbia",pos:"1<sup>º</sup>",
+statement:"A fotografia também pode ser <em>ativismo, memória e conservação.</em>",alias:"EamsOne · Criador de conteúdo · Barranquilla, Colômbia",pos:"1<sup>º</sup>",
 aw1t:"Concurso Mira al Centro",aw1:'<span class="yr">2025</span> · Edição Puerto Colombia · Corpos d’Água e Meio Ambiente',
 aw2t:"Concurso virtual BeenTo",aw2:'<span class="yr">2026</span> · Centro de Barranquilla · Situações',
-lead:"Fotógrafo de natureza e vida selvagem e criador de conteúdo, apaixonado por explorar, documentar e dar visibilidade à riqueza da biodiversidade, especialmente dos ecossistemas do Caribe colombiano.",
+lead:"Designer gráfico formado pela Universidad Autónoma del Caribe, fotógrafo de natureza e vida selvagem e criador de conteúdo, apaixonado por explorar, documentar e dar visibilidade à riqueza da biodiversidade, especialmente dos ecossistemas do Caribe colombiano.",
 p1:"Sua aproximação com a fotografia começou em 2024, motivada por uma causa ambiental: o ativismo em defesa das áreas úmidas de Alameda del Río, em Barranquilla, ameaçadas de intervenção e destruição por um projeto de construção. Nesse processo, encontrou na fotografia uma ferramenta para documentar, sensibilizar e conscientizar sobre a importância de proteger os ecossistemas e a vida selvagem. Sua participação nessa causa lhe deu visibilidade e reconhecimento entre pessoas interessadas na defesa do meio ambiente.",
 p2:"Desde então, transformou sua câmera em uma ferramenta para contar histórias, descobrir a biodiversidade que habita os territórios e aproximar as pessoas do fascinante mundo da vida selvagem. Seu trabalho combina sensibilidade artística, observação e compromisso ambiental, com especial interesse pelas aves e pelos ecossistemas do Caribe colombiano.",
 p3:"Como criador de conteúdo, compartilha no Instagram reels, dicas e saídas de campo que aproximam a fotografia de vida selvagem de milhares de pessoas.",
 p4:"Mais do que capturar imagens, busca criar conexões entre as pessoas e a natureza, mostrando que a fotografia também pode ser uma forma de ativismo, memória e conservação.",
-igAvatar:"Perfil do Instagram @eamsone",igRole:"<b>Criador de conteúdo</b> · Fotógrafo de vida selvagem",followers:"seguidores",posts:"publicações",follow:"Seguir no Instagram",reels:"Reels",allReels:"Ver todos os reels ↗",pubs:"Publicações",seeProfile:"Ver perfil ↗",
+igAvatar:"Perfil do Instagram @eamsone",igRole:"<b>Criador de conteúdo</b> · Fotógrafo de vida selvagem",followers:"seguidores",posts:"publicações",follow:"Seguir no Instagram",reels:"Reels",allReels:"Ver todos →",pubs:"Publicações",seeProfile:"Ver perfil →",
 loadingPhotos:"Carregando fotografias…",more:"Ver mais fotografias",count:n=>n+" fotografias",
 wallsP:"Papéis de parede grátis para o seu celular. São as únicas imagens do portfólio disponíveis para download direto.",prevs:"Anteriores",nexts:"Próximos",loadingWalls:"Carregando wallpapers…",download:"Baixar",
 talk:"Vamos conversar.",footer:"EAMSONE · Edgar Andrés Molina Sanjuan · Fotógrafo de vida selvagem e criador de conteúdo",
@@ -332,15 +334,15 @@ photoAlt:"Fotografia de vida selvagem",wallAlt:"Papel de parede de vida selvagem
 fr:{title:"EAMSONE — Photographie animalière et création de contenu",desc:"EAMSONE · Edgar Andrés Molina Sanjuan. Photographe animalier et créateur de contenu des Caraïbes colombiennes.",
 navAbout:"À propos",navGallery:"Galerie",navWalls:"Fonds d’écran",navContact:"Contact",menu:"Menu",close:"Fermer",
 heroAlt:"Edgar Molina marchant parmi des pélicans en vol",heroRole:"Photographie animalière · Créateur de contenu",heroPlace:"Caraïbes colombiennes",
-statement:"La photographie peut aussi être <em>militantisme, mémoire et conservation.</em>",alias:"Eams · Créateur de contenu · Barranquilla, Colombie",pos:"1<sup>er</sup>",
+statement:"La photographie peut aussi être <em>militantisme, mémoire et conservation.</em>",alias:"EamsOne · Créateur de contenu · Barranquilla, Colombie",pos:"1<sup>er</sup>",
 aw1t:"Concours Mira al Centro",aw1:'<span class="yr">2025</span> · Édition Puerto Colombia · Plans d’eau et environnement',
 aw2t:"Concours en ligne BeenTo",aw2:'<span class="yr">2026</span> · Centre de Barranquilla · Situations',
-lead:"Photographe de nature et de faune sauvage et créateur de contenu, passionné par l’exploration, la documentation et la mise en valeur de la richesse de la biodiversité, en particulier des écosystèmes des Caraïbes colombiennes.",
+lead:"Graphiste diplômé de l’Universidad Autónoma del Caribe, photographe de nature et de faune sauvage et créateur de contenu, passionné par l’exploration, la documentation et la mise en valeur de la richesse de la biodiversité, en particulier des écosystèmes des Caraïbes colombiennes.",
 p1:"Son approche de la photographie a commencé en 2024, motivée par une cause environnementale : la défense des zones humides d’Alameda del Río, à Barranquilla, menacées d’intervention et de destruction par un projet immobilier. Au cours de ce combat, il a trouvé dans la photographie un outil pour documenter, sensibiliser et faire prendre conscience de l’importance de protéger les écosystèmes et la faune sauvage. Son engagement dans cette cause lui a valu visibilité et reconnaissance auprès des personnes attachées à la défense de l’environnement.",
 p2:"Depuis, il a fait de son appareil photo un outil pour raconter des histoires, découvrir la biodiversité qui peuple les territoires et rapprocher les gens du monde fascinant de la faune sauvage. Son travail allie sensibilité artistique, observation et engagement environnemental, avec un intérêt particulier pour les oiseaux et les écosystèmes des Caraïbes colombiennes.",
 p3:"En tant que créateur de contenu, il partage sur Instagram des reels, des conseils et des sorties sur le terrain qui rapprochent la photographie animalière de milliers de personnes.",
 p4:"Plus que de capturer des images, il cherche à créer des liens entre les gens et la nature, en montrant que la photographie peut aussi être une forme de militantisme, de mémoire et de conservation.",
-igAvatar:"Profil Instagram @eamsone",igRole:"<b>Créateur de contenu</b> · Photographe animalier",followers:"abonnés",posts:"publications",follow:"Suivre sur Instagram",reels:"Reels",allReels:"Voir tous les reels ↗",pubs:"Publications",seeProfile:"Voir le profil ↗",
+igAvatar:"Profil Instagram @eamsone",igRole:"<b>Créateur de contenu</b> · Photographe animalier",followers:"abonnés",posts:"publications",follow:"Suivre sur Instagram",reels:"Reels",allReels:"Tout voir →",pubs:"Publications",seeProfile:"Voir le profil →",
 loadingPhotos:"Chargement des photos…",more:"Voir plus de photos",count:n=>n+" photos",
 wallsP:"Des fonds d’écran gratuits pour votre téléphone. Ce sont les seules images du portfolio disponibles en téléchargement direct.",prevs:"Précédents",nexts:"Suivants",loadingWalls:"Chargement des fonds d’écran…",download:"Télécharger",
 talk:"Parlons-en.",footer:"EAMSONE · Edgar Andrés Molina Sanjuan · Photographe animalier et créateur de contenu",
@@ -349,15 +351,15 @@ photoAlt:"Photographie de faune sauvage",wallAlt:"Fond d’écran de faune sauva
 de:{title:"EAMSONE — Wildtierfotografie und Content Creation",desc:"EAMSONE · Edgar Andrés Molina Sanjuan. Wildtierfotograf und Content Creator aus der kolumbianischen Karibik.",
 navAbout:"Über mich",navGallery:"Galerie",navWalls:"Wallpaper",navContact:"Kontakt",menu:"Menü",close:"Schließen",
 heroAlt:"Edgar Molina zwischen fliegenden Pelikanen",heroRole:"Wildtierfotografie · Content Creator",heroPlace:"Kolumbianische Karibik",
-statement:"Fotografie kann auch <em>Aktivismus, Erinnerung und Naturschutz</em> sein.",alias:"Eams · Content Creator · Barranquilla, Kolumbien",pos:"1.",
+statement:"Fotografie kann auch <em>Aktivismus, Erinnerung und Naturschutz</em> sein.",alias:"EamsOne · Content Creator · Barranquilla, Kolumbien",pos:"1.",
 aw1t:"Wettbewerb Mira al Centro",aw1:'<span class="yr">2025</span> · Ausgabe Puerto Colombia · Gewässer und Umwelt',
 aw2t:"Online-Wettbewerb BeenTo",aw2:'<span class="yr">2026</span> · Zentrum von Barranquilla · Situationen',
-lead:"Natur- und Wildtierfotograf und Content Creator mit der Leidenschaft, den Reichtum der Biodiversität zu erkunden, zu dokumentieren und sichtbar zu machen – besonders in den Ökosystemen der kolumbianischen Karibik.",
+lead:"Grafikdesigner der Universidad Autónoma del Caribe, Natur- und Wildtierfotograf und Content Creator mit der Leidenschaft, den Reichtum der Biodiversität zu erkunden, zu dokumentieren und sichtbar zu machen – besonders in den Ökosystemen der kolumbianischen Karibik.",
 p1:"Zur Fotografie kam er 2024 durch ein Umweltanliegen: den Einsatz für die Feuchtgebiete von Alameda del Río in Barranquilla, die durch ein Bauprojekt von Eingriffen und Zerstörung bedroht waren. Dabei entdeckte er die Fotografie als Werkzeug, um zu dokumentieren, zu sensibilisieren und ein Bewusstsein dafür zu schaffen, wie wichtig der Schutz von Ökosystemen und Wildtieren ist. Durch dieses Engagement wurde er bei Menschen, die sich für die Umwelt einsetzen, bekannt und geschätzt.",
 p2:"Seitdem nutzt er seine Kamera, um Geschichten zu erzählen, die Artenvielfalt der Region zu entdecken und Menschen die faszinierende Welt der Wildtiere näherzubringen. Seine Arbeit verbindet künstlerisches Gespür, Beobachtung und Umweltengagement, mit besonderem Interesse an Vögeln und den Ökosystemen der kolumbianischen Karibik.",
 p3:"Als Content Creator teilt er auf Instagram Reels, Tipps und Exkursionen, die Tausenden von Menschen die Wildtierfotografie näherbringen.",
 p4:"Mehr als nur Bilder einzufangen, möchte er Verbindungen zwischen Menschen und Natur schaffen und zeigen, dass Fotografie auch eine Form von Aktivismus, Erinnerung und Naturschutz sein kann.",
-igAvatar:"Instagram-Profil @eamsone",igRole:"<b>Content Creator</b> · Wildtierfotograf",followers:"Follower",posts:"Beiträge",follow:"Auf Instagram folgen",reels:"Reels",allReels:"Alle Reels ansehen ↗",pubs:"Beiträge",seeProfile:"Profil ansehen ↗",
+igAvatar:"Instagram-Profil @eamsone",igRole:"<b>Content Creator</b> · Wildtierfotograf",followers:"Follower",posts:"Beiträge",follow:"Auf Instagram folgen",reels:"Reels",allReels:"Alle ansehen →",pubs:"Beiträge",seeProfile:"Profil ansehen →",
 loadingPhotos:"Fotos werden geladen…",more:"Mehr Fotos",count:n=>n+" Fotos",
 wallsP:"Kostenlose Hintergrundbilder für dein Handy. Es sind die einzigen Bilder des Portfolios, die direkt heruntergeladen werden können.",prevs:"Zurück",nexts:"Weiter",loadingWalls:"Wallpaper werden geladen…",download:"Herunterladen",
 talk:"Lass uns reden.",footer:"EAMSONE · Edgar Andrés Molina Sanjuan · Wildtierfotograf und Content Creator",
@@ -366,15 +368,15 @@ photoAlt:"Wildtierfotografie",wallAlt:"Wildtier-Hintergrundbild",reelAria:"Reel 
 it:{title:"EAMSONE — Fotografia naturalistica e creazione di contenuti",desc:"EAMSONE · Edgar Andrés Molina Sanjuan. Fotografo di fauna selvatica e creatore di contenuti dei Caraibi colombiani.",
 navAbout:"Chi sono",navGallery:"Galleria",navWalls:"Sfondi",navContact:"Contatti",menu:"Menu",close:"Chiudi",
 heroAlt:"Edgar Molina che cammina tra pellicani in volo",heroRole:"Fotografia di fauna selvatica · Creatore di contenuti",heroPlace:"Caraibi colombiani",
-statement:"La fotografia può essere anche <em>attivismo, memoria e conservazione.</em>",alias:"Eams · Creatore di contenuti · Barranquilla, Colombia",pos:"1<sup>º</sup>",
+statement:"La fotografia può essere anche <em>attivismo, memoria e conservazione.</em>",alias:"EamsOne · Creatore di contenuti · Barranquilla, Colombia",pos:"1<sup>º</sup>",
 aw1t:"Concorso Mira al Centro",aw1:'<span class="yr">2025</span> · Edizione Puerto Colombia · Corpi d’acqua e ambiente',
 aw2t:"Concorso online BeenTo",aw2:'<span class="yr">2026</span> · Centro di Barranquilla · Situazioni',
-lead:"Fotografo di natura e fauna selvatica e creatore di contenuti, appassionato nell’esplorare, documentare e valorizzare la ricchezza della biodiversità, in particolare degli ecosistemi dei Caraibi colombiani.",
+lead:"Graphic designer laureato presso la Universidad Autónoma del Caribe, fotografo di natura e fauna selvatica e creatore di contenuti, appassionato nell’esplorare, documentare e valorizzare la ricchezza della biodiversità, in particolare degli ecosistemi dei Caraibi colombiani.",
 p1:"Il suo avvicinamento alla fotografia è iniziato nel 2024, spinto da una causa ambientale: l’attivismo in difesa delle zone umide di Alameda del Río, a Barranquilla, minacciate di intervento e distruzione da un progetto edilizio. In questo percorso ha trovato nella fotografia uno strumento per documentare, sensibilizzare e far comprendere l’importanza di proteggere gli ecosistemi e la fauna selvatica. Il suo impegno in questa causa gli ha dato visibilità e riconoscimento tra le persone attente alla difesa dell’ambiente.",
 p2:"Da allora ha trasformato la sua macchina fotografica in uno strumento per raccontare storie, scoprire la biodiversità che abita i territori e avvicinare le persone all’affascinante mondo della fauna selvatica. Il suo lavoro unisce sensibilità artistica, osservazione e impegno ambientale, con un interesse particolare per gli uccelli e gli ecosistemi dei Caraibi colombiani.",
 p3:"Come creatore di contenuti condivide su Instagram reel, consigli e uscite sul campo che avvicinano migliaia di persone alla fotografia naturalistica.",
 p4:"Più che catturare immagini, cerca di creare connessioni tra le persone e la natura, dimostrando che la fotografia può essere anche una forma di attivismo, memoria e conservazione.",
-igAvatar:"Profilo Instagram @eamsone",igRole:"<b>Creatore di contenuti</b> · Fotografo di fauna selvatica",followers:"follower",posts:"post",follow:"Segui su Instagram",reels:"Reel",allReels:"Vedi tutti i reel ↗",pubs:"Post",seeProfile:"Vedi profilo ↗",
+igAvatar:"Profilo Instagram @eamsone",igRole:"<b>Creatore di contenuti</b> · Fotografo di fauna selvatica",followers:"follower",posts:"post",follow:"Segui su Instagram",reels:"Reel",allReels:"Vedi tutti →",pubs:"Post",seeProfile:"Vedi profilo →",
 loadingPhotos:"Caricamento foto…",more:"Altre foto",count:n=>n+" foto",
 wallsP:"Sfondi gratuiti per il tuo telefono. Sono le uniche immagini del portfolio disponibili per il download diretto.",prevs:"Precedenti",nexts:"Successivi",loadingWalls:"Caricamento sfondi…",download:"Scarica",
 talk:"Parliamone.",footer:"EAMSONE · Edgar Andrés Molina Sanjuan · Fotografo di fauna selvatica e creatore di contenuti",
