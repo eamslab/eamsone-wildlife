@@ -134,30 +134,41 @@ let gallery=[], wallpapers=[], visible=9, wallVisible=8, currentIndex=0, current
 async function init(){
   try{
     const r=await fetch(API_URL); const data=await r.json();
-    gallery=data.gallery||[]; wallpapers=data.wallpapers||[];
+    gallery=(data.gallery||[]).map(clean); wallpapers=(data.wallpapers||[]).map(clean).map((x,i)=>({...x,alt:`Fondo de pantalla de fauna silvestre ${i+1} · EAMSONE`}));
+    gallery.forEach(x=>x.alt=[x.especie,x.cientifico,x.lugar].filter(Boolean).join(" · ")||"Fotografía de fauna silvestre · EAMSONE");
+    setBanner(data.banner);
     renderFilters(); renderGallery("all"); renderWalls(); renderContact(data.contact||"");
   }catch(e){
     document.getElementById("gallery").innerHTML='<p class="status">No se pudieron cargar las fotografías.</p>';
     document.getElementById("wallGrid").innerHTML='';
   }
 }
+function clean(x){const o={...x};["especie","cientifico","lugar","categoria","nombre"].forEach(k=>{o[k]=String(o[k]??"").replace(/\s+/g," ").trim()});return o}
+function setBanner(url){
+  if(!url) return;
+  const img=new Image();
+  img.onload=()=>{const bg=document.getElementById("heroBg");bg.style.transition="opacity .6s ease";bg.style.opacity="0";setTimeout(()=>{bg.style.backgroundImage=`url("${url}")`;bg.style.opacity="1"},600)};
+  img.src=url;
+}
 function renderFilters(){
   const cats=[...new Set(gallery.map(x=>x.categoria).filter(Boolean))];
   const f=document.getElementById("filters");
+  if(cats.length<2){f.innerHTML="";f.style.display="none";return}
+  f.style.display="";
   f.innerHTML='<button class="filter active" data-cat="all">TODAS</button>'+cats.map(c=>`<button class="filter" data-cat="${esc(c)}">${esc(c).toUpperCase()}</button>`).join("");
   f.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{f.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");visible=9;renderGallery(b.dataset.cat)});
 }
 function renderGallery(cat){
   const list=cat==="all"?gallery:gallery.filter(x=>x.categoria===cat); currentList=list;
   const show=list.slice(0,visible), g=document.getElementById("gallery"); g.innerHTML="";
-  show.forEach((x,i)=>{const c=document.createElement("article");c.className="card";c.style.animationDelay=(i*.035)+"s";c.innerHTML=`<img src="${x.imagen}" alt="${esc(x.especie)}" loading="lazy"><div class="caption">${esc(x.especie)}<span>${esc([x.cientifico,x.lugar].filter(Boolean).join(" · "))}</span></div>`;c.onclick=()=>openLightbox(i,list,false);g.appendChild(c)});
+  show.forEach((x,i)=>{const c=document.createElement("article");c.className="card";c.style.animationDelay=(i*.035)+"s";c.innerHTML=`<img src="${x.imagen}" alt="${esc(x.alt)}" loading="lazy"><div class="caption">${esc(x.especie)}<span>${esc([x.cientifico,x.lugar].filter(Boolean).join(" · "))}</span></div>`;c.onclick=()=>openLightbox(i,list,false);g.appendChild(c)});
   document.getElementById("moreBtn").style.display=list.length>visible?"inline-block":"none";
 }
 document.getElementById("moreBtn").onclick=()=>{visible+=9;const active=document.querySelector(".filter.active");renderGallery(active?active.dataset.cat:"all")};
 function renderWalls(){
   const g=document.getElementById("wallGrid");g.innerHTML="";
   const show=wallpapers.slice(0,wallVisible);
-  show.forEach((x,i)=>{const d=document.createElement("div");d.className="wall";d.innerHTML=`<img src="${x.imagen}" alt="${esc(x.especie)}" loading="lazy" decoding="async"><button class="download">↓ Descargar</button>`;d.querySelector(".download").onclick=e=>{e.stopPropagation();downloadFile(x.imagen,x.nombre||"eamsone-wallpaper.jpg")};d.onclick=()=>openLightbox(i,wallpapers,true);g.appendChild(d)});
+  show.forEach((x,i)=>{const d=document.createElement("div");d.className="wall";d.innerHTML=`<img src="${x.imagen}" alt="${esc(x.alt)}" loading="lazy" decoding="async"><button class="download" aria-label="Descargar ${esc(x.alt)}">↓ Descargar</button>`;d.querySelector(".download").onclick=e=>{e.stopPropagation();downloadFile(x.imagen,x.nombre||"eamsone-wallpaper.jpg")};d.onclick=()=>openLightbox(i,wallpapers,true);g.appendChild(d)});
   const old=document.getElementById("wallMoreBtn");if(old) old.remove();
   if(wallpapers.length>wallVisible){const wrap=document.createElement("div");wrap.className="more-wrap";wrap.id="wallMoreBtn";wrap.innerHTML='<button class="more">VER MÁS</button>';wrap.querySelector("button").onclick=()=>{wallVisible+=8;renderWalls()};g.parentNode.appendChild(wrap);}
 }
@@ -172,11 +183,11 @@ function renderContact(txt){
     return `<p>${safe}</p>`;
   }).join("");
 }
-function openLightbox(i,list,isWall){currentIndex=i;currentList=list;document.getElementById("lbImg").src=list[i].imagen;document.getElementById("lbImg").alt=list[i].especie||"";document.getElementById("lightbox").classList.add("show");document.getElementById("lbDownload").style.display=isWall?"block":"none";document.getElementById("lbDownload").onclick=()=>downloadFile(list[currentIndex].imagen,list[currentIndex].nombre||"eamsone-wallpaper.jpg")}
+function openLightbox(i,list,isWall){currentIndex=i;currentList=list;document.getElementById("lbImg").src=list[i].imagen;document.getElementById("lbImg").alt=list[i].alt||"";document.getElementById("lightbox").classList.add("show");document.getElementById("lbDownload").style.display=isWall?"block":"none";document.getElementById("lbDownload").onclick=()=>downloadFile(list[currentIndex].imagen,list[currentIndex].nombre||"eamsone-wallpaper.jpg")}
 function closeLb(){document.getElementById("lightbox").classList.remove("show")}
 document.querySelector(".close").onclick=closeLb;
 document.querySelector(".prev").onclick=()=>step(-1);document.querySelector(".next").onclick=()=>step(1);
-function step(n){if(!currentList.length)return;currentIndex=(currentIndex+n+currentList.length)%currentList.length;document.getElementById("lbImg").src=currentList[currentIndex].imagen}
+function step(n){if(!currentList.length)return;currentIndex=(currentIndex+n+currentList.length)%currentList.length;document.getElementById("lbImg").src=currentList[currentIndex].imagen;document.getElementById("lbImg").alt=currentList[currentIndex].alt||""}
 document.getElementById("lightbox").onclick=e=>{if(e.target.id==="lightbox")closeLb()};
 document.addEventListener("keydown",e=>{if(!document.getElementById("lightbox").classList.contains("show"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 let sy=0;document.getElementById("lightbox").addEventListener("touchstart",e=>sy=e.changedTouches[0].screenY);document.getElementById("lightbox").addEventListener("touchend",e=>{const dy=e.changedTouches[0].screenY-sy;if(Math.abs(dy)<30)return;});
