@@ -207,12 +207,12 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 
 <nav id="nav">
   <a class="mark" href="#inicio">EAMSONE</a>
-  <div class="links"><a href="#sobre-mi" data-t="navAbout">Sobre mí</a><a href="#instagram">Instagram</a><a href="#galeria" data-t="navGallery">Galería</a><a href="#wallpapers" data-t="navWalls">Wallpapers</a><a href="#contacto" data-t="navContact">Contacto</a></div>
+  <div class="links"><a href="#sobre-mi" data-t="navAbout">Sobre mí</a><a href="#galeria" data-t="navGallery">Galería</a><a href="#wallpapers" data-t="navWalls">Wallpapers</a><a href="#instagram">Instagram</a><a href="#contacto" data-t="navContact">Contacto</a></div>
   <div class="nav-r"><select class="lang" id="lang" aria-label="Idioma / Language"><option value="es">ES</option><option value="en">EN</option><option value="pt">PT</option><option value="fr">FR</option><option value="de">DE</option><option value="it">IT</option></select><button class="menu-btn" id="menuBtn" aria-expanded="false" data-t="menu">Menú</button></div>
 </nav>
 <div class="overlay" id="overlay">
   <button class="x" id="menuClose" data-t="close">Cerrar</button>
-  <a href="#sobre-mi" data-t="navAbout">Sobre mí</a><a href="#instagram">Instagram</a><a href="#galeria" data-t="navGallery">Galería</a><a href="#wallpapers" data-t="navWalls">Wallpapers</a><a href="#contacto" data-t="navContact">Contacto</a>
+  <a href="#sobre-mi" data-t="navAbout">Sobre mí</a><a href="#galeria" data-t="navGallery">Galería</a><a href="#wallpapers" data-t="navWalls">Wallpapers</a><a href="#instagram">Instagram</a><a href="#contacto" data-t="navContact">Contacto</a>
 </div>
 
 <header class="hero" id="inicio">
@@ -254,6 +254,24 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   </div>
 </section>
 
+<section id="galeria">
+  <div class="inner">
+    <div class="gal-head rv"><h2 class="wide" data-t="navGallery">Galería</h2><span class="count" id="count"></span></div>
+    <div class="grid" id="grid"><p class="status" data-t="loadingPhotos">Cargando fotografías…</p></div>
+    <button class="more" id="more" hidden data-t="more">Ver más fotografías</button>
+  </div>
+</section>
+
+<section class="walls" id="wallpapers">
+  <div class="inner">
+    <div class="wall-head rv">
+      <div><h2 class="wide" data-t="navWalls">Wallpapers</h2><p data-t="wallsP">Fondos de pantalla gratis para tu móvil. Son las únicas imágenes del portafolio disponibles para descarga directa.</p></div>
+      <div class="arrows"><button id="wPrev" aria-label="Anteriores" data-ta="aria-label:prevs">←</button><button id="wNext" aria-label="Siguientes" data-ta="aria-label:nexts">→</button></div>
+    </div>
+    <div class="strip" id="strip"><p class="status" data-t="loadingWalls">Cargando wallpapers…</p></div>
+  </div>
+</section>
+
 <section class="ig" id="instagram">
   <div class="inner">
     <div class="rv"><h2 class="wide">Instagram</h2></div>
@@ -273,24 +291,6 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <div class="reels" id="igReels"></div>
     <div class="ig-sub"><h3 data-t="pubs">Publicaciones</h3><a class="ig-link" data-ig="eamsone/" href="https://www.instagram.com/eamsone/" data-t="seeProfile">Ver perfil →</a></div>
     <div class="posts" id="igGrid"></div>
-  </div>
-</section>
-
-<section id="galeria">
-  <div class="inner">
-    <div class="gal-head rv"><h2 class="wide" data-t="navGallery">Galería</h2><span class="count" id="count"></span></div>
-    <div class="grid" id="grid"><p class="status" data-t="loadingPhotos">Cargando fotografías…</p></div>
-    <button class="more" id="more" hidden data-t="more">Ver más fotografías</button>
-  </div>
-</section>
-
-<section class="walls" id="wallpapers">
-  <div class="inner">
-    <div class="wall-head rv">
-      <div><h2 class="wide" data-t="navWalls">Wallpapers</h2><p data-t="wallsP">Fondos de pantalla gratis para tu móvil. Son las únicas imágenes del portafolio disponibles para descarga directa.</p></div>
-      <div class="arrows"><button id="wPrev" aria-label="Anteriores" data-ta="aria-label:prevs">←</button><button id="wNext" aria-label="Siguientes" data-ta="aria-label:nexts">→</button></div>
-    </div>
-    <div class="strip" id="strip"><p class="status" data-t="loadingWalls">Cargando wallpapers…</p></div>
   </div>
 </section>
 
