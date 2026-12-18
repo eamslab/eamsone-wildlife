@@ -95,7 +95,7 @@ h2{margin:0;font-size:clamp(44px,8.5vw,132px)}
 .award .src:hover{color:var(--ink);border-color:var(--ink)}
 .award .src span{color:inherit;font-size:inherit}
 /* en los medios */
-.press{margin-top:clamp(56px,7vw,96px)}
+.press{border-top:1px solid var(--line)}
 .press-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
 .press-card{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.4vw,32px);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .25s,background .25s}
 .press-card:hover{border-color:#5a5853;background:#121211}
@@ -270,15 +270,6 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
         <p class="body" data-t="p4">Más que capturar imágenes, busca crear conexiones entre las personas y la naturaleza, demostrando que la fotografía también puede ser una forma de activismo, memoria y conservación.</p>
       </div>
     </div>
-    <div class="press rv">
-      <p class="kicker" data-t="prT">En los medios</p>
-      <div class="press-grid">
-        <a class="press-card" href="https://impactonews.co/viral-un-pajaro-con-muchos-corazones-la-curiosa-imagen-que-capto-un-fotografo-barranquillero/" target="_blank" rel="noopener"><span class="press-meta"><b>Impacto News</b> · <span data-t="pr1d">6 de marzo de 2026</span></span><span class="press-h">«Un pájaro con muchos ‘corazones’: la curiosa imagen que captó un fotógrafo barranquillero»</span><span class="press-p" data-t="pr1">Su foto de un carpintero pechipunteado con plumas en forma de corazón se hizo viral en redes.</span><span class="press-go"><span data-t="prGo">Leer nota</span> ↗</span></a>
-        <a class="press-card" href="https://open.spotify.com/episode/2ZfPs02NUaqJSoqwnPVYcd" target="_blank" rel="noopener"><span class="press-meta"><b>Uniautónoma Radio</b> · <span data-t="pr4d">2025 · En Hora Pico</span></span><span class="press-h">«Píllate este dato»</span><span class="press-p" data-t="pr4">Durante un año creó y presentó esta sección radial sobre la fauna del Caribe y cómo la cultura y la música se alimentan de la diversidad natural. Dirección: Rocío Cañón Roldán.</span><span class="press-go"><span data-t="prListen">Escuchar episodio</span> ↗</span></a>
-        <a class="press-card" href="https://zonacero.com/generales/preservar-el-humedal-de-alameda-del-rio-la-prioridad-de-guardianes-verdes" target="_blank" rel="noopener"><span class="press-meta"><b>Zona Cero</b> · <span data-t="pr2d">8 de diciembre de 2024</span></span><span class="press-h">«Preservar el humedal de Alameda del Río, la prioridad de ‘Guardianes verdes’»</span><span class="press-p" data-t="pr2">Una de sus fotos, firmada con Guardianes Verdes, ilustra la nota sobre la defensa del humedal de Alameda del Río.</span><span class="press-go"><span data-t="prGo">Leer nota</span> ↗</span></a>
-        <a class="press-card" href="https://www.elheraldo.co/sociedad/2024/11/24/guardianes-verdes-protegen-humedal-en-alameda/" target="_blank" rel="noopener"><span class="press-meta"><b>El Heraldo</b> · <span data-t="pr3d">24 de noviembre de 2024</span></span><span class="press-h">«‘Guardianes Verdes’ protegen humedal en Alameda»</span><span class="press-p" data-t="pr3">Entrevistado como integrante de Guardianes Verdes, cuenta cómo descubrió el humedal de Alameda del Río y sus colonias de garzas, y por qué defender a las más de 40 especies que lo habitan.</span><span class="press-go"><span data-t="prGo">Leer nota</span> ↗</span></a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -319,6 +310,20 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <div class="reels" id="igReels"></div>
     <div class="ig-sub"><h3 data-t="pubs">Publicaciones</h3><a class="ig-link" data-ig="eamsone/" href="https://www.instagram.com/eamsone/" data-t="seeProfile">Ver perfil →</a></div>
     <div class="posts" id="igGrid"></div>
+  </div>
+</section>
+
+<section class="press" id="medios">
+  <div class="inner">
+    <div class="rv">
+      <p class="kicker" data-t="prT">En los medios</p>
+      <div class="press-grid">
+        <a class="press-card" href="https://impactonews.co/viral-un-pajaro-con-muchos-corazones-la-curiosa-imagen-que-capto-un-fotografo-barranquillero/" target="_blank" rel="noopener"><span class="press-meta"><b>Impacto News</b> · <span data-t="pr1d">6 de marzo de 2026</span></span><span class="press-h">«Un pájaro con muchos ‘corazones’: la curiosa imagen que captó un fotógrafo barranquillero»</span><span class="press-p" data-t="pr1">Su foto de un carpintero pechipunteado con plumas en forma de corazón se hizo viral en redes.</span><span class="press-go"><span data-t="prGo">Leer nota</span> ↗</span></a>
+        <a class="press-card" href="https://open.spotify.com/episode/2ZfPs02NUaqJSoqwnPVYcd" target="_blank" rel="noopener"><span class="press-meta"><b>Uniautónoma Radio</b> · <span data-t="pr4d">2025 · En Hora Pico</span></span><span class="press-h">«Píllate este dato»</span><span class="press-p" data-t="pr4">Durante un año creó y presentó esta sección radial sobre la fauna del Caribe y cómo la cultura y la música se alimentan de la diversidad natural. Dirección: Rocío Cañón Roldán.</span><span class="press-go"><span data-t="prListen">Escuchar episodio</span> ↗</span></a>
+        <a class="press-card" href="https://zonacero.com/generales/preservar-el-humedal-de-alameda-del-rio-la-prioridad-de-guardianes-verdes" target="_blank" rel="noopener"><span class="press-meta"><b>Zona Cero</b> · <span data-t="pr2d">8 de diciembre de 2024</span></span><span class="press-h">«Preservar el humedal de Alameda del Río, la prioridad de ‘Guardianes verdes’»</span><span class="press-p" data-t="pr2">Una de sus fotos, firmada con Guardianes Verdes, ilustra la nota sobre la defensa del humedal de Alameda del Río.</span><span class="press-go"><span data-t="prGo">Leer nota</span> ↗</span></a>
+        <a class="press-card" href="https://www.elheraldo.co/sociedad/2024/11/24/guardianes-verdes-protegen-humedal-en-alameda/" target="_blank" rel="noopener"><span class="press-meta"><b>El Heraldo</b> · <span data-t="pr3d">24 de noviembre de 2024</span></span><span class="press-h">«‘Guardianes Verdes’ protegen humedal en Alameda»</span><span class="press-p" data-t="pr3">Entrevistado como integrante de Guardianes Verdes, cuenta cómo descubrió el humedal de Alameda del Río y sus colonias de garzas, y por qué defender a las más de 40 especies que lo habitan.</span><span class="press-go"><span data-t="prGo">Leer nota</span> ↗</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
