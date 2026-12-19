@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /tv/
+
+Sitemap: https://eamslab.github.io/eamsone-wildlife/sitemap.xml
