@@ -191,7 +191,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .lb-top{display:flex;justify-content:space-between;align-items:center;padding:10px var(--pad);color:var(--mute);font-weight:500;font-size:14px}
 .lb-top button{min-height:44px;color:var(--ink);font-weight:600}
 .lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 clamp(8px,6vw,96px);position:relative}
-.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;transition:opacity .3s ease}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;animation:lbIn .25s ease}
+@keyframes lbIn{from{opacity:0}}
 .lb-nav{position:absolute;top:0;bottom:0;width:20%;display:flex;align-items:center;font-size:26px;color:#cfcdc8;opacity:.6;transition:.2s}
 .lb-nav:hover{opacity:1}
 .lb-prev{left:0;justify-content:flex-start;padding-left:var(--pad)}
@@ -254,7 +255,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   .hero-meta{font-size:14px}
   .hero{height:220svh;min-height:1200px}
 }
-@media(prefers-reduced-motion:reduce){.hero{height:auto;min-height:0}.hero-img,.hero-subject{transform:none}.hero-word.ghost,.hero-hint{display:none}.hero-word{--wy:auto;top:auto;bottom:clamp(70px,9vw,110px);transform:none}*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero{height:auto;min-height:0}.hero-img,.hero-subject{transform:none}.hero-word.ghost,.hero-hint{display:none}.hero-word{--wy:auto;top:auto;bottom:clamp(70px,9vw,110px);transform:none}*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.lb-stage img{animation:none}}
 </style>
 </head>
 <body>
@@ -375,7 +376,6 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de fotografías" data-ta="aria-label:lb">
   <div class="lb-top"><span id="lbCount"></span><button id="lbClose" data-t="lbClose">Cerrar ✕</button></div>
   <div class="lb-stage" id="lbStage">
-    <img id="lbImg" alt="">
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior" data-ta="aria-label:prev">←</button>
     <button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente" data-ta="aria-label:next">→</button>
   </div>
@@ -577,10 +577,17 @@ function renderContact(txt){
 function download(x){const a=document.createElement("a");a.href=x.imagen;a.download=x.nombre||"eamsone-wallpaper.jpg";a.target="_blank";document.body.appendChild(a);a.click();a.remove()}
 
 function openLb(l,i,w){list=l;idx=i;isWall=w;show();$("lb").classList.add("show");document.body.style.overflow="hidden";$("lbClose").focus()}
-function closeLb(){$("lb").classList.remove("show");document.body.style.overflow=""}
+function closeLb(){clearPhoto();$("lb").classList.remove("show");document.body.style.overflow=""}
+// Cada foto usa su propia <img>: la anterior se quita al instante y la nueva entra solo cuando está lista,
+// así nunca se ven dos fotos mezcladas ni una foto con el nombre de otra.
+let photo=null;
+function clearPhoto(){if(photo)photo.remove();photo=null}
 function show(){
-  const x=list[idx],img=$("lbImg");
-  img.style.opacity=0;img.onload=()=>img.style.opacity=1;img.src=size(x.imagen,fitW(Math.max(innerWidth,innerHeight),2000));img.alt=x.alt||"";
+  const x=list[idx],img=new Image();
+  clearPhoto();photo=img;
+  img.alt=x.alt||"";img.src=size(x.imagen,fitW(Math.max(innerWidth,innerHeight),2000));
+  const put=()=>{if(photo===img)$("lbStage").prepend(img)}; // si ya pasaste a otra foto, esta se descarta
+  img.decode().then(put,put);
   $("lbCount").textContent=String(idx+1).padStart(2,"0")+" / "+String(list.length).padStart(2,"0");
   $("lbText").innerHTML=isWall?`<b>${t("wallOne")}</b><span class='pl'>EAMSONE · ${t("wallCap")}</span>`:`<b>${esc(x.especie)}</b>${x.cientifico?`<i>${esc(x.cientifico)}</i>`:""}${x.lugar?`<span class="pl">${x.cientifico?" · ":""}${esc(x.lugar)}</span>`:""}`;
   $("lbDl").hidden=!isWall;
