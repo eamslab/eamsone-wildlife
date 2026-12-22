@@ -2,6 +2,24 @@
 "banner": "https://drive.google.com/thumbnail?id=105QLG_6p97REOEUOPNQvX_8PHHK1tezE&sz=w2200",
 "gallery": [
 {
+"imagen": "https://drive.google.com/thumbnail?id=1P6gPvmYdfneFRRmiZ5JyMU49Nfg8NoiF&sz=w1800",
+"nombre": "Mosca.JPG",
+"especie": "Mosca",
+"cientifico": "",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": false
+},
+{
+"imagen": "https://drive.google.com/thumbnail?id=1a7g_SAj1LSAjci4QjcjT53-1SFWjv0HY&sz=w1800",
+"nombre": "Micro flores_macrofotografia_.JPG",
+"especie": "Micro flores",
+"cientifico": "macrofotografia",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": false
+},
+{
 "imagen": "https://drive.google.com/thumbnail?id=1CfMa392znIBqZExC0nQpeXAhJ2HBQmFU&sz=w1800",
 "nombre": "Ardilla centroamericana _ Echinosciurus variegatoides_Cerro Azul, Panamá.png",
 "especie": "Ardilla centroamericana ",
@@ -174,6 +192,15 @@
 }
 ],
 "wallpapers": [
+{
+"imagen": "https://drive.google.com/thumbnail?id=10-BUF8atktykz4WKSEo3Y-GLij4fGt6w&sz=w1800",
+"nombre": "Micro flores .JPG",
+"especie": "Micro flores ",
+"cientifico": "",
+"lugar": "",
+"categoria": "Fauna",
+"descargable": true
+},
 {
 "imagen": "https://drive.google.com/thumbnail?id=1etTmATPdoNNCQ__pgDPFvVgbRJoUvJl9&sz=w1800",
 "nombre": "IMG_3011.PNG",
